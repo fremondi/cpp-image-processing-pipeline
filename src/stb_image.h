@@ -125,7 +125,7 @@ RECENT REVISION HISTORY:
   80% of merge conflicts on stb PRs are due to people adding their name at the end
   of the credits.
 */
-
+// NOLINTBEGIN
 #ifndef STBI_INCLUDE_STB_IMAGE_H
 #define STBI_INCLUDE_STB_IMAGE_H
 
@@ -7760,7 +7760,7 @@ STBIDEF int stbi_is_16_bit_from_callbacks(stbi_io_callbacks const *c, void *user
 }
 
 #endif // STB_IMAGE_IMPLEMENTATION
-
+// NOLINTEND
 /*
    revision history:
       2.20  (2019-02-07) support utf8 filenames in Windows; fix warnings and platform ifdefs

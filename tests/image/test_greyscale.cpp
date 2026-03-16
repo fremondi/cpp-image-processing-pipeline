@@ -1,5 +1,5 @@
 #include "Image/Image.h"
-#include "Filters/Filter.h"
+#include "Filters/colour_correction/GreyscaleFilter.h"
 
 #include <cassert>
 #include <iostream>

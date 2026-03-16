@@ -147,7 +147,7 @@ LICENSE
   See end of file for license information.
 
 */
-
+// NOLINTBEGIN
 #ifndef INCLUDE_STB_IMAGE_WRITE_H
 #define INCLUDE_STB_IMAGE_WRITE_H
 
@@ -1631,7 +1631,7 @@ STBIWDEF int stbi_write_jpg(char const *filename, int x, int y, int comp, const 
 #endif
 
 #endif // STB_IMAGE_WRITE_IMPLEMENTATION
-
+// NOLINTEND
 /* Revision history
       1.16  (2021-07-11)
              make Deflate code emit uncompressed blocks when it would otherwise expand

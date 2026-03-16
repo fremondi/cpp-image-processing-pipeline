@@ -1,5 +1,5 @@
 #include "../Filter.h"
-#include "../../image/Image.h"
+#include "Image/Image.h"
 #include "../../utils/Convolution.h"
 #include <vector>
 #include <stdexcept>
