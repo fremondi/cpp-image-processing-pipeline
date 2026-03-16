@@ -17,8 +17,8 @@ file(GLOB_RECURSE HEADER_FILES ${CMAKE_SOURCE_DIR}/src/*.h)
 # Note, you will need to uncomment different files here as you start to add them to your project
 add_executable(APImageFilters
     src/main.cpp
-    #src/Filter.cpp
-    #src/Image.cpp
+    src/Image/Image.cpp
+    src/Filters/colour/ThresholdFilter.cpp
     #src/Projection.cpp
     #src/Slice.cpp
     #src/Volume.cpp

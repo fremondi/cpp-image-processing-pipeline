@@ -1,47 +1,132 @@
-// A minimal example file showing how to include the stb image headers,
-// and how to read and write image files using these headers.
-//
-// Compilation with (e.g.): 
-//    g++-15 main.cpp -o main [MacOS]
-//    g++ main.cpp -o main [Ubuntu/WSL]
-//
-// Minimal example written by T.M. Davison (2023-26) [CHANGE THIS!]
-
-#define STB_IMAGE_IMPLEMENTATION
-#include "stb_image.h"
-#define STB_IMAGE_WRITE_IMPLEMENTATION
-#include "stb_image_write.h"
-
 #include <iostream>
+#include <string>
+#include <vector>
+#include <memory>
+#include <stdexcept>
 
-// Uncomment these as you start to implement the different classes
-// #include "Image.h"
-// #include "Filter.h"
-// #include "Volume.h"
-// #include "Projection.h"
-// #include "Slice.h"
+#include "Image/Image.h"
+#include "Filters/Filter.h"
+#include "Filters/colour/ThresholdFilter.h"
 
 int main(int argc, char* argv[]) {
+    // Argument Validation
+    if (argc < 4) {
+        std::cerr << "Usage: " << argv[0] << " <-i image | -d volume> [filters...] <output_image>\n";
+        return 1;
+    }
 
-    /* 
-    You need to change all of the code in this main function; it is just a placeholder
-    to demonstrate how to read and write images with the stbi header files.
-    */
-    int w, h, c;
-    unsigned char* data;
+    try {
+        std::string input_flag = argv[1];
+        std::string input_path = argv[2];
+        std::string output_path = argv[argc - 1];
 
-    // Read in image file
-    data = stbi_load("../Images/small.png", &w, &h, &c, 0);
+        bool is_volume = false;
+        if (input_flag == "-d") {
+            is_volume = true;
+        } else if (input_flag != "-i") {
+            throw std::invalid_argument("First option must be '-i <input_image>' or '-d <data_volume>'.");
+        }
 
-    // Print image size to screen
-    std::cout << "Image loaded with size " << w << " x " << h << " with " << c << " channel(s)." << std::endl; 
+        std::vector<std::unique_ptr<Filter>> filters;
 
-    // Save image to new filename
-    int success = stbi_write_png("output.png", w, h, c, data, 0);
+        for (int i = 3; i < argc - 1; ++i) {
+            std::string arg = argv[i];
 
-    // Deallocate memory
-    stbi_image_free(data);
+            // ---------------------------------------------------------
+            // IMAGE PROCESSING FILTERS
+            // ---------------------------------------------------------
+
+            // --- THRESHOLD FILTER ---
+            if (arg == "--threshold" || arg == "-t") {
+                if (i + 1 >= argc - 1) {
+                    throw std::invalid_argument("Threshold filter requires a <value>.");
+                }
+                
+                int value = std::stoi(argv[++i]); 
+                ThresholdType type = ThresholdType::HSV;
+
+                // Check if type was specified
+                if (i + 1 < argc - 1) {
+                    std::string next_arg = argv[i + 1];
+                    if (next_arg == "HSL") {
+                        type = ThresholdType::HSL;
+                        i++; // Consume the optional argument
+                    } else if (next_arg == "HSV") {
+                        type = ThresholdType::HSV;
+                        i++; // Consume the optional argument
+                    }
+                }
+
+                filters.push_back(std::make_unique<Threshold>(value, type));
+            }
+
+            // --- GREYSCALE FILTER ---
+            // else if (arg == "--greyscale" || arg == "-g") {
+            //     filters.push_back(std::make_unique<Greyscale>());
+            // }
+
+            // --- BRIGHTNESS FILTER ---
+            // else if (arg == "--brightness" || arg == "-b") { ... }
+
+            // --- HISTOGRAM EQUALISATION ---
+            // else if (arg == "--histogram" || arg == "-h") { ... }
+
+            // --- BLUR FILTER ---
+            // else if (arg == "--blur" || arg == "-r") { ... }
+
+            // --- EDGE DETECTION ---
+            // else if (arg == "--edge" || arg == "-e") { ... }
+
+            // --- LAPLACIAN SHARPENING ---
+            // else if (arg == "--sharpen" || arg == "-L") { ... }
+
+            // --- EMBOSS FILTER ---
+            // else if (arg == "--emboss" || arg == "-m") { ... }
+
+            // --- SALT AND PEPPER NOISE ---
+            // else if (arg == "--saltpepper" || arg == "-n") { ... }
+
+
+            // ---------------------------------------------------------
+            // VOLUME PROCESSING OPTIONS
+            // ---------------------------------------------------------
+            
+            // else if (arg == "--first" || arg == "-f") { ... }
+            // else if (arg == "--last" || arg == "-l") { ... }
+            // else if (arg == "--extension" || arg == "-x") { ... }
+            // else if (arg == "--slice" || arg == "-s") { ... }
+            // else if (arg == "--projection" || arg == "-p") { ... }
+
+            else {
+                throw std::invalid_argument("Unknown command line option: " + arg);
+            }
+        }
+
+        // Execute command
+        if (!is_volume) {
+            std::cout << "Loading image: " << input_path << "\n";
+            Image img = Image::loadPNG(input_path);
+
+            // Loop through filters and apply
+            for (const auto& filter : filters) {
+                std::cout << "Applying " << filter->name() << "...\n";
+                filter->apply(img);
+            }
+
+            std::cout << "Saving image to: " << output_path << "\n";
+            img.savePNG(output_path);
+        } 
+        else {
+            // Volume logic will go here
+            std::cout << "Volume processing not yet implemented.\n";
+        }
+
+        std::cout << "Processing complete!\n";
+
+    } catch (const std::exception& e) {
+        std::cerr << "Error: " << e.what() << "\n";
+        return 1;
+    }
 
     return 0;
-
 }
