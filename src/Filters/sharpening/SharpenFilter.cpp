@@ -1,7 +1,6 @@
 #include "SharpenFilter.h"
-
-#include "Kernel.h"
-#include "Convolution.h"
+#include "../../utils/Kernel.h"
+#include "../../utils/Convolution.h"
 
 #include <algorithm>
 
@@ -36,4 +35,9 @@ void SharpenFilter::apply(Image& image)
             }
         }
     }
+}
+
+std::string SharpenFilter::name() const
+{
+    return "sharpen";
 }
