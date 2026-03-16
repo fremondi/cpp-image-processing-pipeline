@@ -5,15 +5,19 @@
 
 class Image; 
 
+enum class ThresholdType {
+    HSV,
+    HSL
+};
+
 class Threshold : public Filter {
 private:
     int threshold_value; 
+    ThresholdType type;
 
 public:
-    // Constructor declaration
-    explicit Threshold(int value);
+    explicit Threshold(int value, ThresholdType type = ThresholdType::HSV);
 
-    // Overridden function declarations
     std::string name() const override;
     void apply(Image& image) override;
 };
