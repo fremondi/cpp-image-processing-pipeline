@@ -19,9 +19,11 @@ add_executable(APImageFilters
     src/main.cpp
     #src/Filter.cpp
     src/Image/Image.cpp
-    #src/Projection.cpp
-    #src/Slice.cpp
-    #src/Volume.cpp
+    src/Volume/Volume.cpp
+    src/Projection/Projection.cpp
+    src/Projection/projections/MIPProjection.cpp
+    src/Projection/projections/MinIPProjection.cpp
+    src/Projection/projections/AIPProjection.cpp
     ${HEADER_FILES}
 )
 
@@ -43,11 +45,23 @@ add_executable(test_volume
     src/Image/Image.cpp
 )
 
+add_executable(test_projection
+    tests/test_projection.cpp
+    src/Projection/Projection.cpp
+    src/Projection/projections/MIPProjection.cpp
+    src/Projection/projections/MinIPProjection.cpp
+    src/Projection/projections/AIPProjection.cpp
+    src/Volume/Volume.cpp
+    src/Image/Image.cpp
+)
+
 # Enable testing
 include(CTest)
 enable_testing()
 
 add_test(NAME ImageTests COMMAND test_image_basic)
+add_test(NAME VolumeTests COMMAND test_volume)
+add_test(NAME ProjectionTests COMMAND test_projection)
 
 # Provided tests
 include(${CMAKE_SOURCE_DIR}/cmdtests.cmake)
