@@ -17,18 +17,14 @@ file(GLOB_RECURSE HEADER_FILES ${CMAKE_SOURCE_DIR}/src/*.h)
 # Note, you will need to uncomment different files here as you start to add them to your project
 add_executable(APImageFilters
     src/main.cpp
-    src/Filters/Filter.cpp
+    # src/Filters/Filter.cpp
+    src/Filters/colour_correction/GreyscaleFilter.cpp
     src/Image/Image.cpp
     #src/Projection.cpp
     #src/Slice.cpp
     #src/Volume.cpp
     ${HEADER_FILES}
 )
-
-# Enable testing
-include(CTest)
-enable_testing()
-
 
 # Tests
 
@@ -40,7 +36,7 @@ add_executable(test_image_basic
 add_executable(test_greyscale
     tests/image/test_greyscale.cpp
     src/Image/Image.cpp
-    src/Filters/Filter.cpp
+    src/Filters/colour_correction/GreyscaleFilter.cpp
 )
 
 add_test(NAME GreyscaleTests COMMAND test_greyscale)
