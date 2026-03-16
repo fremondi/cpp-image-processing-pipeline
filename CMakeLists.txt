@@ -25,14 +25,14 @@ add_executable(APImageFilters
 
 add_executable(testimagebasic
     src/Image/Image.cpp
-    tests/image/test_image_basic.cpp
+    tests/ImageAndVolume/test_image_basic.cpp
     ${HEADER_FILES}
 )
 
 add_executable(testthresholdfilter
     src/Image/Image.cpp
     src/Filters/colour/ThresholdFilter.cpp
-    tests/image/test_filter_threshold.cpp
+    tests/ImageAndVolume/test_filter_threshold.cpp
     ${HEADER_FILES}
 )
 
@@ -44,7 +44,13 @@ enable_testing()
 # Tests
 
 add_executable(test_image_basic
-    tests/image/test_image_basic.cpp
+    tests/ImageAndVolume/test_image_basic.cpp
+    src/Image/Image.cpp
+)
+
+add_executable(test_volume
+    tests/ImageAndVolume/test_volume_basic.cpp
+    src/Volume/Volume.cpp
     src/Image/Image.cpp
 )
 
@@ -53,6 +59,8 @@ include(CTest)
 enable_testing()
 
 add_test(NAME ImageTests COMMAND test_image_basic)
+add_test(NAME LegacyImageTests COMMAND testimagebasic)
+add_test(NAME ThresholdFilterTests COMMAND testthresholdfilter)
 
 # Provided tests
 include(${CMAKE_SOURCE_DIR}/cmdtests.cmake)
