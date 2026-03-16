@@ -1,6 +1,6 @@
-#include "../../Filter.h"
-#include "../../image/Image.h"
-#include "../../utils/Median.h"
+#include "Filters/Filter.h"
+#include "Image/Image.h"
+#include "utils/Median.h"
 #include <vector>
 #include <stdexcept>
 #include <utility> // For std::move

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../../Filter.h" // Jump up to src/Filters/
+#include "Filters/Filter.h"
 
 /**
  * @brief Abstract base for all blur filters (Gaussian, Box, Median).

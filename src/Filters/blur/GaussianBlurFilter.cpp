@@ -1,6 +1,6 @@
-#include "../../Filter.h"
-#include "../../image/Image.h"
-#include "../../utils/Convolution.h"
+#include "Filters/Filter.h"
+#include "Image/Image.h"
+#include "utils/Convolution.h"
 #include <vector>
 #include <cmath>
 #include <stdexcept>
