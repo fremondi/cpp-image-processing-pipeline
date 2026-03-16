@@ -32,8 +32,8 @@ enable_testing()
 
 # Tests
 
-add_executable(test_image
-    tests/test_image.cpp
+add_executable(test_image_basic
+    tests/image/test_image_basic.cpp
     src/Image/Image.cpp
 )
 
@@ -41,7 +41,7 @@ add_executable(test_image
 include(CTest)
 enable_testing()
 
-add_test(NAME ImageTests COMMAND test_image)
+add_test(NAME ImageTests COMMAND test_image_basic)
 
 # Provided tests
 include(${CMAKE_SOURCE_DIR}/cmdtests.cmake)
