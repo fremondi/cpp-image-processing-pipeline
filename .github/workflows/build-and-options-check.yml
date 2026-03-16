@@ -1,12 +1,8 @@
-name: compile and check command line options
+name: Euler CI/CD
 
 on:
   push:
-    branches:
-      - main
   pull_request:
-    branches:
-      - main
 
 jobs:
   build-and-test:
@@ -20,8 +16,58 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v4
 
+    - name: Install Clang-Tidy
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y clang-tidy
+
+    - name: Enforce Code Restrictions
+      run: |
+        EXIT_CODE=0
+        
+        # Search all C++ source and header files in the repository
+        FILES=$(find . -type f \( -name "*.cpp" -o -name "*.hpp" -o -name "*.h" -o -name "*.c" \))
+
+        for f in $FILES; do
+          # 1. Check for OpenCV (<opencv2/...> headers or cv:: namespace)
+          if grep -nHE "#include\s*<opencv2|cv::" "$f"; then
+            echo "::error file=$f::OpenCV usage is strictly prohibited."
+            EXIT_CODE=1
+          fi
+
+          # 2. Check for std::sort and std::nth_element
+          if grep -nHE "std::sort|std::nth_element" "$f"; then
+            echo "::error file=$f::std::sort and std::nth_element are prohibited."
+            EXIT_CODE=1
+          fi
+
+          # 3. Check for sorted STL containers
+          # This checks for the types, as well as the specific headers
+          if grep -nHE "std::map|std::set|std::multiset|std::priority_queue|#include\s*<map>|#include\s*<set>|#include\s*<queue>" "$f"; then
+            echo "::error file=$f::Sorted STL containers (map, set, multiset, priority_queue) are prohibited."
+            EXIT_CODE=1
+          fi
+        done
+
+        # 4. Enforce NO External Libraries via CMakeLists.txt
+        # Fails if find_package is used. (Ignoring GTest/Catch2 if you use them for testing)
+        # If you don't use GTest/Catch2, you can remove the pipelined `grep -vE` entirely.
+        if grep -nHE "^[^#]*find_package" CMakeLists.txt | grep -vE "GTest|Catch2"; then
+           echo "::error file=CMakeLists.txt::External libraries (via find_package) are prohibited. Only standard libraries allowed."
+           EXIT_CODE=1
+        fi
+
+        exit $EXIT_CODE
+
     - name: Configure CMake
-      run: cmake -S . -B build
+      # Added -DCMAKE_EXPORT_COMPILE_COMMANDS=ON so clang-tidy knows how the project is built
+      run: cmake -S . -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+
+    - name: Run Clang-Tidy Linting
+      run: |
+        # Run clang-tidy on all .cpp files, using the build directory for compile commands
+        # --warnings-as-errors=* forces the CI to fail if linting fails
+        find . -type f -name "*.cpp" | xargs clang-tidy -p build/ --warnings-as-errors=*
 
     - name: Build
       run: cmake --build build
