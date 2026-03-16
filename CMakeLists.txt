@@ -20,8 +20,19 @@ add_executable(APImageFilters
     src/Image/Image.cpp
     src/Filters/colour/ThresholdFilter.cpp
     src/Filters/colour/SaltPepperNoise.cpp
-    #src/Slice.cpp
-    #src/Volume.cpp
+    ${HEADER_FILES}
+)
+
+add_executable(testimagebasic
+    src/Image/Image.cpp
+    tests/image/test_image_basic.cpp
+    ${HEADER_FILES}
+)
+
+add_executable(testthresholdfilter
+    src/Image/Image.cpp
+    src/Filters/colour/ThresholdFilter.cpp
+    tests/image/test_filter_threshold.cpp
     ${HEADER_FILES}
 )
 
