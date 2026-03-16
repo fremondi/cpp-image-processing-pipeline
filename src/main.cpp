@@ -1,3 +1,17 @@
+// A minimal example file showing how to include the stb image headers,
+// and how to read and write image files using these headers.
+//
+// Compilation with (e.g.):
+//    g++-15 main.cpp -o main [MacOS]
+//    g++ main.cpp -o main [Ubuntu/WSL]
+//
+// Minimal example written by T.M. Davison (2023-26) [CHANGE THIS!]
+
+// #define STB_IMAGE_IMPLEMENTATION
+#include "stb_image.h"
+// #define STB_IMAGE_WRITE_IMPLEMENTATION
+#include "stb_image_write.h"
+
 #include <iostream>
 #include <string>
 #include <vector>

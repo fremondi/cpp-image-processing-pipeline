@@ -29,5 +29,19 @@ add_executable(APImageFilters
 include(CTest)
 enable_testing()
 
-# Include the tests
+
+# Tests
+
+add_executable(test_image_basic
+    tests/image/test_image_basic.cpp
+    src/Image/Image.cpp
+)
+
+# Enable testing
+include(CTest)
+enable_testing()
+
+add_test(NAME ImageTests COMMAND test_image_basic)
+
+# Provided tests
 include(${CMAKE_SOURCE_DIR}/cmdtests.cmake)
