@@ -1,6 +1,6 @@
 #include "Filters/Filter.h"
 #include "Image/Image.h"
-#include "utils/Convolution.h"
+#include "Utils/Convolution.h"
 #include <vector>
 #include <stdexcept>
 
