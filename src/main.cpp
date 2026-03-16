@@ -15,8 +15,8 @@
 #include <iostream>
 
 // Uncomment these as you start to implement the different classes
- #include "Image/Image.h"
-// #include "Filter.h"
+#include "Image/Image.h"
+#include "Filters/Filter.h"
 // #include "Volume.h"
 // #include "Projection.h"
 // #include "Slice.h"
@@ -48,6 +48,38 @@ int main(int argc, char* argv[]) {
     // The Image class stores the pixel data inside a std::vector,
     // which automatically frees memory when the object goes out of scope.
     // (Equivalent role to stbi_image_free in the original example.)
+
+    // Greyscale conversion example:
+    Image gracehopperImg = Image::loadPNG("../Images/gracehopper.png");
+
+    /*
+        Create a GreyscaleFilter object.
+
+        Filters operate directly on the Image object and modify it
+        in-place via the apply(Image&) method.
+    */
+    GreyscaleFilter greyscale;
+    /*
+        Apply the greyscale conversion to the image.
+
+        Each pixel's RGB values are converted to a single luminance value
+        using the formula:
+
+            grey = 0.2126R + 0.7152G + 0.0722B
+
+        The resulting value replaces the R, G and B channels so that
+        the output image remains a 3-channel image.
+    */
+    greyscale.apply(gracehopperImg);
+    /*
+        Save the processed image.
+
+        The output file will be written to the build/ folder
+        when running through CMake, which is already gitignored.
+    */
+    gracehopperImg.savePNG("gracehopper_greyscale.png");
+
+    std::cout << "Saved greyscale image\n";
 
     return 0;
 }
