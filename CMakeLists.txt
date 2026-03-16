@@ -24,23 +24,16 @@ add_executable(APImageFilters
     ${HEADER_FILES}
 )
 
-add_executable(testimagebasic
-    src/Image/Image.cpp
-    tests/ImageAndVolume/test_image_basic.cpp
-    ${HEADER_FILES}
-)
-
 add_executable(testthresholdfilter
     src/Image/Image.cpp
-    src/Filters/colour/ThresholdFilter.cpp
+    src/Filters/colour_correction/ThresholdFilter.cpp
     tests/Filters/test_filter_threshold.cpp
-    ${HEADER_FILES}
 )
 
 add_executable(testsaltpepper 
     tests/Filters/test_saltpepper.cpp 
     src/Image/Image.cpp 
-    src/Filters/colour/SaltPepperNoise.cpp
+    src/Filters/colour_correction/SaltPepperNoise.cpp
 )
 
 # Enable testing
@@ -62,20 +55,17 @@ add_executable(test_volume
 )
 
 add_executable(test_greyscale
-    tests/image/test_greyscale.cpp
+    tests/ImageAndVolume/test_greyscale.cpp
     src/Image/Image.cpp
     src/Filters/colour_correction/GreyscaleFilter.cpp
 )
 
-# Enable testing
-include(CTest)
-enable_testing()
-
 add_test(NAME GreyscaleTests COMMAND test_greyscale)
 
 add_test(NAME ImageTests COMMAND test_image_basic)
-add_test(NAME LegacyImageTests COMMAND testimagebasic)
 add_test(NAME ThresholdFilterTests COMMAND testthresholdfilter)
+add_test(NAME SaltPepperTests COMMAND testsaltpepper)
+add_test(NAME VolumeTests COMMAND test_volume)
 
 # Provided tests
 include(${CMAKE_SOURCE_DIR}/cmdtests.cmake)
