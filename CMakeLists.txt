@@ -19,7 +19,7 @@ add_executable(APImageFilters
     src/main.cpp
     src/Image/Image.cpp
     src/Filters/colour/ThresholdFilter.cpp
-    #src/Projection.cpp
+    src/Filters/colour/SaltPepperNoise.cpp
     #src/Slice.cpp
     #src/Volume.cpp
     ${HEADER_FILES}

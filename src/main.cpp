@@ -86,7 +86,24 @@ int main(int argc, char* argv[]) {
             // else if (arg == "--emboss" || arg == "-m") { ... }
 
             // --- SALT AND PEPPER NOISE ---
-            // else if (arg == "--saltpepper" || arg == "-n") { ... }
+            else if (arg == "--saltpepper" || arg == "-n") {
+                // Ensure there is actually another argument after the flag
+                // and that we aren't accidentally reading the output filename (argc - 1)
+                if (i + 1 >= argc - 1) {
+                    throw std::invalid_argument("Salt and pepper filter requires an <amount> percentage.");
+                }
+                
+                // Increment 'i' to consume the next argument, and parse it as a float
+                float amount = std::stof(argv[++i]); 
+                
+                // Enforce logical bounds (0 to 100 percent)
+                if (amount < 0.0f || amount > 100.0f) {
+                    throw std::invalid_argument("Salt and pepper amount must be between 0 and 100.");
+                }
+
+                // Add it to our polymorphic filter pipeline
+                filters.push_back(std::make_unique<SaltPepperFilter>(amount));
+            }
 
 
             // ---------------------------------------------------------
