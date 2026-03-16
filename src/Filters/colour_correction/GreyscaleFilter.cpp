@@ -1,4 +1,4 @@
-#include "Filters/Filter.h"
+#include "Filters/colour_correction/GreyscaleFilter.h"
 #include "Image/Image.h"
 
 #include <algorithm>

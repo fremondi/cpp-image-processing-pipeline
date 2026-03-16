@@ -39,11 +39,11 @@ add_executable(test_greyscale
     src/Filters/colour_correction/GreyscaleFilter.cpp
 )
 
-add_test(NAME GreyscaleTests COMMAND test_greyscale)
-
 # Enable testing
 include(CTest)
 enable_testing()
+
+add_test(NAME GreyscaleTests COMMAND test_greyscale)
 
 add_test(NAME ImageTests COMMAND test_image_basic)
 
