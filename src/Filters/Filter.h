@@ -6,6 +6,11 @@
 class Image;
 class Volume;
 
+enum class ThresholdType {
+    HSV,
+    HSL
+};
+
 /**
  * @brief Abstract base class for all 2D image filters.
  *

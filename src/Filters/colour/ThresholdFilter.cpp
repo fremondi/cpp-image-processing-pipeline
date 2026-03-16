@@ -1,26 +1,20 @@
-#include "ThresholdFilter.h"
+#include "Filters/Filter.h"
 #include "Image/Image.h"
 #include <algorithm>
 
 // Constructor implementation
-Threshold::Threshold(int value, ThresholdType type) 
-    : threshold_value(value), type(type) {}
-
-// name() implementation
-std::string Threshold::name() const {
-    std::string type_str = (type == ThresholdType::HSV) ? "HSV" : "HSL";
-    return "Threshold Filter (Value: " + std::to_string(threshold_value) + ", Type: " + type_str + ")";
-}
+ThresholdFilter::ThresholdFilter(int threshold, const std::string& colourspace) 
+    : threshold_(threshold), colourspace_(colourspace) {}
 
 // apply() implementation
-void Threshold::apply(Image& image) {
+void ThresholdFilter::apply(Image& image) {
     for (int y = 0; y < image.height(); ++y) {
         for (int x = 0; x < image.width(); ++x) {
             
             // Greyscale input
             if (image.channels() == 1) {
                 unsigned char val = image.at(x, y, 0);
-                image.at(x, y, 0) = (val > threshold_value) ? 255 : 0;
+                image.at(x, y, 0) = (val > threshold_) ? 255 : 0;
             } 
             // RGB input
             else if (image.channels() >= 3) {
@@ -32,14 +26,14 @@ void Threshold::apply(Image& image) {
                 unsigned char min_val = std::min({r, g, b});
 
                 int intensity = 0;
-                if (type == ThresholdType::HSV) {
+                if (colourspace_ == "HSV") {
                     intensity = max_val; // HSV Value is just the max of RGB
                 } else {
                     intensity = (max_val + min_val) / 2; // HSL Lightness
                 }
 
                 // Determine if the pixel passes the threshold
-                unsigned char out_val = (intensity > threshold_value) ? 255 : 0;
+                unsigned char out_val = (intensity > threshold_) ? 255 : 0;
                 
                 image.at(x, y, 0) = out_val;
                 image.at(x, y, 1) = out_val;

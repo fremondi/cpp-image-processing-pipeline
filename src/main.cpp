@@ -6,7 +6,6 @@
 
 #include "Image/Image.h"
 #include "Filters/Filter.h"
-#include "Filters/colour/ThresholdFilter.h"
 
 int main(int argc, char* argv[]) {
     // Argument Validation
@@ -42,22 +41,25 @@ int main(int argc, char* argv[]) {
                     throw std::invalid_argument("Threshold filter requires a <value>.");
                 }
                 
+                // Parse the mandatory <value>
                 int value = std::stoi(argv[++i]); 
-                ThresholdType type = ThresholdType::HSV;
+                
+                // CHANGE 1: Use a std::string instead of the old enum
+                std::string type = "HSV"; 
 
-                // Check if type was specified
+                // Peek at the NEXT argument to see if it's the optional <type>
                 if (i + 1 < argc - 1) {
                     std::string next_arg = argv[i + 1];
-                    if (next_arg == "HSL") {
-                        type = ThresholdType::HSL;
-                        i++; // Consume the optional argument
-                    } else if (next_arg == "HSV") {
-                        type = ThresholdType::HSV;
+                    
+                    // CHANGE 2: Just assign the string directly if it's valid
+                    if (next_arg == "HSL" || next_arg == "HSV") {
+                        type = next_arg; 
                         i++; // Consume the optional argument
                     }
                 }
 
-                filters.push_back(std::make_unique<Threshold>(value, type));
+                // CHANGE 3: Make sure you are using ThresholdFilter, not Threshold
+                filters.push_back(std::make_unique<ThresholdFilter>(value, type));
             }
 
             // --- GREYSCALE FILTER ---
