@@ -9,7 +9,6 @@
 #include "Filters/colour/ThresholdFilter.h"
 #include "Filters/colour/SaltPepperNoise.h"
 
-
 int main(int argc, char* argv[]) {
     // Argument Validation
     if (argc < 4) {
@@ -44,81 +43,133 @@ int main(int argc, char* argv[]) {
                     throw std::invalid_argument("Threshold filter requires a <value>.");
                 }
                 
-                // Parse the mandatory <value>
                 int value = std::stoi(argv[++i]); 
-                
-                // CHANGE 1: Use a std::string instead of the old enum
                 std::string type = "HSV"; 
 
-                // Peek at the NEXT argument to see if it's the optional <type>
                 if (i + 1 < argc - 1) {
                     std::string next_arg = argv[i + 1];
-                    
-                    // CHANGE 2: Just assign the string directly if it's valid
                     if (next_arg == "HSL" || next_arg == "HSV") {
                         type = next_arg; 
-                        i++; // Consume the optional argument
+                        i++; 
                     }
                 }
-
-                // CHANGE 3: Make sure you are using ThresholdFilter, not Threshold
                 filters.push_back(std::make_unique<ThresholdFilter>(value, type));
             }
 
-            // --- GREYSCALE FILTER ---
-            // else if (arg == "--greyscale" || arg == "-g") {
-            //     filters.push_back(std::make_unique<Greyscale>());
-            // }
-
-            // --- BRIGHTNESS FILTER ---
-            // else if (arg == "--brightness" || arg == "-b") { ... }
-
-            // --- HISTOGRAM EQUALISATION ---
-            // else if (arg == "--histogram" || arg == "-h") { ... }
-
-            // --- BLUR FILTER ---
-            // else if (arg == "--blur" || arg == "-r") { ... }
-
-            // --- EDGE DETECTION ---
-            // else if (arg == "--edge" || arg == "-e") { ... }
-
-            // --- LAPLACIAN SHARPENING ---
-            // else if (arg == "--sharpen" || arg == "-L") { ... }
-
-            // --- EMBOSS FILTER ---
-            // else if (arg == "--emboss" || arg == "-m") { ... }
-
             // --- SALT AND PEPPER NOISE ---
             else if (arg == "--saltpepper" || arg == "-n") {
-                // Ensure there is actually another argument after the flag
-                // and that we aren't accidentally reading the output filename (argc - 1)
                 if (i + 1 >= argc - 1) {
                     throw std::invalid_argument("Salt and pepper filter requires an <amount> percentage.");
                 }
                 
-                // Increment 'i' to consume the next argument, and parse it as a float
                 float amount = std::stof(argv[++i]); 
                 
-                // Enforce logical bounds (0 to 100 percent)
                 if (amount < 0.0f || amount > 100.0f) {
                     throw std::invalid_argument("Salt and pepper amount must be between 0 and 100.");
                 }
-
-                // Add it to our polymorphic filter pipeline
                 filters.push_back(std::make_unique<SaltPepperFilter>(amount));
             }
 
+            // --- GREYSCALE FILTER ---
+            else if (arg == "--greyscale" || arg == "-g") {
+                std::cout << "Warning: Greyscale filter parsed but not yet implemented.\n";
+                // No arguments to consume
+            }
+
+            // --- BRIGHTNESS FILTER ---
+            else if (arg == "--brightness" || arg == "-b") {
+                if (i + 1 >= argc - 1) throw std::invalid_argument("Brightness requires a <value>.");
+                i++; // Consume the <value>
+                std::cout << "Warning: Brightness filter parsed but not yet implemented.\n";
+            }
+
+            // --- HISTOGRAM EQUALISATION ---
+            else if (arg == "--histogram" || arg == "-h") {
+                // Peek for optional <type> (HSV/HSL)
+                if (i + 1 < argc - 1) {
+                    std::string next_arg = argv[i + 1];
+                    if (next_arg == "HSV" || next_arg == "HSL") {
+                        i++; // Consume the optional <type>
+                    }
+                }
+                std::cout << "Warning: Histogram Equalisation parsed but not yet implemented.\n";
+            }
+
+            // --- BLUR FILTER ---
+            else if (arg == "--blur" || arg == "-r") {
+                if (i + 2 >= argc - 1) throw std::invalid_argument("Blur requires <type> and <size>.");
+                std::string type = argv[++i]; // Consume <type>
+                i++;                          // Consume <size>
+                
+                // If type is Gaussian, there might be a 3rd argument for <stdev>
+                // We check if the next argument doesn't start with '-' to guess if it's a number
+                if (type == "Gaussian" && i + 1 < argc - 1 && argv[i + 1][0] != '-') {
+                    i++; // Consume <stdev>
+                }
+                std::cout << "Warning: Blur filter parsed but not yet implemented.\n";
+            }
+
+            // --- EDGE DETECTION ---
+            else if (arg == "--edge" || arg == "-e") {
+                if (i + 1 >= argc - 1) throw std::invalid_argument("Edge requires a <type>.");
+                i++; // Consume <type>
+                std::cout << "Warning: Edge Detection parsed but not yet implemented.\n";
+            }
+
+            // --- LAPLACIAN SHARPENING ---
+            else if (arg == "--sharpen" || arg == "-L") {
+                std::cout << "Warning: Sharpen filter parsed but not yet implemented.\n";
+                // No arguments to consume
+            }
+
+            // --- EMBOSS FILTER ---
+            else if (arg == "--emboss" || arg == "-m") {
+                if (i + 2 >= argc - 1) throw std::invalid_argument("Emboss requires <strength> and <direction>.");
+                i += 2; // Consume <strength> and <direction>
+                
+                // Peek for optional <type>
+                if (i + 1 < argc - 1) {
+                    std::string next_arg = argv[i + 1];
+                    if (next_arg == "HSV" || next_arg == "HSL") {
+                        i++; // Consume <type>
+                    }
+                }
+                std::cout << "Warning: Emboss filter parsed but not yet implemented.\n";
+            }
 
             // ---------------------------------------------------------
             // VOLUME PROCESSING OPTIONS
             // ---------------------------------------------------------
             
-            // else if (arg == "--first" || arg == "-f") { ... }
-            // else if (arg == "--last" || arg == "-l") { ... }
-            // else if (arg == "--extension" || arg == "-x") { ... }
-            // else if (arg == "--slice" || arg == "-s") { ... }
-            // else if (arg == "--projection" || arg == "-p") { ... }
-
+            else if (arg == "--first" || arg == "-f") {
+                if (i + 1 >= argc - 1) throw std::invalid_argument("Volume --first requires an <index>.");
+                i++; // Consume <index>
+                std::cout << "Warning: Volume --first parsed but not yet implemented.\n";
+            }
+            else if (arg == "--last" || arg == "-l") {
+                if (i + 1 >= argc - 1) throw std::invalid_argument("Volume --last requires an <index>.");
+                i++; // Consume <index>
+                std::cout << "Warning: Volume --last parsed but not yet implemented.\n";
+            }
+            else if (arg == "--extension" || arg == "-x") {
+                if (i + 1 >= argc - 1) throw std::invalid_argument("Volume --extension requires an <ext>.");
+                i++; // Consume <ext>
+                std::cout << "Warning: Volume --extension parsed but not yet implemented.\n";
+            }
+            else if (arg == "--slice" || arg == "-s") {
+                if (i + 2 >= argc - 1) throw std::invalid_argument("Volume --slice requires <plane> and <constant>.");
+                i += 2; // Consume <plane> and <constant>
+                std::cout << "Warning: Volume --slice parsed but not yet implemented.\n";
+            }
+            else if (arg == "--projection" || arg == "-p") {
+                if (i + 1 >= argc - 1) throw std::invalid_argument("Volume --projection requires a <type>.");
+                i++; // Consume <type>
+                std::cout << "Warning: Volume --projection parsed but not yet implemented.\n";
+            }
+            
+            // ---------------------------------------------------------
+            // UNKNOWN OPTION CATCH-ALL
+            // ---------------------------------------------------------
             else {
                 throw std::invalid_argument("Unknown command line option: " + arg);
             }
@@ -139,7 +190,6 @@ int main(int argc, char* argv[]) {
             img.savePNG(output_path);
         } 
         else {
-            // Volume logic will go here
             std::cout << "Volume processing not yet implemented.\n";
         }
 
