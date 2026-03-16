@@ -41,22 +41,12 @@ add_executable(testthresholdfilter
     ${HEADER_FILES}
 )
 
-<<<<<<< HEAD
-=======
 add_executable(testsaltpepper 
     tests/Filters/test_saltpepper.cpp 
     src/Image/Image.cpp 
     src/Filters/colour/SaltPepperNoise.cpp
 )
 
-# Enable testing
-include(CTest)
-enable_testing()
-
-
-# Tests
-
->>>>>>> origin/main
 add_executable(test_image_basic
     tests/ImageAndVolume/test_image_basic.cpp
     src/Image/Image.cpp
@@ -86,6 +76,7 @@ add_test(NAME VolumeTests COMMAND test_volume)
 add_test(NAME ProjectionTests COMMAND test_projection)
 add_test(NAME LegacyImageTests COMMAND testimagebasic)
 add_test(NAME ThresholdFilterTests COMMAND testthresholdfilter)
+add_test(NAME SaltPepperTests COMMAND testsaltpepper)
 
 # Provided tests
 include(${CMAKE_SOURCE_DIR}/cmdtests.cmake)
