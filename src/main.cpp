@@ -16,10 +16,12 @@
 
 // Uncomment these as you start to implement the different classes
 #include "Image/Image.h"
-#include "Filters/Filter.h"
+// #include "Filters/Filter.h"
 // #include "Volume.h"
 // #include "Projection.h"
 // #include "Slice.h"
+
+#include "Filters/colour_correction/GreyscaleFilter.h"
 
 int main(int argc, char* argv[]) {
 

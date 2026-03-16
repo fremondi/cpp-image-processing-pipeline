@@ -78,13 +78,6 @@ protected:
 // Concrete 2D filter declarations
 // ---------------------------------------------------------------------------
 
-/** Converts the image to greyscale. */
-class GreyscaleFilter : public Filter {
-public:
-    void apply(Image& image) override;
-    std::string name() const override { return "Greyscale"; }
-};
-
 /**
  * @brief Adjusts image brightness by an integer offset, or sets the mean
  *        pixel value to 128 when autoMode is true.
