@@ -1,4 +1,5 @@
 #include "Filters/Filter.h"
+#include "Filters/colour/ThresholdFilter.h"
 #include "Image/Image.h"
 #include <algorithm>
 

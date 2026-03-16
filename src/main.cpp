@@ -6,6 +6,9 @@
 
 #include "Image/Image.h"
 #include "Filters/Filter.h"
+#include "Filters/colour/ThresholdFilter.h"
+#include "Filters/colour/SaltPepperNoise.h"
+
 
 int main(int argc, char* argv[]) {
     // Argument Validation
