@@ -218,39 +218,6 @@ private:
     std::string colourspace_;
 };
 
-/**
- * @brief Adds salt-and-pepper noise to the image.
- * @param amount Noise density as a percentage in [0, 100].
- */
-class SaltPepperFilter : public Filter {
-public:
-    explicit SaltPepperFilter(float amount);
-
-    void apply(Image& image) override;
-    std::string name() const override { return "SaltPepper"; }
-
-private:
-    float amount_;
-};
-
-/**
- * @brief Threshold filter: binarises the image.
- * @param threshold   Cut-off value in [0, 255].
- * @param colourspace "HSV" (default) or "HSL". Ignored for greyscale images.
- */
-class ThresholdFilter : public Filter {
-public:
-    ThresholdFilter(int threshold,
-                    const std::string& colourspace = "HSV");
-
-    void apply(Image& image) override;
-    std::string name() const override { return "Threshold"; }
-
-private:
-    int         threshold_;
-    std::string colourspace_;
-};
-
 // =============================================================================
 // 3D Volume Filters
 // =============================================================================
