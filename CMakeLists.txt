@@ -33,7 +33,13 @@ enable_testing()
 # Tests
 
 add_executable(test_image_basic
-    tests/image/test_image_basic.cpp
+    tests/ImageAndVolume/test_image_basic.cpp
+    src/Image/Image.cpp
+)
+
+add_executable(test_volume
+    tests/ImageAndVolume/test_volume_basic.cpp
+    src/Volume/Volume.cpp
     src/Image/Image.cpp
 )
 

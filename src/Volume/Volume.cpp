@@ -1,108 +1,81 @@
-#pragma once
+#include "Volume.h"
 
-#include <vector>
-#include <string>
-#include "Image.h"
+#include <stdexcept>
+#include <utility>
 
-/**
- * @brief 3D volume container built from a stack of 2D images.
- *
- * Responsibilities:
- *  - Store a collection of Image slices
- *  - Represent a 3D dataset (x, y, z)
- *  - Provide access to slices and voxels
- *  - Support slicing operations (x-z and y-z planes)
- *
- * Design choice:
- *  - The volume internally stores a vector of Image objects.
- *  - Each image corresponds to one z-layer in the volume.
- *
- * Coordinate convention:
- *  - x = horizontal coordinate
- *  - y = vertical coordinate
- *  - z = slice index
- *
- * Indices start from 0 internally.
- */
-class Volume {
-public:
+Volume::Volume(std::vector<Image> slices)
+    : slices_(std::move(slices)) {
+    if (slices_.empty()) {
+        throw std::invalid_argument("Volume cannot be constructed from empty slices.");
+    }
 
-    /**
-     * @brief Default constructor.
-     */
-    Volume() = default;
+    width_ = slices_[0].width();
+    height_ = slices_[0].height();
+    depth_ = static_cast<int>(slices_.size());
 
-    /**
-     * @brief Construct a volume from a set of images.
-     *
-     * @param slices Vector of image slices forming the volume.
-     *
-     * @throws std::invalid_argument if slices have inconsistent dimensions.
-     */
-    explicit Volume(std::vector<Image> slices);
+    for (const auto& img : slices_) {
+        if (img.width() != width_ || img.height() != height_) {
+            throw std::invalid_argument("All slices must have identical dimensions.");
+        }
+    }
+}
 
-    // ---------------------------------------------------------------------
-    // Metadata
-    // ---------------------------------------------------------------------
+Image& Volume::slice(int z) {
+    validateSliceIndex(z);
+    return slices_[z];
+}
 
-    int width() const noexcept { return width_; }
-    int height() const noexcept { return height_; }
-    int depth() const noexcept { return depth_; }
+const Image& Volume::slice(int z) const {
+    validateSliceIndex(z);
+    return slices_[z];
+}
 
-    bool empty() const noexcept { return slices_.empty(); }
+void Volume::validateSliceIndex(int z) const {
+    if (z < 0 || z >= depth_) {
+        throw std::out_of_range("Slice index out of range.");
+    }
+}
 
-    // ---------------------------------------------------------------------
-    // Slice access
-    // ---------------------------------------------------------------------
+unsigned char& Volume::at(int x, int y, int z, int c) {
+    validateSliceIndex(z);
+    return slices_[z].at(x, y, c);
+}
 
-    /**
-     * @brief Access slice at given z coordinate.
-     */
-    Image& slice(int z);
+const unsigned char& Volume::at(int x, int y, int z, int c) const {
+    validateSliceIndex(z);
+    return slices_[z].at(x, y, c);
+}
 
-    /**
-     * @brief Read-only access to slice.
-     */
-    const Image& slice(int z) const;
+Image Volume::sliceXZ(int y) const {
+    if (y < 0 || y >= height_) {
+        throw std::out_of_range("Y coordinate out of range.");
+    }
 
-    // ---------------------------------------------------------------------
-    // Voxel access
-    // ---------------------------------------------------------------------
+    Image output(width_, depth_, slices_[0].channels());
+    for (int z = 0; z < depth_; ++z) {
+        for (int x = 0; x < width_; ++x) {
+            for (int c = 0; c < slices_[z].channels(); ++c) {
+                output.at(x, z, c) = slices_[z].at(x, y, c);
+            }
+        }
+    }
 
-    /**
-     * @brief Access voxel value at (x,y,z).
-     */
-    unsigned char& at(int x, int y, int z, int c);
+    return output;
+}
 
-    const unsigned char& at(int x, int y, int z, int c) const;
+Image Volume::sliceYZ(int x) const {
+    if (x < 0 || x >= width_) {
+        throw std::out_of_range("X coordinate out of range.");
+    }
 
-    // ---------------------------------------------------------------------
-    // Slicing operations
-    // ---------------------------------------------------------------------
+    Image output(height_, depth_, slices_[0].channels());
+    for (int z = 0; z < depth_; ++z) {
+        for (int y = 0; y < height_; ++y) {
+            for (int c = 0; c < slices_[z].channels(); ++c) {
+                output.at(y, z, c) = slices_[z].at(x, y, c);
+            }
+        }
+    }
 
-    /**
-     * @brief Extract an x-z plane for a given y coordinate.
-     *
-     * Output image:
-     *   width  = volume width
-     *   height = volume depth
-     */
-    Image sliceXZ(int y) const;
-
-    /**
-     * @brief Extract a y-z plane for a given x coordinate.
-     */
-    Image sliceYZ(int x) const;
-
-private:
-
-    void validateSliceIndex(int z) const;
-
-private:
-
-    int width_ = 0;
-    int height_ = 0;
-    int depth_ = 0;
-
-    std::vector<Image> slices_;
-};
+    return output;
+}
