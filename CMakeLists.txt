@@ -32,8 +32,14 @@ add_executable(testimagebasic
 add_executable(testthresholdfilter
     src/Image/Image.cpp
     src/Filters/colour/ThresholdFilter.cpp
-    tests/ImageAndVolume/test_filter_threshold.cpp
+    tests/Filters/test_filter_threshold.cpp
     ${HEADER_FILES}
+)
+
+add_executable(testsaltpepper 
+    tests/Filters/test_saltpepper.cpp 
+    src/Image/Image.cpp 
+    src/Filters/colour/SaltPepperNoise.cpp
 )
 
 # Enable testing
