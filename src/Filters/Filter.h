@@ -99,21 +99,6 @@ private:
 };
 
 /**
- * @brief Histogram equalisation.
- * @param colourspace "HSV" (default) or "HSL". Ignored for greyscale images.
- */
-class HistogramFilter : public Filter {
-public:
-    explicit HistogramFilter(const std::string& colourspace = "HSV");
-
-    void apply(Image& image) override;
-    std::string name() const override { return "Histogram"; }
-
-private:
-    std::string colourspace_;
-};
-
-/**
  * @brief Gaussian blur filter.
  * @param kernelSize Positive odd integer for the kernel size.
  * @param stdev      Standard deviation of the Gaussian kernel.

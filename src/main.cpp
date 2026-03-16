@@ -24,6 +24,7 @@
 #include "Filters/colour_correction/SaltPepperNoise.h"
 
 #include "Filters/colour_correction/GreyscaleFilter.h"
+#include "Filters/colour_correction/HistogramFilter.h"
 
 int main(int argc, char* argv[]) {
     // Argument Validation
@@ -101,14 +102,17 @@ int main(int argc, char* argv[]) {
 
             // --- HISTOGRAM EQUALISATION ---
             else if (arg == "--histogram" || arg == "-h") {
-                // Peek for optional <type> (HSV/HSL)
+                std::string type = "HSV";
+
                 if (i + 1 < argc - 1) {
                     std::string next_arg = argv[i + 1];
                     if (next_arg == "HSV" || next_arg == "HSL") {
-                        i++; // Consume the optional <type>
+                        type = next_arg;
+                        i++;
                     }
                 }
-                std::cout << "Warning: Histogram Equalisation parsed but not yet implemented.\n";
+
+                filters.push_back(std::make_unique<HistogramFilter>(type));
             }
 
             // --- BLUR FILTER ---
