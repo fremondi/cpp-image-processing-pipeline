@@ -37,6 +37,14 @@ add_executable(test_image_basic
     src/Image/Image.cpp
 )
 
+add_executable(test_greyscale
+    tests/image/test_greyscale.cpp
+    src/Image/Image.cpp
+    src/Filters/Filter.cpp
+)
+
+add_test(NAME GreyscaleTests COMMAND test_greyscale)
+
 # Enable testing
 include(CTest)
 enable_testing()
