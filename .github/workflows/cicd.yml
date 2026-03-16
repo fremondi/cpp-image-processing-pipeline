@@ -19,7 +19,7 @@ jobs:
     - name: Install Clang-Tidy
       run: |
         sudo apt-get update
-        sudo apt-get install -y clang-tidy
+        sudo apt-get install -y clang-tidy doxygen graphviz
 
     - name: Enforce Code Restrictions
       run: |
@@ -87,3 +87,12 @@ jobs:
         fail_on_failure: true
         require_passed_tests: true
         include_passed: true
+
+    - name: Build Doxygen Documentation
+      run: doxygen Doxyfile
+
+    - name: Upload Documentation Artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: doxygen-docs
+        path: html/
