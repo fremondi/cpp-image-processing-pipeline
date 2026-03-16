@@ -5,7 +5,7 @@
 
 #include "Image/Image.h"
 // Adjust this include path to match exactly what you named the header!
-#include "Filters/colour/SaltPepperNoise.h" 
+#include "Filters/colour_correction/SaltPepperNoise.h" 
 
 // -----------------------------------------------------------------------------
 // Test 1: 0% Noise (No changes should occur)
