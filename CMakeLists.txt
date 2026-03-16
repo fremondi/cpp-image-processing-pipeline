@@ -17,19 +17,47 @@ file(GLOB_RECURSE HEADER_FILES ${CMAKE_SOURCE_DIR}/src/*.h)
 # Note, you will need to uncomment different files here as you start to add them to your project
 add_executable(APImageFilters
     src/main.cpp
-    # src/Filters/Filter.cpp
-    src/Filters/colour_correction/GreyscaleFilter.cpp
     src/Image/Image.cpp
-    #src/Projection.cpp
-    #src/Slice.cpp
-    #src/Volume.cpp
+    src/Filters/colour_correction/ThresholdFilter.cpp
+    src/Filters/colour_correction/SaltPepperNoise.cpp
+    src/Filters/colour_correction/GreyscaleFilter.cpp
     ${HEADER_FILES}
 )
+
+add_executable(testimagebasic
+    src/Image/Image.cpp
+    tests/ImageAndVolume/test_image_basic.cpp
+    ${HEADER_FILES}
+)
+
+add_executable(testthresholdfilter
+    src/Image/Image.cpp
+    src/Filters/colour/ThresholdFilter.cpp
+    tests/Filters/test_filter_threshold.cpp
+    ${HEADER_FILES}
+)
+
+add_executable(testsaltpepper 
+    tests/Filters/test_saltpepper.cpp 
+    src/Image/Image.cpp 
+    src/Filters/colour/SaltPepperNoise.cpp
+)
+
+# Enable testing
+include(CTest)
+enable_testing()
+
 
 # Tests
 
 add_executable(test_image_basic
-    tests/image/test_image_basic.cpp
+    tests/ImageAndVolume/test_image_basic.cpp
+    src/Image/Image.cpp
+)
+
+add_executable(test_volume
+    tests/ImageAndVolume/test_volume_basic.cpp
+    src/Volume/Volume.cpp
     src/Image/Image.cpp
 )
 
@@ -46,6 +74,8 @@ enable_testing()
 add_test(NAME GreyscaleTests COMMAND test_greyscale)
 
 add_test(NAME ImageTests COMMAND test_image_basic)
+add_test(NAME LegacyImageTests COMMAND testimagebasic)
+add_test(NAME ThresholdFilterTests COMMAND testthresholdfilter)
 
 # Provided tests
 include(${CMAKE_SOURCE_DIR}/cmdtests.cmake)

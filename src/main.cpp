@@ -13,43 +13,208 @@
 #include "stb_image_write.h"
 
 #include <iostream>
+#include <string>
+#include <vector>
+#include <memory>
+#include <stdexcept>
 
-// Uncomment these as you start to implement the different classes
 #include "Image/Image.h"
-// #include "Filters/Filter.h"
-// #include "Volume.h"
-// #include "Projection.h"
-// #include "Slice.h"
+#include "Filters/Filter.h"
+#include "Filters/colour_correction/ThresholdFilter.h"
+#include "Filters/colour_correction/SaltPepperNoise.h"
 
 #include "Filters/colour_correction/GreyscaleFilter.h"
 
 int main(int argc, char* argv[]) {
+    // Argument Validation
+    if (argc < 4) {
+        std::cerr << "Usage: " << argv[0] << " <-i image | -d volume> [filters...] <output_image>\n";
+        return 1;
+    }
 
-    // Load the image from disk.
-    // This internally uses stb_image, but the details are hidden inside
-    // the Image::loadPNG function.
-    // Equivalent to: stbi_load(...)
-    Image img = Image::loadPNG("../Images/small.png");
+    try {
+        std::string input_flag = argv[1];
+        std::string input_path = argv[2];
+        std::string output_path = argv[argc - 1];
 
-    // Print basic information about the loaded image:
-    // width, height and number of channels.
-    // Equivalent to printing w, h, c in the original example code.
-    std::cout << "Image loaded "
-              << img.width() << " x "
-              << img.height()
-              << " channels: "
-              << img.channels()
-              << std::endl;
+        bool is_volume = false;
+        if (input_flag == "-d") {
+            is_volume = true;
+        } else if (input_flag != "-i") {
+            throw std::invalid_argument("First option must be '-i <input_image>' or '-d <data_volume>'.");
+        }
 
-    // Save the image to a new file.
-    // This internally calls stb_image_write.
-    // Equivalent to: stbi_write_png(...)
-    img.savePNG("output.png");
+        std::vector<std::unique_ptr<Filter>> filters;
 
-    // No manual memory deallocation is required here.
-    // The Image class stores the pixel data inside a std::vector,
-    // which automatically frees memory when the object goes out of scope.
-    // (Equivalent role to stbi_image_free in the original example.)
+        for (int i = 3; i < argc - 1; ++i) {
+            std::string arg = argv[i];
+
+            // ---------------------------------------------------------
+            // IMAGE PROCESSING FILTERS
+            // ---------------------------------------------------------
+
+            // --- THRESHOLD FILTER ---
+            if (arg == "--threshold" || arg == "-t") {
+                if (i + 1 >= argc - 1) {
+                    throw std::invalid_argument("Threshold filter requires a <value>.");
+                }
+                
+                int value = std::stoi(argv[++i]); 
+                std::string type = "HSV"; 
+
+                if (i + 1 < argc - 1) {
+                    std::string next_arg = argv[i + 1];
+                    if (next_arg == "HSL" || next_arg == "HSV") {
+                        type = next_arg; 
+                        i++; 
+                    }
+                }
+                filters.push_back(std::make_unique<ThresholdFilter>(value, type));
+            }
+
+            // --- SALT AND PEPPER NOISE ---
+            else if (arg == "--saltpepper" || arg == "-n") {
+                if (i + 1 >= argc - 1) {
+                    throw std::invalid_argument("Salt and pepper filter requires an <amount> percentage.");
+                }
+                
+                float amount = std::stof(argv[++i]); 
+                
+                if (amount < 0.0f || amount > 100.0f) {
+                    throw std::invalid_argument("Salt and pepper amount must be between 0 and 100.");
+                }
+                filters.push_back(std::make_unique<SaltPepperFilter>(amount));
+            }
+
+            // --- GREYSCALE FILTER ---
+            else if (arg == "--greyscale" || arg == "-g") {
+                std::cout << "Warning: Greyscale filter parsed but not yet implemented.\n";
+                // No arguments to consume
+            }
+
+            // --- BRIGHTNESS FILTER ---
+            else if (arg == "--brightness" || arg == "-b") {
+                if (i + 1 >= argc - 1) throw std::invalid_argument("Brightness requires a <value>.");
+                i++; // Consume the <value>
+                std::cout << "Warning: Brightness filter parsed but not yet implemented.\n";
+            }
+
+            // --- HISTOGRAM EQUALISATION ---
+            else if (arg == "--histogram" || arg == "-h") {
+                // Peek for optional <type> (HSV/HSL)
+                if (i + 1 < argc - 1) {
+                    std::string next_arg = argv[i + 1];
+                    if (next_arg == "HSV" || next_arg == "HSL") {
+                        i++; // Consume the optional <type>
+                    }
+                }
+                std::cout << "Warning: Histogram Equalisation parsed but not yet implemented.\n";
+            }
+
+            // --- BLUR FILTER ---
+            else if (arg == "--blur" || arg == "-r") {
+                if (i + 2 >= argc - 1) throw std::invalid_argument("Blur requires <type> and <size>.");
+                std::string type = argv[++i]; // Consume <type>
+                i++;                          // Consume <size>
+                
+                // If type is Gaussian, there might be a 3rd argument for <stdev>
+                // We check if the next argument doesn't start with '-' to guess if it's a number
+                if (type == "Gaussian" && i + 1 < argc - 1 && argv[i + 1][0] != '-') {
+                    i++; // Consume <stdev>
+                }
+                std::cout << "Warning: Blur filter parsed but not yet implemented.\n";
+            }
+
+            // --- EDGE DETECTION ---
+            else if (arg == "--edge" || arg == "-e") {
+                if (i + 1 >= argc - 1) throw std::invalid_argument("Edge requires a <type>.");
+                i++; // Consume <type>
+                std::cout << "Warning: Edge Detection parsed but not yet implemented.\n";
+            }
+
+            // --- LAPLACIAN SHARPENING ---
+            else if (arg == "--sharpen" || arg == "-L") {
+                std::cout << "Warning: Sharpen filter parsed but not yet implemented.\n";
+                // No arguments to consume
+            }
+
+            // --- EMBOSS FILTER ---
+            else if (arg == "--emboss" || arg == "-m") {
+                if (i + 2 >= argc - 1) throw std::invalid_argument("Emboss requires <strength> and <direction>.");
+                i += 2; // Consume <strength> and <direction>
+                
+                // Peek for optional <type>
+                if (i + 1 < argc - 1) {
+                    std::string next_arg = argv[i + 1];
+                    if (next_arg == "HSV" || next_arg == "HSL") {
+                        i++; // Consume <type>
+                    }
+                }
+                std::cout << "Warning: Emboss filter parsed but not yet implemented.\n";
+            }
+
+            // ---------------------------------------------------------
+            // VOLUME PROCESSING OPTIONS
+            // ---------------------------------------------------------
+            
+            else if (arg == "--first" || arg == "-f") {
+                if (i + 1 >= argc - 1) throw std::invalid_argument("Volume --first requires an <index>.");
+                i++; // Consume <index>
+                std::cout << "Warning: Volume --first parsed but not yet implemented.\n";
+            }
+            else if (arg == "--last" || arg == "-l") {
+                if (i + 1 >= argc - 1) throw std::invalid_argument("Volume --last requires an <index>.");
+                i++; // Consume <index>
+                std::cout << "Warning: Volume --last parsed but not yet implemented.\n";
+            }
+            else if (arg == "--extension" || arg == "-x") {
+                if (i + 1 >= argc - 1) throw std::invalid_argument("Volume --extension requires an <ext>.");
+                i++; // Consume <ext>
+                std::cout << "Warning: Volume --extension parsed but not yet implemented.\n";
+            }
+            else if (arg == "--slice" || arg == "-s") {
+                if (i + 2 >= argc - 1) throw std::invalid_argument("Volume --slice requires <plane> and <constant>.");
+                i += 2; // Consume <plane> and <constant>
+                std::cout << "Warning: Volume --slice parsed but not yet implemented.\n";
+            }
+            else if (arg == "--projection" || arg == "-p") {
+                if (i + 1 >= argc - 1) throw std::invalid_argument("Volume --projection requires a <type>.");
+                i++; // Consume <type>
+                std::cout << "Warning: Volume --projection parsed but not yet implemented.\n";
+            }
+            
+            // ---------------------------------------------------------
+            // UNKNOWN OPTION CATCH-ALL
+            // ---------------------------------------------------------
+            else {
+                throw std::invalid_argument("Unknown command line option: " + arg);
+            }
+        }
+
+        // Execute command
+        if (!is_volume) {
+            std::cout << "Loading image: " << input_path << "\n";
+            Image img = Image::loadPNG(input_path);
+
+            // Loop through filters and apply
+            for (const auto& filter : filters) {
+                std::cout << "Applying " << filter->name() << "...\n";
+                filter->apply(img);
+            }
+
+            std::cout << "Saving image to: " << output_path << "\n";
+            img.savePNG(output_path);
+        } 
+        else {
+            std::cout << "Volume processing not yet implemented.\n";
+        }
+
+        std::cout << "Processing complete!\n";
+
+    } catch (const std::exception& e) {
+        std::cerr << "Error: " << e.what() << "\n";
+        return 1;
+    }
 
     // Greyscale conversion example:
     Image gracehopperImg = Image::loadPNG("../Images/gracehopper.png");

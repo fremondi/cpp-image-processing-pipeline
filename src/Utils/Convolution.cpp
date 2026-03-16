@@ -1,4 +1,4 @@
-#include "Convolution.h"
+#include "Utils/Convolution.h"
 #include <stdexcept>
 #include <cmath>
 #include <algorithm>

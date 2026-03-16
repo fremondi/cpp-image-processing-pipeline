@@ -1,6 +1,10 @@
 #pragma once
 
+<<<<<<< HEAD:src/utils/Convolution.h
 #include "Image/Image.h"
+=======
+#include "../Image/Image.h"
+>>>>>>> main:src/Utils/Convolution.h
 #include <vector>
 
 /**
