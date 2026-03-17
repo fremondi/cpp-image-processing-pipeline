@@ -17,13 +17,23 @@ file(GLOB_RECURSE HEADER_FILES ${CMAKE_SOURCE_DIR}/src/*.h)
 # Note, you will need to uncomment different files here as you start to add them to your project
 add_executable(APImageFilters
     src/main.cpp
-    #src/Filter.cpp
+
+    # core
     src/Image/Image.cpp
-    #src/Projection.cpp
-    #src/Slice.cpp
-    #src/Volume.cpp
+
+    # filters
+    src/Filters/sharpening/SharpenFilter.cpp
+    src/Filters/emboss/EmbossFilter.cpp
+
+    # utilities
+    src/Utils/Kernel.cpp
+    src/Utils/Convolution.cpp
+    src/Utils/HSV.cpp
+
     ${HEADER_FILES}
 )
+
+target_link_libraries(APImageFilters stdc++)
 
 # Enable testing
 include(CTest)
@@ -36,6 +46,8 @@ add_executable(test_image_basic
     tests/image/test_image_basic.cpp
     src/Image/Image.cpp
 )
+
+target_link_libraries(test_image_basic stdc++)
 
 # Enable testing
 include(CTest)

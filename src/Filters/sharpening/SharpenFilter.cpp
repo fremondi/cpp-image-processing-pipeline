@@ -1,6 +1,6 @@
 #include "SharpenFilter.h"
-#include "../../utils/Kernel.h"
-#include "../../utils/Convolution.h"
+#include "../../Utils/Kernel.h"
+#include "../../Utils/Convolution.h"
 
 #include <algorithm>
 
