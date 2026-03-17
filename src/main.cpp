@@ -23,6 +23,9 @@
 #include "Projection/projections/MIPProjection.h"
 #include "Projection/projections/MinIPProjection.h"
 #include "Projection/projections/AIPProjection.h"
+#include "Slice/Slices.h"
+#include "Slice/slices/XZSlice.h"
+#include "Slice/slices/YZSlice.h"
 
 namespace {
 
@@ -167,11 +170,11 @@ int main(int argc, char* argv[]) {
                 int size = std::stoi(argv[++i]); 
                 
                 // Safely try to parse optional standard deviation for Gaussian
-                float stdev = 0.0f; // Default if not provided
+                float stdev = 0.0f;
                 if (type == "Gaussian" && i + 1 < argc - 1 && argv[i + 1][0] != '-') {
                     try {
-                        stdev = std::stof(argv[i + 1]); // UNCOMMENTED! Now actually saves the value
-                        i++; // Only consume if it was actually a number
+                        stdev = std::stof(argv[i + 1]);
+                        i++;
                     } catch (...) { /* Not a number, ignore */ }
                 }
                 
@@ -182,7 +185,6 @@ int main(int argc, char* argv[]) {
                         std::cout << "Warning: Volume blur type '" << type << "' not yet implemented.\n";
                     }
                 } else {
-                    // 2D Image Blur Filters
                     if (type == "Box") {
                         filters.push_back(std::make_unique<BoxBlurFilter>(size));
                     } else if (type == "Median") {
@@ -297,16 +299,13 @@ int main(int argc, char* argv[]) {
                 if (i + 1 < argc - 1) {
                     process_type = "projection";
                     proj_type = argv[++i];
-                    
-                    // Safely peek ahead to see if they provided Thin Slab bounds
+
                     if (i + 2 < argc - 1 && argv[i + 1][0] != '-' && argv[i + 2][0] != '-') {
                         try {
                             proj_start = std::stoi(argv[i + 1]);
-                            proj_end = std::stoi(argv[i + 2]);
-                            i += 2; // Consume the bounds
-                        } catch (...) { 
-                            // Not integers, ignore and let them be -1
-                        }
+                            proj_end   = std::stoi(argv[i + 2]);
+                            i += 2;
+                        } catch (...) {}
                     }
                 }
             }
@@ -387,29 +386,27 @@ int main(int argc, char* argv[]) {
             Image result_img(1, 1, vol.slice(0).channels()); 
 
             if (process_type == "slice") {
-                std::cout << "Extracting slice " << slice_plane << " at index " << slice_constant << "...\n";
-                try {
-                    if (slice_plane == "XZ") {
-                        result_img = vol.sliceXZ(slice_constant);
-                    } else if (slice_plane == "YZ") {
-                        result_img = vol.sliceYZ(slice_constant);
-                    }
-                } catch (...) {
-                    std::cerr << "Warning: Slice extraction failed or unimplemented. Using fallback.\n";
+                std::cout << "Extracting slice " << slice_plane << " at coordinate " << slice_constant << "...\n";
+                std::unique_ptr<Slice> slicer;
+                if (slice_plane == "XZ") {
+                    slicer = std::make_unique<XZSlice>(slice_constant);
+                } else if (slice_plane == "YZ") {
+                    slicer = std::make_unique<YZSlice>(slice_constant);
+                } else {
+                    throw std::invalid_argument("Unknown slice plane: " + slice_plane + ". Use XZ or YZ.");
                 }
-            } 
+                result_img = slicer->compute(vol);
+            }
             else if (process_type == "projection") {
                 std::cout << "Applying " << proj_type << " projection...\n";
-                
+
                 std::unique_ptr<Projection> proj = nullptr;
 
-                // Instantiate the correct projection, passing the bounds (defaults to -1, -1)
                 if (proj_type == "MIP") {
                     proj = std::make_unique<MIPProjection>(proj_start, proj_end);
                 } else if (proj_type == "MinIP") {
                     proj = std::make_unique<MinIPProjection>(proj_start, proj_end);
                 } else if (proj_type == "AIP" || proj_type == "meanAIP" || proj_type == "medianAIP") {
-                    // Note: You may need to adjust this depending on how your AIP constructor handles mean vs median!
                     proj = std::make_unique<AIPProjection>(proj_start, proj_end);
                 } else {
                     std::cerr << "Warning: Unknown projection type '" << proj_type << "'. Using fallback.\n";
