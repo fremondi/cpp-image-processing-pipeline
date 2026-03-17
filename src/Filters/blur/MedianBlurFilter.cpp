@@ -1,4 +1,4 @@
-#include "Filters/Filter.h"
+#include "Filters/blur/MedianBlurFilter.h"
 #include "Image/Image.h"
 #include "Utils/Median.h"
 #include <vector>

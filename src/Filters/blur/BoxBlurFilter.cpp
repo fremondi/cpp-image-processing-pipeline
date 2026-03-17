@@ -1,4 +1,4 @@
-#include "Filters/Filter.h"
+#include "Filters/blur/BoxBlurFilter.h"
 #include "Image/Image.h"
 #include "Utils/Convolution.h"
 #include <vector>
