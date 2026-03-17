@@ -1,11 +1,13 @@
-// tests/image/test_blur.cpp 的顶部
 #include <iostream>
 #include <vector>
 #include <cassert>
 #include <cmath>
 
 #include "../../src/Image/Image.h"
-#include "../../src/Filters/Filter.h"
+#include "../../src/Filters/blur/BoxBlurFilter.h"
+#include "../../src/Filters/blur/GaussianBlurFilter.h"
+#include "../../src/Filters/blur/MedianBlurFilter.h"
+
 
 // generate a simple 3x3 test image with a known pattern for testing
 Image createTestImage() {
