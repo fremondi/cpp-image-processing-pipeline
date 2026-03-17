@@ -2,6 +2,9 @@
 
 #include "../Projection.h"
 
+/**
+ * @brief Maximum-intensity projection over a volume slab.
+ */
 class MIPProjection : public Projection {
 public:
     using Projection::Projection;
