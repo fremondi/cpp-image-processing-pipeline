@@ -35,6 +35,10 @@ add_executable(APImageFilters
     src/Filters/volume_filters/MedianBlur3D.cpp
     src/Utils/Convolution.cpp
     src/Utils/Median.cpp
+    src/Filters/sharpening/SharpenFilter.cpp
+    src/Filters/emboss/EmbossFilter.cpp
+    src/Utils/Kernel.cpp
+    src/Utils/HSV.cpp
     ${HEADER_FILES}
 )
 
@@ -120,6 +124,25 @@ add_executable(test_blur_filter
     src/Utils/Median.cpp
 )
 
+add_executable(test_sharpen
+    tests/Filters/test_sharpen.cpp
+    src/Image/Image.cpp
+    src/Filters/sharpening/SharpenFilter.cpp
+    src/Utils/Convolution.cpp
+    src/Utils/Kernel.cpp
+    src/Utils/stb_image_impl.cpp
+)
+
+add_executable(test_emboss
+    tests/Filters/test_emboss.cpp
+    src/Image/Image.cpp
+    src/Filters/emboss/EmbossFilter.cpp
+    src/Utils/Convolution.cpp
+    src/Utils/Kernel.cpp
+    src/Utils/HSV.cpp
+    src/Utils/stb_image_impl.cpp
+)
+
 add_executable(test_medianblur3d
     src/Image/Image.cpp
     src/Utils/stb_image_impl.cpp
@@ -149,6 +172,8 @@ add_test(NAME ThresholdFilterTests COMMAND testthresholdfilter)
 add_test(NAME SaltPepperTests COMMAND testsaltpepper)
 add_test(NAME HistogramTests COMMAND test_histogram)
 add_test(NAME BlurFilterTests COMMAND test_blur_filter)
+add_test(NAME SharpenTests COMMAND test_sharpen)
+add_test(NAME EmbossTests COMMAND test_emboss)
 
 # Provided tests
 include(${CMAKE_SOURCE_DIR}/cmdtests.cmake)
