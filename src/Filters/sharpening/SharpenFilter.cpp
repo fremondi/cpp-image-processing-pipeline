@@ -4,6 +4,13 @@
 
 #include <algorithm>
 
+/**
+ * @brief Apply sharpening effect to the image (in-place).
+ *
+ * Uses a Laplacian kernel to extract edge information and
+ * combines it with the original image. Results are clamped
+ * to the valid range [0, 255].
+ */
 void SharpenFilter::apply(Image& image)
 {
     if (image.empty()) {
@@ -37,6 +44,9 @@ void SharpenFilter::apply(Image& image)
     }
 }
 
+/**
+ * @brief Get filter name.
+ */
 std::string SharpenFilter::name() const
 {
     return "sharpen";

@@ -8,7 +8,9 @@
 #include <stdexcept>
 #include <vector>
 
-
+/**
+ * @brief Construct an EmbossFilter with given parameters.
+ */
 EmbossFilter::EmbossFilter(float strength,
                            const std::string& direction,
                            const std::string& colourspace)
@@ -19,6 +21,15 @@ EmbossFilter::EmbossFilter(float strength,
 }
 
 
+/**
+ * @brief Apply emboss effect to the image (in-place).
+ *
+ * Supports:
+ * - Greyscale images (direct convolution with offset)
+ * - RGB/RGBA images using HSV (V channel only)
+ *
+ * Throws if parameters or input format are invalid.
+ */
 void EmbossFilter::apply(Image& image)
 {
     if (image.empty())
@@ -50,7 +61,7 @@ void EmbossFilter::apply(Image& image)
     // ===============================
     if (channels == 1)
     {
-        // apply:  S * (G * I) + 128
+        // Apply: strength * (kernel * image) + 128
         Convolution::apply(image, kernel, strength_, 128.0f);
         return;
     }
@@ -66,7 +77,7 @@ void EmbossFilter::apply(Image& image)
         std::vector<float> H(width * height);
         std::vector<float> S(width * height);
 
-        // Extract HSV
+        // Extract HSV (operate on V channel only)
         for (int y = 0; y < height; ++y)
         {
             for (int x = 0; x < width; ++x)
@@ -88,7 +99,7 @@ void EmbossFilter::apply(Image& image)
             }
         }
 
-        // Apply emboss convolution to V channel
+        // Apply emboss to V channel
         Convolution::apply(valueChannel, kernel, strength_, 128.0f);
 
         // Convert back to RGB
