@@ -200,7 +200,7 @@ int main(int argc, char* argv[]) {
                 }
             }
             else if (arg == "--greyscale" || arg == "-g") {
-                std::cout << "Warning: Greyscale parsed but not yet hooked up.\n";
+                filters.push_back(std::make_unique<GreyscaleFilter>());
             }
             else if (arg == "--brightness" || arg == "-b") {
                 /*
