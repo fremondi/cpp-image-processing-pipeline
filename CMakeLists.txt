@@ -124,23 +124,15 @@ add_test(
             ${CMAKE_SOURCE_DIR}/Images/small.png
             ${CMAKE_BINARY_DIR}/output/greyscale_validation.png
 )
-add_test(NAME BrightnessTests COMMAND test_brightness)
+
 add_test(NAME ImageTests COMMAND test_image_basic)
-add_test(NAME VolumeTests COMMAND test_volume)
-add_test(NAME ProjectionTests COMMAND test_projection)
 add_test(NAME LegacyImageTests COMMAND testimagebasic)
-add_test(NAME ThresholdFilterTests COMMAND testthresholdfilter)
-add_test(NAME SaltPepperTests COMMAND testsaltpepper)
-add_test(NAME HistogramTests COMMAND test_histogram)
-add_test(NAME EdgeFilterTests COMMAND test_edge_filter)
-add_test(NAME BlurFilterTests COMMAND test_blur_filter)
-add_test(NAME XZSliceTests COMMAND test_xzslice)
-add_test(NAME YZSliceTests COMMAND test_yzslice)
 
 # add_test(NAME PrewittTests COMMAND test_prewitt)
 # add_test(NAME SobelTests COMMAND test_sobel)
-add_test(NAME SharpenTests COMMAND test_sharpen)
-add_test(NAME EmbossTests COMMAND test_emboss)
+
+add_test(NAME 2DFilterTests COMMAND test_filters)
+add_test(NAME 3DFilterTests COMMAND test_filters_3d)
 
 # Provided tests
 include(${CMAKE_SOURCE_DIR}/cmdtests.cmake)
