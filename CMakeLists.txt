@@ -130,6 +130,7 @@ add_executable(test_sharpen
     src/Filters/sharpening/SharpenFilter.cpp
     src/Utils/Convolution.cpp
     src/Utils/Kernel.cpp
+    src/Utils/stb_image_impl.cpp
 )
 
 add_executable(test_emboss
@@ -139,6 +140,7 @@ add_executable(test_emboss
     src/Utils/Convolution.cpp
     src/Utils/Kernel.cpp
     src/Utils/HSV.cpp
+    src/Utils/stb_image_impl.cpp
 )
 
 add_executable(test_medianblur3d
