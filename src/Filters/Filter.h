@@ -190,33 +190,33 @@ public:
     std::string name() const override { return "RobertsCross"; }
 };
 
-/** Laplacian sharpening filter. */
-class SharpenFilter : public Filter {
-public:
-    void apply(Image& image) override;
-    std::string name() const override { return "Sharpen"; }
-};
+// /** Laplacian sharpening filter. */
+// class SharpenFilter : public Filter {
+// public:
+//     void apply(Image& image) override;
+//     std::string name() const override { return "Sharpen"; }
+// };
 
-/**
- * @brief Emboss filter.
- * @param strength    Emboss intensity in [0, 10].
- * @param direction   One of "NW", "NE", "SE", "SW".
- * @param colourspace "HSV" (default) or "HSL". Ignored for greyscale images.
- */
-class EmbossFilter : public Filter {
-public:
-    EmbossFilter(float strength,
-                 const std::string& direction,
-                 const std::string& colourspace = "HSV");
+// /**
+//  * @brief Emboss filter.
+//  * @param strength    Emboss intensity in [0, 10].
+//  * @param direction   One of "NW", "NE", "SE", "SW".
+//  * @param colourspace "HSV" (default) or "HSL". Ignored for greyscale images.
+//  */
+// class EmbossFilter : public Filter {
+// public:
+//     EmbossFilter(float strength,
+//                  const std::string& direction,
+//                  const std::string& colourspace = "HSV");
 
-    void apply(Image& image) override;
-    std::string name() const override { return "Emboss"; }
+//     void apply(Image& image) override;
+//     std::string name() const override { return "Emboss"; }
 
-private:
-    float       strength_;
-    std::string direction_;
-    std::string colourspace_;
-};
+// private:
+//     float       strength_;
+//     std::string direction_;
+//     std::string colourspace_;
+// };
 
 /**
  * @brief Adds salt-and-pepper noise to the image.
