@@ -45,37 +45,3 @@ const unsigned char& Volume::at(int x, int y, int z, int c) const {
     validateSliceIndex(z);
     return slices_[z].at(x, y, c);
 }
-
-Image Volume::sliceXZ(int y) const {
-    if (y < 0 || y >= height_) {
-        throw std::out_of_range("Y coordinate out of range.");
-    }
-
-    Image output(width_, depth_, slices_[0].channels());
-    for (int z = 0; z < depth_; ++z) {
-        for (int x = 0; x < width_; ++x) {
-            for (int c = 0; c < slices_[z].channels(); ++c) {
-                output.at(x, z, c) = slices_[z].at(x, y, c);
-            }
-        }
-    }
-
-    return output;
-}
-
-Image Volume::sliceYZ(int x) const {
-    if (x < 0 || x >= width_) {
-        throw std::out_of_range("X coordinate out of range.");
-    }
-
-    Image output(height_, depth_, slices_[0].channels());
-    for (int z = 0; z < depth_; ++z) {
-        for (int y = 0; y < height_; ++y) {
-            for (int c = 0; c < slices_[z].channels(); ++c) {
-                output.at(y, z, c) = slices_[z].at(x, y, c);
-            }
-        }
-    }
-
-    return output;
-}

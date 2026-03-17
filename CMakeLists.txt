@@ -34,6 +34,8 @@ add_executable(APImageFilters
     src/Filters/blur/GaussianBlurFilter.cpp
     src/Filters/blur/MedianBlurFilter.cpp
     src/Filters/volume_filters/MedianBlur3D.cpp
+    src/Slice/slices/XZSlice.cpp
+    src/Slice/slices/YZSlice.cpp
     src/Utils/Convolution.cpp
     src/Utils/Median.cpp
     src/Filters/sharpening/SharpenFilter.cpp
@@ -83,6 +85,8 @@ add_executable(test_filters_3d
     src/Utils/Median.cpp
     src/Volume/Volume.cpp
     src/Filters/volume_filters/MedianBlur3D.cpp
+    src/Slice/slices/XZSlice.cpp
+    src/Slice/slices/YZSlice.cpp
     
     src/Projection/Projection.cpp
     src/Projection/projections/MIPProjection.cpp
@@ -93,6 +97,8 @@ add_executable(test_filters_3d
     tests/ImageAndVolume/test_volume_basic.cpp
     tests/ImageAndVolume/test_projection.cpp
     tests/ImageAndVolume/test_3d_main.cpp
+    tests/ImageAndVolume/test_xzslice.cpp
+    tests/ImageAndVolume/test_yzslice.cpp
 )
 
 add_executable(test_image_basic
@@ -128,6 +134,11 @@ add_test(NAME SaltPepperTests COMMAND testsaltpepper)
 add_test(NAME HistogramTests COMMAND test_histogram)
 add_test(NAME EdgeFilterTests COMMAND test_edge_filter)
 add_test(NAME BlurFilterTests COMMAND test_blur_filter)
+add_test(NAME XZSliceTests COMMAND test_xzslice)
+add_test(NAME YZSliceTests COMMAND test_yzslice)
+
+# add_test(NAME PrewittTests COMMAND test_prewitt)
+# add_test(NAME SobelTests COMMAND test_sobel)
 add_test(NAME SharpenTests COMMAND test_sharpen)
 add_test(NAME EmbossTests COMMAND test_emboss)
 

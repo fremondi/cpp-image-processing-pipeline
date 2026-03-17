@@ -14,7 +14,7 @@
     - metadata getters
     - slice access
     - voxel access
-    - sliceXZ and sliceYZ extraction
+
     - exception handling
 */
 
@@ -73,51 +73,7 @@ void testVoxelAccess() {
 }
 
 // -----------------------------------------------------------------------------
-// Test 4: sliceXZ extraction
-// -----------------------------------------------------------------------------
-void testSliceXZ() {
-
-    Image img1(2,2,1);
-    Image img2(2,2,1);
-
-    img1.at(0,1,0) = 10;
-    img2.at(0,1,0) = 20;
-
-    Volume vol({img1,img2});
-
-    Image xz = vol.sliceXZ(1);
-
-    assert(xz.width() == 2);
-    assert(xz.height() == 2);
-
-    assert(xz.at(0,0,0) == 10);
-    assert(xz.at(0,1,0) == 20);
-}
-
-// -----------------------------------------------------------------------------
-// Test 5: sliceYZ extraction
-// -----------------------------------------------------------------------------
-void testSliceYZ() {
-
-    Image img1(2,2,1);
-    Image img2(2,2,1);
-
-    img1.at(1,0,0) = 30;
-    img2.at(1,0,0) = 40;
-
-    Volume vol({img1,img2});
-
-    Image yz = vol.sliceYZ(1);
-
-    assert(yz.width() == 2);
-    assert(yz.height() == 2);
-
-    assert(yz.at(0,0,0) == 30);
-    assert(yz.at(0,1,0) == 40);
-}
-
-// -----------------------------------------------------------------------------
-// Test 6: out-of-range exceptions
+// Test 4: out-of-range exceptions
 // -----------------------------------------------------------------------------
 void testOutOfRangeException() {
 
@@ -151,12 +107,6 @@ int testVolume() {
 
     testVoxelAccess();
     std::cout << "  [OK] voxel access" << std::endl;
-
-    testSliceXZ();
-    std::cout << "  [OK] sliceXZ extraction" << std::endl;
-
-    testSliceYZ();
-    std::cout << "  [OK] sliceYZ extraction" << std::endl;
 
     testOutOfRangeException();
     std::cout << "  [OK] out-of-range exception" << std::endl;

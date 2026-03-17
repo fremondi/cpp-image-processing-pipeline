@@ -13,6 +13,8 @@ int main() {
         testVolume();
         testProjection();
         testMedianBlur3D();
+        testXZSlice();
+        testYZSlice();
         
         std::cout << "\n###########################################\n";
         std::cout << "    ALL TEST SUITES PASSED SUCCESSFULLY!\n";
