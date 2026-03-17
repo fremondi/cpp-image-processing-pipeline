@@ -87,7 +87,7 @@ void testInvalidBrightnessOffset()
     assert(exceptionThrown);
 }
 
-int main()
+int runBrightnessTests()
 {
     std::cout << "Running BrightnessFilter tests..." << std::endl;
 

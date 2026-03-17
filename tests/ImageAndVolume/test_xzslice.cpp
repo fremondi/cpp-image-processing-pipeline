@@ -174,7 +174,7 @@
  // Entry point
  // -------------------------------------------------------------------------
  
- int main() {
+ int testXZSlice() {
      try {
          const Volume vol = buildTestVolume();
  

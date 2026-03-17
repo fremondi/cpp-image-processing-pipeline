@@ -70,7 +70,7 @@ void test_empty_image_throws() {
     assert(thrown);
 }
 
-int main() {
+int runHistogramTests() {
     try {
         test_grayscale_histogram_equalisation();
         test_rgb_hsv_histogram_equalisation_runs();

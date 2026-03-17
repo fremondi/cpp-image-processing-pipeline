@@ -87,7 +87,7 @@ void test_statistical_variance() {
 // -----------------------------------------------------------------------------
 // Test 4: RGBA Alpha Preservation
 // -----------------------------------------------------------------------------
-void test_rgba_alpha_preservation() {
+void test_rgba_alpha_preservation_saltpepper() {
     std::cout << "Running test_rgba_alpha_preservation...\n";
     
     // 1 pixel, 4 channels (RGBA)
@@ -112,12 +112,12 @@ void test_rgba_alpha_preservation() {
 // -----------------------------------------------------------------------------
 // Main Test Runner
 // -----------------------------------------------------------------------------
-int main() {
+int runSaltPepperTests() {
     try {
         test_zero_percent_noise();
         test_hundred_percent_noise();
         test_statistical_variance();
-        test_rgba_alpha_preservation();
+        test_rgba_alpha_preservation_saltpepper();
         
         std::cout << "All SaltPepperFilter tests passed successfully!\n";
         return 0; // CTest reads this 0 as a PASS

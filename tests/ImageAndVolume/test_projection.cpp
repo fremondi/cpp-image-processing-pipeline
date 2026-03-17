@@ -148,7 +148,7 @@ void testEmptyVolumeThrows() {
 // -----------------------------------------------------------------------------
 // Main runner
 // -----------------------------------------------------------------------------
-int main() {
+int testProjection() {
     std::cout << "Running Projection tests..." << std::endl;
 
     testMIPWholeVolume();

@@ -111,7 +111,7 @@ void test_invalid_kernel_size() {
     assert(caught_negative);
 }
 
-int main() {
+int testMedianBlur3D() {
     try {
         std::cout << "Running MedianBlur3D tests...\n";
 

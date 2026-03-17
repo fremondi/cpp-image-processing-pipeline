@@ -53,7 +53,7 @@ void test_rgb_hsl_thresholding() {
     assert(img.at(1, 0, 0) == 255);
 }
 
-void test_rgba_alpha_preservation() {
+void test_rgba_alpha_preservation_threshold() {
     std::cout << "Running test_rgba_alpha_preservation...\n";
     std::vector<unsigned char> data = {100, 150, 200, 123}; // Alpha is 123
     Image img(1, 1, 4, data); 
@@ -65,12 +65,12 @@ void test_rgba_alpha_preservation() {
     assert(img.at(0, 0, 3) == 123); // A (Must remain untouched)
 }
 
-int main() {
+int runThresholdTests() {
     try {
         test_grayscale_thresholding();
         test_rgb_hsv_thresholding();
         test_rgb_hsl_thresholding();
-        test_rgba_alpha_preservation();
+        test_rgba_alpha_preservation_threshold();
         
         std::cout << "All ThresholdFilter tests passed successfully!\n";
         return 0; 
