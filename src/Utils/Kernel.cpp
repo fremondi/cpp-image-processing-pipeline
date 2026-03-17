@@ -1,5 +1,8 @@
 #include "Kernel.h"
 
+/**
+ * @brief Laplacian kernel for edge detection and sharpening.
+ */
 std::vector<std::vector<float>> Kernel::laplacian()
 {
     return {
@@ -9,6 +12,9 @@ std::vector<std::vector<float>> Kernel::laplacian()
     };
 }
 
+/**
+ * @brief Emboss kernel (North-West direction).
+ */
 std::vector<std::vector<float>> Kernel::embossNW()
 {
     return {
@@ -18,6 +24,9 @@ std::vector<std::vector<float>> Kernel::embossNW()
     };
 }
 
+/**
+ * @brief Emboss kernel (North-East direction).
+ */
 std::vector<std::vector<float>> Kernel::embossNE()
 {
     return {
@@ -27,6 +36,9 @@ std::vector<std::vector<float>> Kernel::embossNE()
     };
 }
 
+/**
+ * @brief Emboss kernel (South-East direction).
+ */
 std::vector<std::vector<float>> Kernel::embossSE()
 {
     return {
@@ -36,6 +48,9 @@ std::vector<std::vector<float>> Kernel::embossSE()
     };
 }
 
+/**
+ * @brief Emboss kernel (South-West direction).
+ */
 std::vector<std::vector<float>> Kernel::embossSW()
 {
     return {

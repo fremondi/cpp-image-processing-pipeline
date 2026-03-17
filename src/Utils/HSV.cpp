@@ -3,6 +3,14 @@
 #include <algorithm>
 #include <cmath>
 
+/**
+ * @brief Convert RGB values to HSV colourspace.
+ *
+ * @param r, g, b Input RGB values in [0, 255]
+ * @param h Output hue in [0, 360)
+ * @param s Output saturation in [0.0, 1.0]
+ * @param v Output value in [0.0, 1.0]
+ */
 void HSV::RGBtoHSV(unsigned char r,
                    unsigned char g,
                    unsigned char b,
@@ -39,6 +47,14 @@ void HSV::RGBtoHSV(unsigned char r,
 }
 
 
+/**
+ * @brief Convert HSV values back to RGB colourspace.
+ *
+ * @param h Input hue in [0, 360)
+ * @param s Input saturation in [0.0, 1.0]
+ * @param v Input value in [0.0, 1.0]
+ * @param r, g, b Output RGB values in [0, 255]
+ */
 void HSV::HSVtoRGB(float h,
                    float s,
                    float v,
