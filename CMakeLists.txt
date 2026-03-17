@@ -28,15 +28,12 @@ add_executable(APImageFilters
     src/Filters/colour_correction/GreyscaleFilter.cpp
     src/Filters/colour_correction/BrightnessFilter.cpp
     src/Filters/colour_correction/HistogramFilter.cpp
-<<<<<<< HEAD
     src/Filters/edge/EdgeDetectionFilter.cpp
-=======
     src/Filters/blur/BoxBlurFilter.cpp
     src/Filters/blur/GaussianBlurFilter.cpp
     src/Filters/blur/MedianBlurFilter.cpp
     src/Utils/Convolution.cpp
     src/Utils/Median.cpp
->>>>>>> a3623d7e537a6c0b7903b7cfb235bfd56c7de04c
     ${HEADER_FILES}
 )
 
@@ -69,26 +66,16 @@ add_executable(test_histogram
     src/Filters/colour_correction/HistogramFilter.cpp
 )
 
-<<<<<<< HEAD
 add_executable(test_edge_filter
     tests/Filters/test_edge.cpp
     src/Image/Image.cpp
     src/Filters/edge/EdgeDetectionFilter.cpp
 )
-
-# Enable testing
-include(CTest)
-enable_testing()
-
-
-# Tests
-=======
 add_executable(test_greyscale
     tests/ImageAndVolume/test_greyscale.cpp
     src/Image/Image.cpp
     src/Filters/colour_correction/GreyscaleFilter.cpp
 )
->>>>>>> a3623d7e537a6c0b7903b7cfb235bfd56c7de04c
 
 add_executable(test_image_basic
     tests/ImageAndVolume/test_image_basic.cpp
@@ -133,11 +120,8 @@ add_test(NAME LegacyImageTests COMMAND testimagebasic)
 add_test(NAME ThresholdFilterTests COMMAND testthresholdfilter)
 add_test(NAME SaltPepperTests COMMAND testsaltpepper)
 add_test(NAME HistogramTests COMMAND test_histogram)
-<<<<<<< HEAD
 add_test(NAME EdgeFilterTests COMMAND test_edge_filter)
-=======
 add_test(NAME BlurFilterTests COMMAND test_blur_filter)
->>>>>>> a3623d7e537a6c0b7903b7cfb235bfd56c7de04c
 
 # Provided tests
 include(${CMAKE_SOURCE_DIR}/cmdtests.cmake)

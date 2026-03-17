@@ -25,9 +25,7 @@
 #include "Filters/colour_correction/SaltPepperNoise.h"
 #include "Filters/colour_correction/GreyscaleFilter.h"
 #include "Filters/colour_correction/HistogramFilter.h"
-<<<<<<< HEAD
 #include "Filters/edge/EdgeDetectionFilter.h"
-=======
 #include "Filters/colour_correction/BrightnessFilter.h"
 
 namespace {
@@ -107,7 +105,6 @@ void runFilterExamples()
 }
 
 } // namespace
->>>>>>> origin/main
 
 int main(int argc, char* argv[]) {
     /*
@@ -336,41 +333,4 @@ int main(int argc, char* argv[]) {
         std::cerr << "Error: " << e.what() << "\n";
         return 1;
     }
-<<<<<<< HEAD
-
-    // Greyscale conversion example:
-    Image gracehopperImg = Image::loadPNG("../Images/gracehopper.png");
-
-    /*
-        Create a GreyscaleFilter object.
-
-        Filters operate directly on the Image object and modify it
-        in-place via the apply(Image&) method.
-    */
-    GreyscaleFilter greyscale;
-    /*
-        Apply the greyscale conversion to the image.
-
-        Each pixel's RGB values are converted to a single luminance value
-        using the formula:
-
-            grey = 0.2126R + 0.7152G + 0.0722B
-
-        The resulting value replaces the R, G and B channels so that
-        the output image remains a 3-channel image.
-    */
-    greyscale.apply(gracehopperImg);
-    /*
-        Save the processed image.
-
-        The output file will be written to the build/ folder
-        when running through CMake, which is already gitignored.
-    */
-    gracehopperImg.savePNG("gracehopper_greyscale.png");
-
-    std::cout << "Saved greyscale image\n";
-
-    return 0;
-=======
->>>>>>> origin/main
 }
