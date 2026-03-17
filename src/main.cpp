@@ -15,6 +15,7 @@
 #include "Filters/colour_correction/SaltPepperNoise.h"
 #include "Filters/colour_correction/GreyscaleFilter.h"
 #include "Filters/colour_correction/HistogramFilter.h"
+#include "Filters/edge/EdgeDetectionFilter.h"
 #include "Filters/colour_correction/BrightnessFilter.h"
 #include "Filters/blur/BoxBlurFilter.h"
 #include "Filters/blur/GaussianBlurFilter.h"
@@ -253,8 +254,10 @@ int main(int argc, char* argv[]) {
                 filters.push_back(std::make_unique<HistogramFilter>(type));
             }
             else if (arg == "--edge" || arg == "-e") {
-                if (i + 1 < argc - 1) i++; 
-                std::cout << "Warning: Edge Detection not yet implemented.\n";
+                if (i + 1 >= argc - 1) throw std::invalid_argument("Edge requires a <type>.");
+                std::string type = argv[++i];
+                // The concrete detector is selected by name inside EdgeDetectionFilter.
+                filters.push_back(std::make_unique<EdgeDetectionFilter>(type));
             }
             else if (arg == "--sharpen" || arg == "-L") {
                 std::cout << "Warning: Sharpen not yet implemented.\n";

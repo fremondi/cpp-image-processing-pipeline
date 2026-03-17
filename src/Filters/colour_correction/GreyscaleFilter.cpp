@@ -12,6 +12,25 @@
     The resulting grey value replaces R, G, and B so that the
     image remains a 3-channel image.
 */
+unsigned char GreyscaleFilter::luminanceAt(const Image& image, int x, int y)
+{
+    if (image.channels() == 1) {
+        return image.at(x, y, 0);
+    }
+
+    if (image.channels() >= 3) {
+        const float greyValue =
+            0.2126f * image.at(x, y, 0) +
+            0.7152f * image.at(x, y, 1) +
+            0.0722f * image.at(x, y, 2);
+
+        return static_cast<unsigned char>(std::clamp(greyValue, 0.0f, 255.0f));
+    }
+
+    // Fall back to the first channel for uncommon greyscale+alpha style inputs.
+    return image.at(x, y, 0);
+}
+
 void GreyscaleFilter::apply(Image& image)
 {
     // If the image is already greyscale, nothing needs to be done.
@@ -26,18 +45,7 @@ void GreyscaleFilter::apply(Image& image)
 
     for (int y = 0; y < image.height(); ++y) {
         for (int x = 0; x < image.width(); ++x) {
-
-            unsigned char r = image.at(x, y, 0);
-            unsigned char g = image.at(x, y, 1);
-            unsigned char b = image.at(x, y, 2);
-
-            float greyValue =
-                0.2126f * r +
-                0.7152f * g +
-                0.0722f * b;
-
-            unsigned char grey =
-                static_cast<unsigned char>(std::clamp(greyValue, 0.0f, 255.0f));
+            const unsigned char grey = luminanceAt(image, x, y);
 
             image.at(x, y, 0) = grey;
             image.at(x, y, 1) = grey;
