@@ -6,8 +6,6 @@
 #include <memory>
 #include <stdexcept>
 #include <filesystem>
-#include <sstream>
-#include <iomanip>
 #include "Image/Image.h"
 #include "Volume/Volume.h"
 #include "Filters/Filter.h"
@@ -63,10 +61,10 @@ int main(int argc, char* argv[]) {
                 int size = std::stoi(argv[++i]); 
                 
                 // Optional standard deviation for Gaussian
-                float stdev = 0.0f;
-                if (type == "Gaussian" && i + 1 < argc - 1 && argv[i + 1][0] != '-') {
-                    stdev = std::stof(argv[++i]);
-                }
+                // float stdev = 0.0f;
+                // if (type == "Gaussian" && i + 1 < argc - 1 && argv[i + 1][0] != '-') {
+                //     stdev = std::stof(argv[++i]);
+                // }
                 
                 // Route to the correct filter type based on the input flag
                 if (is_volume) {
@@ -199,12 +197,18 @@ int main(int argc, char* argv[]) {
 
             // If bounds aren't given, start at 1 and keep reading until files stop existing
             if (vol_first == -1 || vol_last == -1) {
-                int index = 0; // Changed to start at 0
+                int index = 0;
                 while (true) {
-                    // Create a string stream to format the number with leading zeros
-                    std::ostringstream ss;
-                    ss << input_path << std::setw(3) << std::setfill('0') << index << "." << vol_ext;
-                    std::string file_path = ss.str();
+                    // 1. Convert index to string
+                    std::string num_str = std::to_string(index);
+                    
+                    // 2. Pad with leading zeros until it's 3 characters long
+                    while (num_str.length() < 3) {
+                        num_str = "0" + num_str;
+                    }
+                    
+                    // 3. Assemble the final path
+                    std::string file_path = input_path + num_str + "." + vol_ext;
 
                     if (!std::filesystem::exists(file_path)) {
                         break; 
@@ -219,9 +223,11 @@ int main(int argc, char* argv[]) {
             // If explicit bounds are given, read exactly that range
             else {
                 for (int i = vol_first; i <= vol_last; ++i) {
-                    std::ostringstream ss;
-                    ss << input_path << std::setw(3) << std::setfill('0') << i << "." << vol_ext;
-                    std::string file_path = ss.str();
+                    std::string num_str = std::to_string(i);
+                    while (num_str.length() < 3) {
+                        num_str = "0" + num_str;
+                    }
+                    std::string file_path = input_path + num_str + "." + vol_ext;
                     
                     slices.push_back(Image::loadPNG(file_path));
                 }
