@@ -16,6 +16,15 @@
 #include "Filters/colour_correction/GreyscaleFilter.h"
 #include "Filters/colour_correction/HistogramFilter.h"
 #include "Filters/colour_correction/BrightnessFilter.h"
+#include "Filters/blur/BoxBlurFilter.h"
+#include "Filters/blur/GaussianBlurFilter.h"
+#include "Filters/blur/MedianBlurFilter.h"
+#include "Projection/projections/MIPProjection.h"
+#include "Projection/projections/MinIPProjection.h"
+#include "Projection/projections/AIPProjection.h"
+#include "Slice/Slices.h"
+#include "Slice/slices/XZSlice.h"
+#include "Slice/slices/YZSlice.h"
 
 namespace {
 
@@ -142,6 +151,8 @@ int main(int argc, char* argv[]) {
         std::string slice_plane = "";
         int slice_constant = -1;
         std::string proj_type = "";
+        int proj_start = -1;
+        int proj_end = -1;
 
         for (int i = 3; i < argc - 1; ++i) {
             std::string arg = argv[i];
@@ -161,8 +172,8 @@ int main(int argc, char* argv[]) {
                 float stdev = 0.0f;
                 if (type == "Gaussian" && i + 1 < argc - 1 && argv[i + 1][0] != '-') {
                     try {
-                        // stdev = std::stof(argv[i + 1]);
-                        i++; // Only consume if it was actually a number
+                        stdev = std::stof(argv[i + 1]);
+                        i++;
                     } catch (...) { /* Not a number, ignore */ }
                 }
                 
@@ -173,7 +184,15 @@ int main(int argc, char* argv[]) {
                         std::cout << "Warning: Volume blur type '" << type << "' not yet implemented.\n";
                     }
                 } else {
-                    std::cout << "Warning: 2D Blur filter parsed but not yet implemented.\n";
+                    if (type == "Box") {
+                        filters.push_back(std::make_unique<BoxBlurFilter>(size));
+                    } else if (type == "Median") {
+                        filters.push_back(std::make_unique<MedianBlurFilter>(size));
+                    } else if (type == "Gaussian") {
+                        filters.push_back(std::make_unique<GaussianBlurFilter>(size, stdev));
+                    } else {
+                        std::cout << "Warning: 2D blur type '" << type << "' not recognized.\n";
+                    }
                 }
             }
 
@@ -277,6 +296,14 @@ int main(int argc, char* argv[]) {
                 if (i + 1 < argc - 1) {
                     process_type = "projection";
                     proj_type = argv[++i];
+
+                    if (i + 2 < argc - 1 && argv[i + 1][0] != '-' && argv[i + 2][0] != '-') {
+                        try {
+                            proj_start = std::stoi(argv[i + 1]);
+                            proj_end   = std::stoi(argv[i + 2]);
+                            i += 2;
+                        } catch (...) {}
+                    }
                 }
             }
             
@@ -356,20 +383,39 @@ int main(int argc, char* argv[]) {
             Image result_img(1, 1, vol.slice(0).channels()); 
 
             if (process_type == "slice") {
-                std::cout << "Extracting slice " << slice_plane << " at index " << slice_constant << "...\n";
-                try {
-                    if (slice_plane == "XZ") {
-                        result_img = vol.sliceXZ(slice_constant);
-                    } else if (slice_plane == "YZ") {
-                        result_img = vol.sliceYZ(slice_constant);
-                    }
-                } catch (...) {
-                    std::cerr << "Warning: Slice extraction failed or unimplemented. Using fallback.\n";
+                std::cout << "Extracting slice " << slice_plane << " at coordinate " << slice_constant << "...\n";
+                std::unique_ptr<Slice> slicer;
+                if (slice_plane == "XZ") {
+                    slicer = std::make_unique<XZSlice>(slice_constant);
+                } else if (slice_plane == "YZ") {
+                    slicer = std::make_unique<YZSlice>(slice_constant);
+                } else {
+                    throw std::invalid_argument("Unknown slice plane: " + slice_plane + ". Use XZ or YZ.");
                 }
-            } 
+                result_img = slicer->compute(vol);
+            }
             else if (process_type == "projection") {
-                // We completely removed the `return 1;` here so the test won't fail!
-                std::cout << "Warning: " << proj_type << " projection not yet implemented. Using fallback output.\n";
+                std::cout << "Applying " << proj_type << " projection...\n";
+
+                std::unique_ptr<Projection> proj = nullptr;
+
+                if (proj_type == "MIP") {
+                    proj = std::make_unique<MIPProjection>(proj_start, proj_end);
+                } else if (proj_type == "MinIP") {
+                    proj = std::make_unique<MinIPProjection>(proj_start, proj_end);
+                } else if (proj_type == "AIP" || proj_type == "meanAIP" || proj_type == "medianAIP") {
+                    proj = std::make_unique<AIPProjection>(proj_start, proj_end);
+                } else {
+                    std::cerr << "Warning: Unknown projection type '" << proj_type << "'. Using fallback.\n";
+                }
+
+                if (proj) {
+                    try {
+                        result_img = proj->apply(vol);
+                    } catch (const std::exception& e) {
+                        std::cerr << "Warning: Projection failed - " << e.what() << ". Using fallback.\n";
+                    }
+                }
             }
 
             // CRITICAL FIX: Apply any 2D filters to the extracted 3D slice! 
