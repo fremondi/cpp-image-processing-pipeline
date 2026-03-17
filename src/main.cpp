@@ -16,6 +16,7 @@
 #include <string>
 #include <vector>
 #include <memory>
+#include <optional>
 #include <stdexcept>
 
 #include "Image/Image.h"
@@ -26,10 +27,103 @@
 #include "Filters/colour_correction/HistogramFilter.h"
 #include "Filters/colour_correction/BrightnessFilter.h"
 
+namespace {
+
+/*
+    Parse a complete integer token for command-line options that may accept
+    signed values such as brightness offsets.
+*/
+std::optional<int> parseIntegerArgument(const std::string& token)
+{
+    try {
+        std::size_t parsedLength = 0;
+        int value = std::stoi(token, &parsedLength);
+        if (parsedLength == token.size()) {
+            return value;
+        }
+    } catch (const std::exception&) {
+        return std::nullopt;
+    }
+
+    return std::nullopt;
+}
+
+/*
+    Keep the example workflow in a helper so the main command-line execution
+    path can return immediately after processing a user request.
+*/
+void runFilterExamples()
+{
+    // Greyscale conversion example:
+    Image gracehopperImg = Image::loadPNG("../Images/gracehopper.png");
+
+    /*
+        Create a GreyscaleFilter object.
+
+        Filters operate directly on the Image object and modify it
+        in-place via the apply(Image&) method.
+    */
+    GreyscaleFilter greyscale;
+    /*
+        Apply the greyscale conversion to the image.
+
+        Each pixel's RGB values are converted to a single luminance value
+        using the formula:
+
+            grey = 0.2126R + 0.7152G + 0.0722B
+
+        The resulting value replaces the R, G and B channels so that
+        the output image remains a 3-channel image.
+    */
+    greyscale.apply(gracehopperImg);
+    /*
+        Save the processed image.
+
+        The output file will be written to the build/ folder
+        when running through CMake, which is already gitignored.
+    */
+    gracehopperImg.savePNG("gracehopper_greyscale.png");
+
+    std::cout << "Saved greyscale image\n";
+
+    // Brightness adjustment example:
+    Image brightenedGracehopper = Image::loadPNG("../Images/gracehopper.png");
+
+    /*
+        Create a BrightnessFilter in manual mode.
+
+        A positive offset brightens the image, while a negative offset would
+        darken it. The filter clamps results so every channel stays within
+        the valid 0 to 255 range.
+    */
+    BrightnessFilter brighten(25);
+    brighten.apply(brightenedGracehopper);
+    brightenedGracehopper.savePNG("gracehopper_brightness.png");
+
+    std::cout << "Saved brightness-adjusted image\n";
+}
+
+} // namespace
+
 int main(int argc, char* argv[]) {
+    /*
+        Run the hard-coded examples only when explicitly requested so that
+        normal CLI usage and automated tests are not affected by example I/O.
+    */
+    if (argc == 2 && std::string(argv[1]) == "--run-examples") {
+        try {
+            runFilterExamples();
+            return 0;
+        } catch (const std::exception& e) {
+            std::cerr << "Error: " << e.what() << "\n";
+            return 1;
+        }
+    }
+
     // Argument Validation
     if (argc < 4) {
         std::cerr << "Usage: " << argv[0] << " <-i image | -d volume> [filters...] <output_image>\n";
+        std::cerr << "Example mode: " << argv[0] << " --run-examples\n";
         return 1;
     }
 
@@ -95,8 +189,6 @@ int main(int argc, char* argv[]) {
 
             // --- BRIGHTNESS FILTER ---
             else if (arg == "--brightness" || arg == "-b") {
-                bool useAutomaticBrightness = true;
-
                 /*
                     Brightness accepts either:
                     - an integer offset in the range -255 to 255
@@ -105,19 +197,17 @@ int main(int argc, char* argv[]) {
                 */
                 if (i + 1 < argc - 1) {
                     std::string next_arg = argv[i + 1];
-                    if (!next_arg.empty() && next_arg[0] != '-') {
-                        i++;
-                        if (next_arg == "auto") {
-                            filters.push_back(std::make_unique<BrightnessFilter>());
-                        } else {
-                            int value = std::stoi(next_arg);
-                            filters.push_back(std::make_unique<BrightnessFilter>(value));
-                        }
-                        useAutomaticBrightness = false;
-                    }
-                }
 
-                if (useAutomaticBrightness) {
+                    if (next_arg == "auto") {
+                        i++;
+                        filters.push_back(std::make_unique<BrightnessFilter>());
+                    } else if (const std::optional<int> value = parseIntegerArgument(next_arg)) {
+                        i++;
+                        filters.push_back(std::make_unique<BrightnessFilter>(*value));
+                    } else {
+                        filters.push_back(std::make_unique<BrightnessFilter>());
+                    }
+                } else {
                     filters.push_back(std::make_unique<BrightnessFilter>());
                 }
             }
@@ -236,59 +326,10 @@ int main(int argc, char* argv[]) {
         }
 
         std::cout << "Processing complete!\n";
+        return 0;
 
     } catch (const std::exception& e) {
         std::cerr << "Error: " << e.what() << "\n";
         return 1;
     }
-
-    // Greyscale conversion example:
-    Image gracehopperImg = Image::loadPNG("../Images/gracehopper.png");
-
-    /*
-        Create a GreyscaleFilter object.
-
-        Filters operate directly on the Image object and modify it
-        in-place via the apply(Image&) method.
-    */
-    GreyscaleFilter greyscale;
-    /*
-        Apply the greyscale conversion to the image.
-
-        Each pixel's RGB values are converted to a single luminance value
-        using the formula:
-
-            grey = 0.2126R + 0.7152G + 0.0722B
-
-        The resulting value replaces the R, G and B channels so that
-        the output image remains a 3-channel image.
-    */
-    greyscale.apply(gracehopperImg);
-    /*
-        Save the processed image.
-
-        The output file will be written to the build/ folder
-        when running through CMake, which is already gitignored.
-    */
-    gracehopperImg.savePNG("gracehopper_greyscale.png");
-
-    std::cout << "Saved greyscale image\n";
-
-    // Brightness adjustment example:
-    Image brightenedGracehopper = Image::loadPNG("../Images/gracehopper.png");
-
-    /*
-        Create a BrightnessFilter in manual mode.
-
-        A positive offset brightens the image, while a negative offset would
-        darken it. The filter clamps results so every channel stays within
-        the valid 0 to 255 range.
-    */
-    BrightnessFilter brighten(25);
-    brighten.apply(brightenedGracehopper);
-    brightenedGracehopper.savePNG("gracehopper_brightness.png");
-
-    std::cout << "Saved brightness-adjusted image\n";
-
-    return 0;
 }
