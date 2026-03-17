@@ -7,6 +7,8 @@
 
 namespace {
 
+// A simple corner step edge. The centre pixel sits next to strong horizontal
+// and vertical changes, which makes it useful for checking Sobel/Prewitt/Scharr.
 Image makeCornerEdgeImage() {
     return Image(3, 3, 1, {
         0,   0,   0,
@@ -15,6 +17,7 @@ Image makeCornerEdgeImage() {
     });
 }
 
+// A compact diagonal feature that produces a predictable Roberts' Cross response.
 Image makeRobertsImage() {
     return Image(3, 3, 1, {
         0,   0, 0,
@@ -23,6 +26,8 @@ Image makeRobertsImage() {
     });
 }
 
+// RGBA input confirms that the filter ignores alpha and still produces a
+// single-channel edge image as required by the specification.
 Image makeRgbaImage() {
     return Image(2, 2, 4, {
         255, 255, 255,   5,
@@ -40,6 +45,8 @@ void testSobelResponse() {
 
     filter.apply(image);
 
+    // Expected value comes from the detector-specific normalisation used in
+    // EdgeDetectionFilter::apply().
     assert(image.channels() == 1);
     assert(image.at(1, 1, 0) == 191);
 }
@@ -77,6 +84,7 @@ void testRgbaInputBecomesSingleChannel() {
 
     filter.apply(image);
 
+    // The output should keep the 2D size, drop to one channel, and ignore alpha.
     assert(image.channels() == 1);
     assert(image.width() == 2);
     assert(image.height() == 2);

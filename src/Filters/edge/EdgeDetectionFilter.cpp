@@ -9,6 +9,9 @@
 
 namespace {
 
+// Convert one source pixel to luminance without changing the original image.
+// Edge detection needs a true single-channel working image, so we cannot reuse
+// GreyscaleFilter directly because that filter preserves a 3-channel layout.
 unsigned char greyscaleValue(const Image& image, int x, int y) {
     if (image.channels() == 1) {
         return image.at(x, y, 0);
@@ -37,6 +40,8 @@ void EdgeDetectionFilter::apply(Image& image) {
         return;
     }
 
+    // Work from a dedicated 1-channel image so all detectors operate on the
+    // same input representation regardless of the original colour format.
     const Image source = toGreyscaleSingleChannel(image);
     const KernelPair kernelPair = kernels(type_);
     const float maxGx = maxAxisResponse(kernelPair.xKernel);
@@ -106,6 +111,7 @@ EdgeDetectionFilter::Type EdgeDetectionFilter::parseType(const std::string& type
 EdgeDetectionFilter::KernelPair EdgeDetectionFilter::kernels(Type type) {
     switch (type) {
         case Type::Sobel:
+            // Standard 3x3 Sobel kernels from the assignment brief.
             return {
                 {{-1, 0, 1}, {-2, 0, 2}, {-1, 0, 1}},
                 {{-1, -2, -1}, {0, 0, 0}, {1, 2, 1}},
@@ -113,6 +119,7 @@ EdgeDetectionFilter::KernelPair EdgeDetectionFilter::kernels(Type type) {
                 1
             };
         case Type::Prewitt:
+            // Standard 3x3 Prewitt kernels from the assignment brief.
             return {
                 {{-1, 0, 1}, {-1, 0, 1}, {-1, 0, 1}},
                 {{-1, -1, -1}, {0, 0, 0}, {1, 1, 1}},
@@ -120,6 +127,7 @@ EdgeDetectionFilter::KernelPair EdgeDetectionFilter::kernels(Type type) {
                 1
             };
         case Type::Scharr:
+            // Scharr gives stronger central weighting than Sobel/Prewitt.
             return {
                 {{-3, 0, 3}, {-10, 0, 10}, {-3, 0, 3}},
                 {{-3, -10, -3}, {0, 0, 0}, {3, 10, 3}},
@@ -127,6 +135,8 @@ EdgeDetectionFilter::KernelPair EdgeDetectionFilter::kernels(Type type) {
                 1
             };
         case Type::RobertsCross:
+            // Roberts' Cross uses a 2x2 diagonal stencil, so its anchor is the
+            // top-left sample instead of a centred 3x3 position.
             return {
                 {{1, 0}, {0, -1}},
                 {{0, 1}, {-1, 0}},
@@ -157,6 +167,8 @@ float EdgeDetectionFilter::convolveAt(const Image& image, int x, int y,
 
     for (int ky = 0; ky < static_cast<int>(kernel.size()); ++ky) {
         for (int kx = 0; kx < static_cast<int>(kernel[ky].size()); ++kx) {
+            // Shift from kernel coordinates into source-image coordinates using
+            // the configured anchor for this detector.
             const int sampleX = x + kx - anchorX;
             const int sampleY = y + ky - anchorY;
 
@@ -182,5 +194,8 @@ float EdgeDetectionFilter::maxAxisResponse(const Kernel& kernel) {
         }
     }
 
+    // The largest response happens when all weights of one sign sample 255 and
+    // all weights of the opposite sign sample 0. This gives a stable,
+    // detector-specific normalisation factor independent of the input image.
     return 255.0f * std::max(positiveWeights, negativeWeights);
 }

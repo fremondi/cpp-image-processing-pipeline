@@ -246,6 +246,7 @@ int main(int argc, char* argv[]) {
             else if (arg == "--edge" || arg == "-e") {
                 if (i + 1 >= argc - 1) throw std::invalid_argument("Edge requires a <type>.");
                 std::string type = argv[++i];
+                // The concrete detector is selected by name inside EdgeDetectionFilter.
                 filters.push_back(std::make_unique<EdgeDetectionFilter>(type));
             }
 

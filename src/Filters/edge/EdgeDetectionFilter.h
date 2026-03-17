@@ -11,15 +11,32 @@
  * RGB/RGBA inputs are first converted to a single-channel greyscale image using
  * the standard luminance weights. Convolution uses the project's "extend"
  * boundary handling through Image::getExtended().
+ *
+ * Design note:
+ *  - This filter always produces a 1-channel output image.
+ *  - That is different from GreyscaleFilter, which keeps a 3-channel image for
+ *    general colour-correction workflows.
  */
 class EdgeDetectionFilter : public Filter {
 public:
+    /**
+     * @brief Build an edge detector from a user-facing type name.
+     * @param type One of "Sobel", "Prewitt", "Scharr", or "RobertsCross".
+     */
     explicit EdgeDetectionFilter(const std::string& type);
 
+    /**
+     * @brief Apply the selected edge detector and replace the image in-place.
+     */
     void apply(Image& image) override;
+
+    /**
+     * @brief Human-readable detector name.
+     */
     std::string name() const override;
 
 private:
+    /// Internal enum used after validating the user-facing string.
     enum class Type {
         Sobel,
         Prewitt,
@@ -27,20 +44,30 @@ private:
         RobertsCross
     };
 
+    /// Integer kernels match the assignment specification exactly.
     using Kernel = std::vector<std::vector<int>>;
 
     struct KernelPair {
-        Kernel xKernel;
-        Kernel yKernel;
-        int anchorX = 0;
-        int anchorY = 0;
+        Kernel xKernel;      ///< Horizontal-gradient kernel.
+        Kernel yKernel;      ///< Vertical-gradient kernel.
+        int anchorX = 0;     ///< Kernel sample treated as the current pixel in x.
+        int anchorY = 0;     ///< Kernel sample treated as the current pixel in y.
     };
 
+    /// Parse and validate the detector name given by the CLI.
     static Type parseType(const std::string& type);
+
+    /// Return the pair of gradient kernels for the selected detector.
     static KernelPair kernels(Type type);
+
+    /// Convert any supported input image into a single-channel greyscale image.
     static Image toGreyscaleSingleChannel(const Image& image);
+
+    /// Evaluate one convolution kernel at a single output pixel.
     static float convolveAt(const Image& image, int x, int y,
                             const Kernel& kernel, int anchorX, int anchorY);
+
+    /// Compute the largest possible absolute response for one kernel axis.
     static float maxAxisResponse(const Kernel& kernel);
 
     Type type_;
