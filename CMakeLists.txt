@@ -116,7 +116,7 @@ add_executable(test_cli_greyscale
 include(CTest)
 enable_testing()
 
-add_test(NAME GreyscaleTests COMMAND test_greyscale)
+add_test(NAME GreyscaleTests COMMAND test_cli_greyscale)
 add_test(
     NAME CommandLineGreyscaleValidation
     COMMAND test_cli_greyscale
@@ -126,11 +126,6 @@ add_test(
 )
 
 add_test(NAME ImageTests COMMAND test_image_basic)
-add_test(NAME LegacyImageTests COMMAND testimagebasic)
-
-# add_test(NAME PrewittTests COMMAND test_prewitt)
-# add_test(NAME SobelTests COMMAND test_sobel)
-
 add_test(NAME 2DFilterTests COMMAND test_filters)
 add_test(NAME 3DFilterTests COMMAND test_filters_3d)
 
