@@ -5,7 +5,7 @@
 /**
  * @brief Utility functions for histogram-based median calculation for unsigned char.
  *
- * This class avoids std::sort/nth_element and is ideal for bounded-range data (0-255).
+ * This class is ideal for bounded-range data (0-255).
  */
 class HistogramMedian {
 public:
