@@ -183,6 +183,33 @@ add_executable(test_median_compare
     src/Utils/hist_median.cpp
 )
 
+add_executable(test_edge_filter
+    tests/Filters/test_edge.cpp
+    src/Image/Image.cpp
+    src/Utils/stb_image_impl.cpp
+    src/Filters/colour_correction/GreyscaleFilter.cpp
+    src/Filters/edge/EdgeDetectionFilter.cpp
+)
+
+add_executable(test_sharpen
+    tests/Filters/test_sharpen.cpp
+    src/Image/Image.cpp
+    src/Filters/sharpening/SharpenFilter.cpp
+    src/Utils/Convolution.cpp
+    src/Utils/Kernel.cpp
+    src/Utils/stb_image_impl.cpp
+)
+
+add_executable(test_emboss
+    tests/Filters/test_emboss.cpp
+    src/Image/Image.cpp
+    src/Filters/emboss/EmbossFilter.cpp
+    src/Utils/Convolution.cpp
+    src/Utils/Kernel.cpp
+    src/Utils/HSV.cpp
+    src/Utils/stb_image_impl.cpp
+)
+
 add_executable(test_medianblur3d
     src/Image/Image.cpp
     src/Utils/stb_image_impl.cpp
@@ -191,6 +218,23 @@ add_executable(test_medianblur3d
     src/Filters/volume_filters/MedianBlur3D.cpp
     src/Utils/Median.cpp
 )
+
+add_executable(test_xzslice
+    tests/ImageAndVolume/test_xzslice.cpp
+    src/Image/Image.cpp
+    src/Utils/stb_image_impl.cpp
+    src/Volume/Volume.cpp
+    src/Slice/slices/XZSlice.cpp
+)
+
+add_executable(test_yzslice
+    tests/ImageAndVolume/test_yzslice.cpp
+    src/Image/Image.cpp
+    src/Utils/stb_image_impl.cpp
+    src/Volume/Volume.cpp
+    src/Slice/slices/YZSlice.cpp
+)
+
 include(CTest)
 enable_testing()
 
@@ -212,8 +256,13 @@ add_test(NAME ProjectionTests COMMAND test_projection)
 add_test(NAME ThresholdFilterTests COMMAND testthresholdfilter)
 add_test(NAME SaltPepperTests COMMAND testsaltpepper)
 add_test(NAME HistogramTests COMMAND test_histogram)
+add_test(NAME EdgeFilterTests COMMAND test_edge_filter)
 add_test(NAME BlurFilterTests COMMAND test_blur_filter)
 add_test(NAME MedianCompareTests COMMAND test_median_compare)
+add_test(NAME XZSliceTests COMMAND test_xzslice)
+add_test(NAME YZSliceTests COMMAND test_yzslice)
+add_test(NAME SharpenTests COMMAND test_sharpen)
+add_test(NAME EmbossTests COMMAND test_emboss)
 
 # Provided tests
 include(${CMAKE_SOURCE_DIR}/cmdtests.cmake)
