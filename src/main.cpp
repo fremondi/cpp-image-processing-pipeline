@@ -25,6 +25,7 @@
 
 #include "Filters/colour_correction/GreyscaleFilter.h"
 #include "Filters/colour_correction/HistogramFilter.h"
+#include "Filters/edge/EdgeDetectionFilter.h"
 
 int main(int argc, char* argv[]) {
     // Argument Validation
@@ -132,8 +133,8 @@ int main(int argc, char* argv[]) {
             // --- EDGE DETECTION ---
             else if (arg == "--edge" || arg == "-e") {
                 if (i + 1 >= argc - 1) throw std::invalid_argument("Edge requires a <type>.");
-                i++; // Consume <type>
-                std::cout << "Warning: Edge Detection parsed but not yet implemented.\n";
+                std::string type = argv[++i];
+                filters.push_back(std::make_unique<EdgeDetectionFilter>(type));
             }
 
             // --- LAPLACIAN SHARPENING ---

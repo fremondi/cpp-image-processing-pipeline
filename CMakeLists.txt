@@ -22,6 +22,7 @@ add_executable(APImageFilters
     src/Filters/colour_correction/SaltPepperNoise.cpp
     src/Filters/colour_correction/GreyscaleFilter.cpp
     src/Filters/colour_correction/HistogramFilter.cpp
+    src/Filters/edge/EdgeDetectionFilter.cpp
     ${HEADER_FILES}
 )
 
@@ -41,6 +42,12 @@ add_executable(test_histogram
     tests/Filters/test_histogram.cpp
     src/Image/Image.cpp
     src/Filters/colour_correction/HistogramFilter.cpp
+)
+
+add_executable(test_edge_filter
+    tests/Filters/test_edge.cpp
+    src/Image/Image.cpp
+    src/Filters/edge/EdgeDetectionFilter.cpp
 )
 
 # Enable testing
@@ -74,6 +81,7 @@ add_test(NAME ThresholdFilterTests COMMAND testthresholdfilter)
 add_test(NAME SaltPepperTests COMMAND testsaltpepper)
 add_test(NAME VolumeTests COMMAND test_volume)
 add_test(NAME HistogramTests COMMAND test_histogram)
+add_test(NAME EdgeFilterTests COMMAND test_edge_filter)
 
 # Provided tests
 include(${CMAKE_SOURCE_DIR}/cmdtests.cmake)
