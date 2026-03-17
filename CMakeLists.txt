@@ -82,6 +82,7 @@ add_executable(test_greyscale
 add_executable(test_cli_greyscale
     tests/CommandLine/test_cli_greyscale.cpp
     src/Image/Image.cpp
+    src/Utils/stb_image_impl.cpp
 )
 
 add_executable(test_image_basic
