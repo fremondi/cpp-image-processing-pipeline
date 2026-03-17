@@ -91,7 +91,7 @@ void testRgbaInputBecomesSingleChannel() {
     assert(image.at(0, 0, 0) == 180);
 }
 
-int main() {
+int runEdgeDetectionTests() {
     std::cout << "Running EdgeDetectionFilter tests..." << std::endl;
 
     testSobelResponse();

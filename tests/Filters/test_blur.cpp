@@ -83,7 +83,7 @@ void testEdgeExtension() {
     std::cout << "PASS!" << std::endl;
 }
 
-int main() {
+int runBlurTests() {
     std::cout << "=== Starting Blur Filter Tests ===" << std::endl;
     
     testBoxBlur();

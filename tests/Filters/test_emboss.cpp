@@ -85,7 +85,7 @@ void test_rgb_hsv_pipeline() {
 // -----------------------------------------------------------------------------
 // Test 4: RGBA alpha preservation
 // -----------------------------------------------------------------------------
-void test_rgba_alpha_preservation() {
+void test_rgba_alpha_preservation_emboss() {
     std::cout << "Running test_rgba_alpha_preservation...\n";
 
     std::vector<unsigned char> data = {
@@ -124,12 +124,12 @@ void test_invalid_direction() {
 // -----------------------------------------------------------------------------
 // Main
 // -----------------------------------------------------------------------------
-int main() {
+int runEmbossTests() {
     try {
         test_flat_grayscale();
         test_direction_effect();
         test_rgb_hsv_pipeline();
-        test_rgba_alpha_preservation();
+        test_rgba_alpha_preservation_emboss();
         test_invalid_direction();
 
         std::cout << "All EmbossFilter tests passed!\n";

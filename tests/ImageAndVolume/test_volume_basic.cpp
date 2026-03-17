@@ -139,7 +139,7 @@ void testOutOfRangeException() {
 // -----------------------------------------------------------------------------
 // Main runner
 // -----------------------------------------------------------------------------
-int main() {
+int testVolume() {
 
     std::cout << "Running Volume tests..." << std::endl;
 
