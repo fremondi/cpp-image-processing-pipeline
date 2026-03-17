@@ -36,7 +36,6 @@ add_executable(APImageFilters
     src/Filters/sharpening/SharpenFilter.cpp
     src/Filters/emboss/EmbossFilter.cpp
     src/Utils/Kernel.cpp
-    src/Utils/Convolution.cpp
     src/Utils/HSV.cpp
     ${HEADER_FILES}
 )
