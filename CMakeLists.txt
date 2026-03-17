@@ -21,6 +21,7 @@ add_executable(APImageFilters
     src/Filters/colour_correction/ThresholdFilter.cpp
     src/Filters/colour_correction/SaltPepperNoise.cpp
     src/Filters/colour_correction/GreyscaleFilter.cpp
+    src/Filters/colour_correction/HistogramFilter.cpp
     ${HEADER_FILES}
 )
 
@@ -34,6 +35,12 @@ add_executable(testsaltpepper
     tests/Filters/test_saltpepper.cpp 
     src/Image/Image.cpp 
     src/Filters/colour_correction/SaltPepperNoise.cpp
+)
+
+add_executable(test_histogram
+    tests/Filters/test_histogram.cpp
+    src/Image/Image.cpp
+    src/Filters/colour_correction/HistogramFilter.cpp
 )
 
 # Enable testing
@@ -66,6 +73,7 @@ add_test(NAME ImageTests COMMAND test_image_basic)
 add_test(NAME ThresholdFilterTests COMMAND testthresholdfilter)
 add_test(NAME SaltPepperTests COMMAND testsaltpepper)
 add_test(NAME VolumeTests COMMAND test_volume)
+add_test(NAME HistogramTests COMMAND test_histogram)
 
 # Provided tests
 include(${CMAKE_SOURCE_DIR}/cmdtests.cmake)
