@@ -17,7 +17,7 @@ int Median::partition(std::vector<unsigned char>& arr, int left, int right) {
             i++;
         }
     }
-    // Place the pivot in its correct sorted position
+    // Place the pivot in its correct partition position
     swap(arr[i], arr[right]);
     return i;
 }

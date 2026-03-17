@@ -30,7 +30,7 @@ static void testCorrectness() {
     copy = values;
     assert(Median::findMedian(copy) == HistogramMedian::findMedian(values));
 
-    // All equal values and reverse-sorted values
+    // All equal values and reverse ranged values
     values = {128, 128, 128, 128};
     copy = values;
     assert(Median::findMedian(copy) == 128);

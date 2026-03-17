@@ -4,8 +4,7 @@
 
 /**
  * @brief Utility class for finding the median of a collection of values.
- * * This class implements a custom QuickSelect algorithm to find the median,
- * strictly adhering to the constraint that no standard library sorting functions
+ * * This class implements a custom QuickSelect algorithm to find the median.
  */
 class Median {
 public:
