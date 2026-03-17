@@ -22,9 +22,9 @@
 #include "Filters/Filter.h"
 #include "Filters/colour_correction/ThresholdFilter.h"
 #include "Filters/colour_correction/SaltPepperNoise.h"
-
 #include "Filters/colour_correction/GreyscaleFilter.h"
 #include "Filters/colour_correction/HistogramFilter.h"
+#include "Filters/colour_correction/BrightnessFilter.h"
 
 int main(int argc, char* argv[]) {
     // Argument Validation
@@ -95,9 +95,31 @@ int main(int argc, char* argv[]) {
 
             // --- BRIGHTNESS FILTER ---
             else if (arg == "--brightness" || arg == "-b") {
-                if (i + 1 >= argc - 1) throw std::invalid_argument("Brightness requires a <value>.");
-                i++; // Consume the <value>
-                std::cout << "Warning: Brightness filter parsed but not yet implemented.\n";
+                bool useAutomaticBrightness = true;
+
+                /*
+                    Brightness accepts either:
+                    - an integer offset in the range -255 to 255
+                    - the keyword "auto"
+                    - no extra argument, which defaults to automatic mode
+                */
+                if (i + 1 < argc - 1) {
+                    std::string next_arg = argv[i + 1];
+                    if (!next_arg.empty() && next_arg[0] != '-') {
+                        i++;
+                        if (next_arg == "auto") {
+                            filters.push_back(std::make_unique<BrightnessFilter>());
+                        } else {
+                            int value = std::stoi(next_arg);
+                            filters.push_back(std::make_unique<BrightnessFilter>(value));
+                        }
+                        useAutomaticBrightness = false;
+                    }
+                }
+
+                if (useAutomaticBrightness) {
+                    filters.push_back(std::make_unique<BrightnessFilter>());
+                }
             }
 
             // --- HISTOGRAM EQUALISATION ---
@@ -251,6 +273,22 @@ int main(int argc, char* argv[]) {
     gracehopperImg.savePNG("gracehopper_greyscale.png");
 
     std::cout << "Saved greyscale image\n";
+
+    // Brightness adjustment example:
+    Image brightenedGracehopper = Image::loadPNG("../Images/gracehopper.png");
+
+    /*
+        Create a BrightnessFilter in manual mode.
+
+        A positive offset brightens the image, while a negative offset would
+        darken it. The filter clamps results so every channel stays within
+        the valid 0 to 255 range.
+    */
+    BrightnessFilter brighten(25);
+    brighten.apply(brightenedGracehopper);
+    brightenedGracehopper.savePNG("gracehopper_brightness.png");
+
+    std::cout << "Saved brightness-adjusted image\n";
 
     return 0;
 }
