@@ -17,6 +17,14 @@
  */
 class GreyscaleFilter : public Filter {
 public:
+    /**
+     * @brief Compute the greyscale luminance for one pixel.
+     *
+     * This helper centralises the luminance formula so other features that
+     * need a per-pixel greyscale value (for example edge detection) do not
+     * duplicate the same RGB-to-greyscale logic.
+     */
+    static unsigned char luminanceAt(const Image& image, int x, int y);
 
     /**
      * @brief Apply greyscale conversion to the image.

@@ -1,36 +1,12 @@
 #include "Filters/edge/EdgeDetectionFilter.h"
 
+#include "Filters/colour_correction/GreyscaleFilter.h"
 #include "Image/Image.h"
 
 #include <algorithm>
 #include <cmath>
 #include <stdexcept>
 #include <utility>
-
-namespace {
-
-// Convert one source pixel to luminance without changing the original image.
-// Edge detection needs a true single-channel working image, so we cannot reuse
-// GreyscaleFilter directly because that filter preserves a 3-channel layout.
-unsigned char greyscaleValue(const Image& image, int x, int y) {
-    if (image.channels() == 1) {
-        return image.at(x, y, 0);
-    }
-
-    if (image.channels() >= 3) {
-        const float grey =
-            0.2126f * image.at(x, y, 0) +
-            0.7152f * image.at(x, y, 1) +
-            0.0722f * image.at(x, y, 2);
-
-        return static_cast<unsigned char>(std::clamp(grey, 0.0f, 255.0f));
-    }
-
-    // Fall back to the first channel for uncommon greyscale+alpha style inputs.
-    return image.at(x, y, 0);
-}
-
-}  // namespace
 
 EdgeDetectionFilter::EdgeDetectionFilter(const std::string& type)
     : type_(parseType(type)) {}
@@ -153,7 +129,7 @@ Image EdgeDetectionFilter::toGreyscaleSingleChannel(const Image& image) {
 
     for (int y = 0; y < image.height(); ++y) {
         for (int x = 0; x < image.width(); ++x) {
-            greyscale.at(x, y, 0) = greyscaleValue(image, x, y);
+            greyscale.at(x, y, 0) = GreyscaleFilter::luminanceAt(image, x, y);
         }
     }
 
