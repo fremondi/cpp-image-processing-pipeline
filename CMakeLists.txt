@@ -34,6 +34,7 @@ add_executable(APImageFilters
     src/Filters/blur/GaussianBlurFilter.cpp
     src/Filters/blur/MedianBlurFilter.cpp
     src/Filters/volume_filters/MedianBlur3D.cpp
+    src/Filters/volume_filters/VolumeGaussianBlurFilter.cpp
     src/Slice/slices/XZSlice.cpp
     src/Slice/slices/YZSlice.cpp
     src/Utils/Convolution.cpp
@@ -85,6 +86,7 @@ add_executable(test_filters_3d
     src/Utils/Median.cpp
     src/Volume/Volume.cpp
     src/Filters/volume_filters/MedianBlur3D.cpp
+    src/Filters/volume_filters/VolumeGaussianBlurFilter.cpp
     src/Slice/slices/XZSlice.cpp
     src/Slice/slices/YZSlice.cpp
     
@@ -94,6 +96,7 @@ add_executable(test_filters_3d
     src/Projection/projections/AIPProjection.cpp
 
     tests/ImageAndVolume/test_medianblur3d.cpp
+    tests/ImageAndVolume/test_volume_gaussian.cpp
     tests/ImageAndVolume/test_volume_basic.cpp
     tests/ImageAndVolume/test_projection.cpp
     tests/ImageAndVolume/test_3d_main.cpp
