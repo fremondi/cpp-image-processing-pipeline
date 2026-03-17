@@ -67,7 +67,7 @@ jobs:
       run: |
         # Run clang-tidy on all .cpp files, using the build directory for compile commands
         # --warnings-as-errors=* forces the CI to fail if linting fails
-        find . -type f -name "*.cpp" | xargs clang-tidy -p build/ --warnings-as-errors=*
+        find . -type f -name "*.cpp" ! -name "stb_image_impl.cpp" | xargs clang-tidy -p build/ --warnings-as-errors=*
 
     - name: Build
       run: cmake --build build
