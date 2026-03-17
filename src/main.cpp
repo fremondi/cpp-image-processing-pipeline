@@ -237,15 +237,10 @@ int main(int argc, char* argv[]) {
                 filters.push_back(std::make_unique<HistogramFilter>(type));
             }
             else if (arg == "--edge" || arg == "-e") {
-<<<<<<< HEAD
                 if (i + 1 >= argc - 1) throw std::invalid_argument("Edge requires a <type>.");
                 std::string type = argv[++i];
                 // The concrete detector is selected by name inside EdgeDetectionFilter.
                 filters.push_back(std::make_unique<EdgeDetectionFilter>(type));
-=======
-                if (i + 1 < argc - 1) i++; 
-                std::cout << "Warning: Edge Detection not yet implemented.\n";
->>>>>>> origin/main
             }
             else if (arg == "--sharpen" || arg == "-L") {
                 std::cout << "Warning: Sharpen not yet implemented.\n";
