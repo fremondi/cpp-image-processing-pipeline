@@ -17,6 +17,7 @@ file(GLOB_RECURSE HEADER_FILES ${CMAKE_SOURCE_DIR}/src/*.h)
 # Note, you will need to uncomment different files here as you start to add them to your project
 add_executable(APImageFilters
     src/main.cpp
+    src/Utils/stb_image_impl.cpp
     src/Image/Image.cpp
     src/Volume/Volume.cpp
     src/Projection/Projection.cpp
@@ -31,6 +32,7 @@ add_executable(APImageFilters
     src/Filters/blur/BoxBlurFilter.cpp
     src/Filters/blur/GaussianBlurFilter.cpp
     src/Filters/blur/MedianBlurFilter.cpp
+    src/Filters/volume_filters/MedianBlur3D.cpp
     src/Utils/Convolution.cpp
     src/Utils/Median.cpp
     src/Filters/sharpening/SharpenFilter.cpp
@@ -42,48 +44,62 @@ add_executable(APImageFilters
 
 add_executable(testimagebasic
     src/Image/Image.cpp
+    src/Utils/stb_image_impl.cpp
     tests/ImageAndVolume/test_image_basic.cpp
 )
 
 add_executable(testthresholdfilter
     src/Image/Image.cpp
+    src/Utils/stb_image_impl.cpp
     src/Filters/colour_correction/ThresholdFilter.cpp
     tests/Filters/test_filter_threshold.cpp
 )
 
-add_executable(testsaltpepper
-    tests/Filters/test_saltpepper.cpp
-    src/Image/Image.cpp
+add_executable(testsaltpepper 
+    tests/Filters/test_saltpepper.cpp 
+    src/Image/Image.cpp 
+    src/Utils/stb_image_impl.cpp
     src/Filters/colour_correction/SaltPepperNoise.cpp
 )
 
 add_executable(test_brightness
     tests/Filters/test_brightness.cpp
     src/Image/Image.cpp
+    src/Utils/stb_image_impl.cpp
     src/Filters/colour_correction/BrightnessFilter.cpp
 )
 
 add_executable(test_histogram
     tests/Filters/test_histogram.cpp
     src/Image/Image.cpp
+    src/Utils/stb_image_impl.cpp
     src/Filters/colour_correction/HistogramFilter.cpp
 )
 
 add_executable(test_greyscale
     tests/ImageAndVolume/test_greyscale.cpp
     src/Image/Image.cpp
+    src/Utils/stb_image_impl.cpp
     src/Filters/colour_correction/GreyscaleFilter.cpp
+)
+
+add_executable(test_cli_greyscale
+    tests/CommandLine/test_cli_greyscale.cpp
+    src/Image/Image.cpp
+    src/Utils/stb_image_impl.cpp
 )
 
 add_executable(test_image_basic
     tests/ImageAndVolume/test_image_basic.cpp
     src/Image/Image.cpp
+    src/Utils/stb_image_impl.cpp
 )
 
 add_executable(test_volume
     tests/ImageAndVolume/test_volume_basic.cpp
     src/Volume/Volume.cpp
     src/Image/Image.cpp
+    src/Utils/stb_image_impl.cpp
 )
 
 add_executable(test_projection
@@ -94,11 +110,13 @@ add_executable(test_projection
     src/Projection/projections/AIPProjection.cpp
     src/Volume/Volume.cpp
     src/Image/Image.cpp
+    src/Utils/stb_image_impl.cpp
 )
 
 add_executable(test_blur_filter
     tests/Filters/test_blur.cpp
     src/Image/Image.cpp
+    src/Utils/stb_image_impl.cpp
     src/Filters/blur/BoxBlurFilter.cpp
     src/Filters/blur/GaussianBlurFilter.cpp
     src/Filters/blur/MedianBlurFilter.cpp
@@ -121,12 +139,26 @@ add_executable(test_emboss
     src/Utils/Convolution.cpp
     src/Utils/Kernel.cpp
     src/Utils/HSV.cpp
+add_executable(test_medianblur3d
+    src/Image/Image.cpp
+    src/Utils/stb_image_impl.cpp
+    tests/ImageAndVolume/test_medianblur3d.cpp
+    src/Volume/Volume.cpp
+    src/Filters/volume_filters/MedianBlur3D.cpp
+    src/Utils/Median.cpp
 )
 
 include(CTest)
 enable_testing()
 
 add_test(NAME GreyscaleTests COMMAND test_greyscale)
+add_test(
+    NAME CommandLineGreyscaleValidation
+    COMMAND test_cli_greyscale
+            $<TARGET_FILE:APImageFilters>
+            ${CMAKE_SOURCE_DIR}/Images/small.png
+            ${CMAKE_BINARY_DIR}/output/greyscale_validation.png
+)
 add_test(NAME BrightnessTests COMMAND test_brightness)
 add_test(NAME ImageTests COMMAND test_image_basic)
 add_test(NAME VolumeTests COMMAND test_volume)
