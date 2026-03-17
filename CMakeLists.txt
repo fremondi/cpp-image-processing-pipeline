@@ -29,6 +29,7 @@ add_executable(APImageFilters
     src/Filters/colour_correction/GreyscaleFilter.cpp
     src/Filters/colour_correction/BrightnessFilter.cpp
     src/Filters/colour_correction/HistogramFilter.cpp
+    src/Filters/edge/EdgeDetectionFilter.cpp
     src/Filters/blur/BoxBlurFilter.cpp
     src/Filters/blur/GaussianBlurFilter.cpp
     src/Filters/blur/MedianBlurFilter.cpp
@@ -37,6 +38,10 @@ add_executable(APImageFilters
     src/Slice/slices/YZSlice.cpp
     src/Utils/Convolution.cpp
     src/Utils/Median.cpp
+    src/Filters/sharpening/SharpenFilter.cpp
+    src/Filters/emboss/EmbossFilter.cpp
+    src/Utils/Kernel.cpp
+    src/Utils/HSV.cpp
     ${HEADER_FILES}
 )
 
@@ -74,6 +79,13 @@ add_executable(test_histogram
     src/Filters/colour_correction/HistogramFilter.cpp
 )
 
+add_executable(test_edge_filter
+    tests/Filters/test_edge.cpp
+    src/Image/Image.cpp
+    src/Utils/stb_image_impl.cpp
+    src/Filters/colour_correction/GreyscaleFilter.cpp
+    src/Filters/edge/EdgeDetectionFilter.cpp
+)
 add_executable(test_greyscale
     tests/ImageAndVolume/test_greyscale.cpp
     src/Image/Image.cpp
@@ -120,6 +132,25 @@ add_executable(test_blur_filter
     src/Filters/blur/MedianBlurFilter.cpp
     src/Utils/Convolution.cpp
     src/Utils/Median.cpp
+)
+
+add_executable(test_sharpen
+    tests/Filters/test_sharpen.cpp
+    src/Image/Image.cpp
+    src/Filters/sharpening/SharpenFilter.cpp
+    src/Utils/Convolution.cpp
+    src/Utils/Kernel.cpp
+    src/Utils/stb_image_impl.cpp
+)
+
+add_executable(test_emboss
+    tests/Filters/test_emboss.cpp
+    src/Image/Image.cpp
+    src/Filters/emboss/EmbossFilter.cpp
+    src/Utils/Convolution.cpp
+    src/Utils/Kernel.cpp
+    src/Utils/HSV.cpp
+    src/Utils/stb_image_impl.cpp
 )
 
 add_executable(test_medianblur3d
@@ -180,12 +211,15 @@ add_test(NAME LegacyImageTests COMMAND testimagebasic)
 add_test(NAME ThresholdFilterTests COMMAND testthresholdfilter)
 add_test(NAME SaltPepperTests COMMAND testsaltpepper)
 add_test(NAME HistogramTests COMMAND test_histogram)
+add_test(NAME EdgeFilterTests COMMAND test_edge_filter)
 add_test(NAME BlurFilterTests COMMAND test_blur_filter)
 add_test(NAME XZSliceTests COMMAND test_xzslice)
 add_test(NAME YZSliceTests COMMAND test_yzslice)
 
 # add_test(NAME PrewittTests COMMAND test_prewitt)
 # add_test(NAME SobelTests COMMAND test_sobel)
+add_test(NAME SharpenTests COMMAND test_sharpen)
+add_test(NAME EmbossTests COMMAND test_emboss)
 
 # Provided tests
 include(${CMAKE_SOURCE_DIR}/cmdtests.cmake)

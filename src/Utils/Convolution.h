@@ -5,21 +5,40 @@
 
 /**
  * @brief Utility class for applying 2D convolution matrices to images.
+ *
+ * The convolution result can optionally be scaled and shifted:
+ *
+ *     output = scale * (kernel * image) + bias
+ *
+ * This allows filters such as emboss to implement:
+ *
+ *     I_emboss = S * (G * I) + 128
+ *
+ * where S is the user-defined strength and G is the emboss kernel.
  */
 class Convolution {
 public:
+
     /**
      * @brief Applies a 2D convolution kernel to the given image in-place.
-     * * This function uses the "extend" edge handling policy (via Image::getExtended).
-     * It operates on all channels independently.
-     * * @param image The image to modify in-place.
-     * @param kernel A 2D vector of floats representing the weights. 
-     * Must be a square matrix with odd dimensions (e.g., 3x3, 5x5).
-     * * @throws std::invalid_argument if the kernel is invalid (empty, non-square, or even size).
+     *
+     * Uses extend-padding boundary handling (Image::getExtended).
+     * Each channel is processed independently.
+     *
+     * @param image The image to modify.
+     * @param kernel Square kernel matrix with odd dimensions (3x3, 5x5, etc).
+     * @param scale Optional scaling factor applied after convolution.
+     * @param bias Optional offset added after convolution.
+     *
+     * @throws std::invalid_argument if the kernel is invalid.
      */
-    static void apply(Image& image, const std::vector<std::vector<float>>& kernel);
+    static void apply(
+        Image& image,
+        const std::vector<std::vector<float>>& kernel,
+        float scale = 1.0f,
+        float bias = 0.0f
+    );
 
 private:
-    // Prevent instantiation as this is a stateless utility class.
     Convolution() = default;
 };
