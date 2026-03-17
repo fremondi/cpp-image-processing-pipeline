@@ -65,7 +65,6 @@ int kernelIndex(int x, int y, int z, int kernelSize)
 } // namespace
 
 
-// ✅ 构造函数（修复点）
 VolumeGaussianBlurFilter::VolumeGaussianBlurFilter(int kernelSize, float sigma)
     : kernelSize_(kernelSize), sigma_(sigma)
 {
