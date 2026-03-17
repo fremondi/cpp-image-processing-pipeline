@@ -78,13 +78,6 @@ protected:
 // Concrete 2D filter declarations
 // ---------------------------------------------------------------------------
 
-/** Converts the image to greyscale. */
-class GreyscaleFilter : public Filter {
-public:
-    void apply(Image& image) override;
-    std::string name() const override { return "Greyscale"; }
-};
-
 /**
  * @brief Adjusts image brightness by an integer offset, or sets the mean
  *        pixel value to 128 when autoMode is true.
@@ -103,21 +96,6 @@ public:
 private:
     int  offset_   = 0;
     bool autoMode_ = false;
-};
-
-/**
- * @brief Histogram equalisation.
- * @param colourspace "HSV" (default) or "HSL". Ignored for greyscale images.
- */
-class HistogramFilter : public Filter {
-public:
-    explicit HistogramFilter(const std::string& colourspace = "HSV");
-
-    void apply(Image& image) override;
-    std::string name() const override { return "Histogram"; }
-
-private:
-    std::string colourspace_;
 };
 
 /**

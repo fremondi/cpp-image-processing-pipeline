@@ -3,7 +3,7 @@
 #include <cassert>
 
 #include "Image/Image.h"
-#include "Filters/colour/ThresholdFilter.h"
+#include "Filters/colour_correction/ThresholdFilter.h"
 
 void test_grayscale_thresholding() {
     std::cout << "Running test_grayscale_thresholding...\n";
