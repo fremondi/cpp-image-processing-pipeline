@@ -71,6 +71,11 @@ add_executable(test_greyscale
     src/Filters/colour_correction/GreyscaleFilter.cpp
 )
 
+add_executable(test_cli_greyscale
+    tests/CommandLine/test_cli_greyscale.cpp
+    src/Image/Image.cpp
+)
+
 add_executable(test_image_basic
     tests/ImageAndVolume/test_image_basic.cpp
     src/Image/Image.cpp
@@ -106,6 +111,13 @@ include(CTest)
 enable_testing()
 
 add_test(NAME GreyscaleTests COMMAND test_greyscale)
+add_test(
+    NAME CommandLineGreyscaleValidation
+    COMMAND test_cli_greyscale
+            $<TARGET_FILE:APImageFilters>
+            ${CMAKE_SOURCE_DIR}/Images/small.png
+            ${CMAKE_BINARY_DIR}/output/greyscale_validation.png
+)
 add_test(NAME BrightnessTests COMMAND test_brightness)
 add_test(NAME ImageTests COMMAND test_image_basic)
 add_test(NAME VolumeTests COMMAND test_volume)
