@@ -183,8 +183,7 @@ int main(int argc, char* argv[]) {
 
             // --- GREYSCALE FILTER ---
             else if (arg == "--greyscale" || arg == "-g") {
-                std::cout << "Warning: Greyscale filter parsed but not yet implemented.\n";
-                // No arguments to consume
+                filters.push_back(std::make_unique<GreyscaleFilter>());
             }
 
             // --- BRIGHTNESS FILTER ---
