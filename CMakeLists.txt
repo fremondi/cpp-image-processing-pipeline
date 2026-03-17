@@ -116,7 +116,6 @@ add_executable(test_cli_greyscale
 include(CTest)
 enable_testing()
 
-add_test(NAME GreyscaleTests COMMAND test_cli_greyscale)
 add_test(
     NAME CommandLineGreyscaleValidation
     COMMAND test_cli_greyscale
