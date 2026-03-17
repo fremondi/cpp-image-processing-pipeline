@@ -85,6 +85,16 @@ add_executable(test_projection
     src/Image/Image.cpp
 )
 
+add_executable(test_blur_filter
+    tests/Filters/test_blur.cpp
+    src/Image/Image.cpp
+    src/Filters/blur/BoxBlurFilter.cpp
+    src/Filters/blur/GaussianBlurFilter.cpp
+    src/Filters/blur/MedianBlurFilter.cpp
+    src/Utils/Convolution.cpp
+    src/Utils/Median.cpp
+)
+
 include(CTest)
 enable_testing()
 
