@@ -26,6 +26,7 @@ add_executable(APImageFilters
     src/Filters/colour_correction/ThresholdFilter.cpp
     src/Filters/colour_correction/SaltPepperNoise.cpp
     src/Filters/colour_correction/GreyscaleFilter.cpp
+    src/Filters/colour_correction/BrightnessFilter.cpp
     src/Filters/colour_correction/HistogramFilter.cpp
     src/Filters/blur/BoxBlurFilter.cpp
     src/Filters/blur/GaussianBlurFilter.cpp
@@ -46,10 +47,16 @@ add_executable(testthresholdfilter
     tests/Filters/test_filter_threshold.cpp
 )
 
-add_executable(testsaltpepper 
-    tests/Filters/test_saltpepper.cpp 
-    src/Image/Image.cpp 
+add_executable(testsaltpepper
+    tests/Filters/test_saltpepper.cpp
+    src/Image/Image.cpp
     src/Filters/colour_correction/SaltPepperNoise.cpp
+)
+
+add_executable(test_brightness
+    tests/Filters/test_brightness.cpp
+    src/Image/Image.cpp
+    src/Filters/colour_correction/BrightnessFilter.cpp
 )
 
 add_executable(test_histogram
@@ -99,6 +106,7 @@ include(CTest)
 enable_testing()
 
 add_test(NAME GreyscaleTests COMMAND test_greyscale)
+add_test(NAME BrightnessTests COMMAND test_brightness)
 add_test(NAME ImageTests COMMAND test_image_basic)
 add_test(NAME VolumeTests COMMAND test_volume)
 add_test(NAME ProjectionTests COMMAND test_projection)
