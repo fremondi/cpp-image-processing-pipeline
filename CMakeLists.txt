@@ -30,6 +30,7 @@ add_executable(APImageFilters
     src/Filters/blur/BoxBlurFilter.cpp
     src/Filters/blur/GaussianBlurFilter.cpp
     src/Filters/blur/MedianBlurFilter.cpp
+    src/Filters/volume_filters/MedianBlur3D.cpp
     src/Utils/Convolution.cpp
     src/Utils/Median.cpp
     ${HEADER_FILES}
@@ -92,6 +93,14 @@ add_executable(test_blur_filter
     src/Filters/blur/GaussianBlurFilter.cpp
     src/Filters/blur/MedianBlurFilter.cpp
     src/Utils/Convolution.cpp
+    src/Utils/Median.cpp
+)
+
+add_executable(test_medianblur3d
+    src/Image/Image.cpp
+    tests/ImageAndVolume/test_medianblur3d.cpp
+    src/Volume/Volume.cpp
+    src/Filters/volume_filters/MedianBlur3D.cpp
     src/Utils/Median.cpp
 )
 
