@@ -61,6 +61,7 @@ add_executable(testsaltpepper
 add_executable(test_brightness
     tests/Filters/test_brightness.cpp
     src/Image/Image.cpp
+    src/Utils/stb_image_impl.cpp
     src/Filters/colour_correction/BrightnessFilter.cpp
 )
 
