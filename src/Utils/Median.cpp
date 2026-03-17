@@ -51,7 +51,14 @@ unsigned char Median::findMedian(std::vector<unsigned char>& values) {
     }
     
     int n = values.size();
-    // The median is the element at index n / 2 in a sorted array.
-    // quickSelect will partially sort the array just enough to find this element.
-    return quickSelect(values, 0, n - 1, n / 2);
+    if (n % 2 != 0) {
+        return quickSelect(values, 0, n - 1, n / 2);
+    } 
+    // For even number of elements, we need to find the two middle values and average them
+    else {
+        unsigned char leftMiddle = quickSelect(values, 0, n - 1, n / 2 - 1);
+        unsigned char rightMiddle = quickSelect(values, 0, n - 1, n / 2);
+        
+        return static_cast<unsigned char>((static_cast<int>(leftMiddle) + rightMiddle) / 2);
+    }
 }
