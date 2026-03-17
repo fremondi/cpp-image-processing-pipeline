@@ -113,9 +113,88 @@ add_executable(test_cli_greyscale
     src/Utils/stb_image_impl.cpp
 )
 
+add_executable(testthresholdfilter
+    src/Image/Image.cpp
+    src/Utils/stb_image_impl.cpp
+    src/Filters/colour_correction/ThresholdFilter.cpp
+    tests/Filters/test_filter_threshold.cpp
+)
+
+add_executable(testsaltpepper
+    tests/Filters/test_saltpepper.cpp
+    src/Image/Image.cpp
+    src/Utils/stb_image_impl.cpp
+    src/Filters/colour_correction/SaltPepperNoise.cpp
+)
+
+add_executable(test_brightness
+    tests/Filters/test_brightness.cpp
+    src/Image/Image.cpp
+    src/Utils/stb_image_impl.cpp
+    src/Filters/colour_correction/BrightnessFilter.cpp
+)
+
+add_executable(test_histogram
+    tests/Filters/test_histogram.cpp
+    src/Image/Image.cpp
+    src/Utils/stb_image_impl.cpp
+    src/Filters/colour_correction/HistogramFilter.cpp
+)
+
+add_executable(test_greyscale
+    tests/Filters/test_greyscale.cpp
+    src/Image/Image.cpp
+    src/Utils/stb_image_impl.cpp
+    src/Filters/colour_correction/GreyscaleFilter.cpp
+)
+
+add_executable(test_volume
+    tests/ImageAndVolume/test_volume_basic.cpp
+    src/Volume/Volume.cpp
+    src/Image/Image.cpp
+    src/Utils/stb_image_impl.cpp
+)
+
+add_executable(test_projection
+    tests/ImageAndVolume/test_projection.cpp
+    src/Projection/Projection.cpp
+    src/Projection/projections/MIPProjection.cpp
+    src/Projection/projections/MinIPProjection.cpp
+    src/Projection/projections/AIPProjection.cpp
+    src/Volume/Volume.cpp
+    src/Image/Image.cpp
+    src/Utils/stb_image_impl.cpp
+)
+
+add_executable(test_blur_filter
+    tests/Filters/test_blur.cpp
+    src/Image/Image.cpp
+    src/Utils/stb_image_impl.cpp
+    src/Filters/blur/BoxBlurFilter.cpp
+    src/Filters/blur/GaussianBlurFilter.cpp
+    src/Filters/blur/MedianBlurFilter.cpp
+    src/Utils/Convolution.cpp
+    src/Utils/Median.cpp
+)
+
+add_executable(test_median_compare
+    tests/test_median_compare.cpp
+    src/Utils/Median.cpp
+    src/Utils/hist_median.cpp
+)
+
+add_executable(test_medianblur3d
+    src/Image/Image.cpp
+    src/Utils/stb_image_impl.cpp
+    tests/ImageAndVolume/test_medianblur3d.cpp
+    src/Volume/Volume.cpp
+    src/Filters/volume_filters/MedianBlur3D.cpp
+    src/Utils/Median.cpp
+)
 include(CTest)
 enable_testing()
 
+add_test(NAME GreyscaleTests COMMAND test_greyscale)
 add_test(
     NAME CommandLineGreyscaleValidation
     COMMAND test_cli_greyscale
@@ -124,9 +203,17 @@ add_test(
             ${CMAKE_BINARY_DIR}/output/greyscale_validation.png
 )
 
+add_test(NAME BrightnessTests COMMAND test_brightness)
 add_test(NAME ImageTests COMMAND test_image_basic)
 add_test(NAME 2DFilterTests COMMAND test_filters)
 add_test(NAME 3DFilterTests COMMAND test_filters_3d)
+add_test(NAME VolumeTests COMMAND test_volume)
+add_test(NAME ProjectionTests COMMAND test_projection)
+add_test(NAME ThresholdFilterTests COMMAND testthresholdfilter)
+add_test(NAME SaltPepperTests COMMAND testsaltpepper)
+add_test(NAME HistogramTests COMMAND test_histogram)
+add_test(NAME BlurFilterTests COMMAND test_blur_filter)
+add_test(NAME MedianCompareTests COMMAND test_median_compare)
 
 # Provided tests
 include(${CMAKE_SOURCE_DIR}/cmdtests.cmake)
