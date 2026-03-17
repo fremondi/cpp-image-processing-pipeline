@@ -76,6 +76,7 @@ add_executable(test_histogram
 add_executable(test_edge_filter
     tests/Filters/test_edge.cpp
     src/Image/Image.cpp
+    src/Utils/stb_image_impl.cpp
     src/Filters/edge/EdgeDetectionFilter.cpp
 )
 add_executable(test_greyscale
