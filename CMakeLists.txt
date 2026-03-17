@@ -27,6 +27,11 @@ add_executable(APImageFilters
     src/Filters/colour_correction/SaltPepperNoise.cpp
     src/Filters/colour_correction/GreyscaleFilter.cpp
     src/Filters/colour_correction/HistogramFilter.cpp
+    src/Filters/blur/BoxBlurFilter.cpp
+    src/Filters/blur/GaussianBlurFilter.cpp
+    src/Filters/blur/MedianBlurFilter.cpp
+    src/Utils/Convolution.cpp
+    src/Utils/Median.cpp
     ${HEADER_FILES}
 )
 
@@ -91,6 +96,7 @@ add_test(NAME LegacyImageTests COMMAND testimagebasic)
 add_test(NAME ThresholdFilterTests COMMAND testthresholdfilter)
 add_test(NAME SaltPepperTests COMMAND testsaltpepper)
 add_test(NAME HistogramTests COMMAND test_histogram)
+add_test(NAME BlurFilterTests COMMAND test_blur_filter)
 
 # Provided tests
 include(${CMAKE_SOURCE_DIR}/cmdtests.cmake)
