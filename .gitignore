@@ -37,3 +37,7 @@ build/
 # Scans directories (and their contents)
 Scans/fracture/
 Scans/confuciusornis/
+
+# Doxygen output
+html/
+latex/

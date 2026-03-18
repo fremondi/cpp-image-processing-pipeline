@@ -1,7 +1,10 @@
 # APImageFilters
-Advanced Programming Image Filters Project
+APImageFilters is a high-performance, command-line C++ pipeline designed for both 2D image processing and 3D volumetric data analysis.
+
+Built from the ground up with a modular architecture, it provides a comprehensive suite of tools for manipulating 2D images and parsing complex 3D scan data. Whether you need to apply a simple Gaussian blur to a photo, extract an XZ-slice from a directory of medical scans, or generate a Maximum Intensity Projection (MIP) with a chained Sobel edge-detection filter, this tool handles it all seamlessly in a single command.
 
 ## Installation instructions
+(These instructions assume you have CMake and a C++ compiler installed)
 
 First, clone the repository:
 
@@ -10,20 +13,7 @@ git clone XXX
 cd APImageFilters
 ```
 
-Install cmake and a C++ compiler if you don't already have them. On MacOS, you can install them with Homebrew. This should get you the `gcc v15` compilers on MacOS (March 2026):
-
-```bash
-brew install cmake
-brew install gcc
-```
-
-On Windows/WSL, you can install with `apt`. This should get you the `gcc v13` compilers on Ubuntu 24.04 (March 2026)
-
-```bash
-sudo apt install build-essential cmake gdb
-```
-
-Then, create a build directory cd into it:
+Then, create a build directory & cd into it:
 
 ```bash
 mkdir build
@@ -43,9 +33,37 @@ cmake ..
 Finally, from inside the build directory, compile the project:
 
 ```bash
-cmake
+cd build
+cmake --build ../build
 ```
 
 ## Usage instructions
 
 The program should be called with command line options. These are explained in the [Command line options](command_line_options.md) file.
+
+Some example commands are:
+```bash
+./APImageFilters -i ../Images/gracehopper.png -b 100 output/output.png
+./APImageFilters -i ../Images/gracehopper.png -r Gaussian 5 2.0 output/output.png
+./APImageFilters -i ../Images/gracehopper.png --emboss 2.5 NE HSV output/output.png
+./APImageFilters -d ../Scans/TestVolume/vol -p MIP output/output.png
+```
+This project supports many image processing operations, which can also be found listed in the [Command line options](command_line_options.md) file.
+
+## Running the Test Suite
+
+This project additionally compiles a comprehensive suite of unit tests covering 2D filters, 3D projections, and edge-case handling. To run the tests, navigate to your `build` directory and use CTest:
+
+```bash
+cd build
+ctest --output-on-failure --no-compress-output -T Test --output-junit test_results.xml
+```
+
+### Generating Documentation
+This project uses Doxygen for documentation. To regenerate the local HTML website, run the following command in the project root:
+```bash
+doxygen Doxyfile
+```
+
+## Acknowledgments
+Image loading and saving is powered by the [stb_image and stb_image_write](https://github.com/nothings/stb) single-file public domain libraries for C/C++.
