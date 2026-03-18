@@ -4,7 +4,7 @@
 
 Image AIPProjection::apply(const Volume& volume) const {
     const auto [start, end] = slabBounds(volume);
-    const std::uint64_t count = static_cast<std::uint64_t>(end - start + 1);
+    const std::uint64_t sampleCount = static_cast<std::uint64_t>(end - start + 1);
 
     Image output(volume.width(), volume.height(), volume.slice(start).channels());
 
@@ -19,7 +19,7 @@ Image AIPProjection::apply(const Volume& volume) const {
                 }
 
                 // Integer division intentionally truncates toward zero for byte output.
-                output.at(x, y, c) = static_cast<unsigned char>(sum / count);
+                output.at(x, y, c) = static_cast<unsigned char>(sum / sampleCount);
             }
         }
     }

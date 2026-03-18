@@ -1,7 +1,7 @@
 #include "EmbossFilter.h"
 
 #include "../../Utils/Kernel.h"
-#include "../../Utils/HSV.h"
+#include "../../Utils/HSV_HSL.h"
 #include "../../Utils/Convolution.h"
 
 #include <algorithm>
@@ -55,29 +55,26 @@ void EmbossFilter::apply(Image& image)
     const int height = image.height();
     const int channels = image.channels();
 
-
     // ===============================
     // GREYSCALE IMAGE
     // ===============================
     if (channels == 1)
     {
-        // Apply: strength * (kernel * image) + 128
         Convolution::apply(image, kernel, strength_, 128.0f);
         return;
     }
 
-
     // ===============================
-    // RGB / RGBA IMAGE USING HSV
+    // RGB / RGBA IMAGE (HSV or HSL)
     // ===============================
-    if ((channels == 3 || channels == 4) && colourspace_ == "HSV")
+    if (channels == 3 || channels == 4)
     {
-        Image valueChannel(width, height, 1);
+        Image intensity(width, height, 1);
 
         std::vector<float> H(width * height);
         std::vector<float> S(width * height);
 
-        // Extract HSV (operate on V channel only)
+        // ---- Extract channel (V or L) ----
         for (int y = 0; y < height; ++y)
         {
             for (int x = 0; x < width; ++x)
@@ -86,23 +83,27 @@ void EmbossFilter::apply(Image& image)
                 unsigned char g = image.at(x, y, 1);
                 unsigned char b = image.at(x, y, 2);
 
-                float h, s, v;
-                HSV::RGBtoHSV(r, g, b, h, s, v);
-
+                float h, s, val;
                 int idx = y * width + x;
+
+                if (colourspace_ == "HSL") {
+                    HSV::RGBtoHSL(r, g, b, h, s, val);
+                } else { // default HSV
+                    HSV::RGBtoHSV(r, g, b, h, s, val);
+                }
 
                 H[idx] = h;
                 S[idx] = s;
 
-                valueChannel.at(x, y, 0) =
-                    static_cast<unsigned char>(v * 255);
+                intensity.at(x, y, 0) =
+                    static_cast<unsigned char>(val * 255);
             }
         }
 
-        // Apply emboss to V channel
-        Convolution::apply(valueChannel, kernel, strength_, 128.0f);
+        // ---- Apply emboss on intensity ----
+        Convolution::apply(intensity, kernel, strength_, 128.0f);
 
-        // Convert back to RGB
+        // ---- Convert back ----
         for (int y = 0; y < height; ++y)
         {
             for (int x = 0; x < width; ++x)
@@ -111,15 +112,19 @@ void EmbossFilter::apply(Image& image)
 
                 float h = H[idx];
                 float s = S[idx];
-                float v = valueChannel.at(x, y, 0) / 255.0f;
+                float val = intensity.at(x, y, 0) / 255.0f;
 
                 unsigned char r, g, b;
-                HSV::HSVtoRGB(h, s, v, r, g, b);
+
+                if (colourspace_ == "HSL") {
+                    HSV::HSLtoRGB(h, s, val, r, g, b);
+                } else {
+                    HSV::HSVtoRGB(h, s, val, r, g, b);
+                }
 
                 image.at(x, y, 0) = r;
                 image.at(x, y, 1) = g;
                 image.at(x, y, 2) = b;
-                // alpha unchanged if channels == 4
             }
         }
 
@@ -127,6 +132,6 @@ void EmbossFilter::apply(Image& image)
     }
 
     throw std::invalid_argument(
-        "Emboss filter supports greyscale or HSV-based RGB/RGBA images only."
+        "Emboss filter supports greyscale or HSV/HSL RGB/RGBA images only."
     );
 }

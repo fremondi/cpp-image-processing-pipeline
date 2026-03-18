@@ -21,12 +21,12 @@
 #include "Filters/blur/BoxBlurFilter.h"
 #include "Filters/blur/GaussianBlurFilter.h"
 #include "Filters/blur/MedianBlurFilter.h"
-#include "Filters/edge/EdgeDetectionFilter.h"
 #include "Filters/emboss/EmbossFilter.h"
 #include "Filters/sharpening/SharpenFilter.h"
 #include "Projection/projections/MIPProjection.h"
 #include "Projection/projections/MinIPProjection.h"
 #include "Projection/projections/AIPProjection.h"
+#include "Projection/projections/MedianAIPProjection.h"
 #include "Slice/Slices.h"
 #include "Slice/slices/XZSlice.h"
 #include "Slice/slices/YZSlice.h"
@@ -426,8 +426,10 @@ int main(int argc, char* argv[]) {
                     proj = std::make_unique<MIPProjection>(proj_start, proj_end);
                 } else if (proj_type == "MinIP") {
                     proj = std::make_unique<MinIPProjection>(proj_start, proj_end);
-                } else if (proj_type == "AIP" || proj_type == "meanAIP" || proj_type == "medianAIP") {
+                } else if (proj_type == "AIP" || proj_type == "meanAIP") {
                     proj = std::make_unique<AIPProjection>(proj_start, proj_end);
+                } else if (proj_type == "medianAIP") {
+                    proj = std::make_unique<MedianAIPProjection>(proj_start, proj_end);
                 } else {
                     std::cerr << "Warning: Unknown projection type '" << proj_type << "'. Using fallback.\n";
                 }
