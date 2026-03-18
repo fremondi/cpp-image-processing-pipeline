@@ -21,7 +21,6 @@
 #include "Filters/blur/BoxBlurFilter.h"
 #include "Filters/blur/GaussianBlurFilter.h"
 #include "Filters/blur/MedianBlurFilter.h"
-#include "Filters/edge/EdgeDetectionFilter.h"
 #include "Filters/emboss/EmbossFilter.h"
 #include "Filters/sharpening/SharpenFilter.h"
 #include "Projection/projections/MIPProjection.h"

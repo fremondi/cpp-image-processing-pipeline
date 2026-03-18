@@ -44,7 +44,7 @@ add_executable(APImageFilters
     src/Filters/sharpening/SharpenFilter.cpp
     src/Filters/emboss/EmbossFilter.cpp
     src/Utils/Kernel.cpp
-    src/Utils/HSV.cpp
+    src/Utils/HSV_HSL.cpp
     ${HEADER_FILES}
 )
 
@@ -68,7 +68,7 @@ add_executable(test_filters
     src/Utils/Median.cpp
     src/Utils/hist_median.cpp
     src/Utils/Kernel.cpp
-    src/Utils/HSV.cpp
+    src/Utils/HSV_HSL.cpp
 
     src/Volume/Volume.cpp
 

@@ -1,5 +1,6 @@
 #include "Filters/colour_correction/HistogramFilter.h"
 #include "Image/Image.h"
+#include "Utils/HSV_HSL.h"
 
 #include <algorithm>
 #include <cmath>
@@ -7,185 +8,6 @@
 #include <vector>
 
 namespace {
-
-/**
- * @brief Converts RGB values to HSV (Hue, Saturation, Value)
- * @param r, g, b Input RGB values in [0, 255]
- * @param h, s, v Output Hue in [0, 360), Saturation and Value in [0.0, 1.0]
- */
-void rgbToHSV(
-    unsigned char r,
-    unsigned char g,
-    unsigned char b,
-    float& h,
-    float& s,
-    float& v
-)
-{
-    float rf = r / 255.0f;
-    float gf = g / 255.0f;
-    float bf = b / 255.0f;
-
-    float maxVal = std::max({rf, gf, bf});
-    float minVal = std::min({rf, gf, bf});
-    float delta  = maxVal - minVal;
-
-    v = maxVal; // Value is the maximum of R, G, B
-
-    // Calculate Saturation
-    if (maxVal == 0.0f) {
-        s = 0.0f;
-    } else {
-        s = delta / maxVal;
-    }
-
-    // Calculate Hue
-    if (delta == 0.0f) {
-        h = 0.0f; // Grayscale image, hue is technically undefined, set to 0
-    } else if (maxVal == rf) {
-        h = 60.0f * std::fmod(((gf - bf) / delta), 6.0f);
-    } else if (maxVal == gf) {
-        h = 60.0f * (((bf - rf) / delta) + 2.0f);
-    } else {
-        h = 60.0f * (((rf - gf) / delta) + 4.0f);
-    }
-
-    // Ensure Hue is positive
-    if (h < 0.0f) {
-        h += 360.0f;
-    }
-}
-
-/**
- * @brief Converts HSV (Hue, Saturation, Value) back to RGB
- * @param h, s, v Input Hue in [0, 360), Saturation and Value in [0.0, 1.0]
- * @param r, g, b Output RGB values in [0, 255]
- */
-void hsvToRGB(
-    float h,
-    float s,
-    float v,
-    unsigned char& r,
-    unsigned char& g,
-    unsigned char& b
-)
-{
-    float c = v * s; // Chroma
-    float x = c * (1.0f - std::fabs(std::fmod(h / 60.0f, 2.0f) - 1.0f));
-    float m = v - c; // Match value
-
-    float rf, gf, bf;
-
-    if (h < 60.0f) {
-        rf = c; gf = x; bf = 0.0f;
-    } else if (h < 120.0f) {
-        rf = x; gf = c; bf = 0.0f;
-    } else if (h < 180.0f) {
-        rf = 0.0f; gf = c; bf = x;
-    } else if (h < 240.0f) {
-        rf = 0.0f; gf = x; bf = c;
-    } else if (h < 300.0f) {
-        rf = x; gf = 0.0f; bf = c;
-    } else {
-        rf = c; gf = 0.0f; bf = x;
-    }
-
-    // Use std::round to avoid truncation bias, and std::clamp to prevent edge overflow
-    r = static_cast<unsigned char>(std::clamp(static_cast<int>(std::round((rf + m) * 255.0f)), 0, 255));
-    g = static_cast<unsigned char>(std::clamp(static_cast<int>(std::round((gf + m) * 255.0f)), 0, 255));
-    b = static_cast<unsigned char>(std::clamp(static_cast<int>(std::round((bf + m) * 255.0f)), 0, 255));
-}
-
-/**
- * @brief Converts RGB values to HSL (Hue, Saturation, Lightness)
- * @param r, g, b Input RGB values in [0, 255]
- * @param h, s, l Output Hue in [0, 360), Saturation and Lightness in [0.0, 1.0]
- */
-void rgbToHSL(
-    unsigned char r,
-    unsigned char g,
-    unsigned char b,
-    float& h,
-    float& s,
-    float& l
-)
-{
-    float rf = r / 255.0f;
-    float gf = g / 255.0f;
-    float bf = b / 255.0f;
-
-    float maxVal = std::max({rf, gf, bf});
-    float minVal = std::min({rf, gf, bf});
-    float delta = maxVal - minVal;
-
-    l = (maxVal + minVal) / 2.0f; // Lightness is the average of max and min
-
-    // Calculate Hue and Saturation
-    if (delta == 0.0f) {
-        h = 0.0f;
-        s = 0.0f;
-        return;
-    }
-
-    float denom = 1.0f - std::fabs(2.0f * l - 1.0f);
-    if (denom == 0.0f) {
-        s = 0.0f;
-    } else {
-        s = delta / denom;
-    }
-
-    if (maxVal == rf) {
-        h = 60.0f * std::fmod(((gf - bf) / delta), 6.0f);
-    } else if (maxVal == gf) {
-        h = 60.0f * (((bf - rf) / delta) + 2.0f);
-    } else {
-        h = 60.0f * (((rf - gf) / delta) + 4.0f);
-    }
-
-    if (h < 0.0f) {
-        h += 360.0f;
-    }
-}
-
-/**
- * @brief Converts HSL (Hue, Saturation, Lightness) back to RGB
- * @param h, s, l Input Hue in [0, 360), Saturation and Lightness in [0.0, 1.0]
- * @param r, g, b Output RGB values in [0, 255]
- */
-void hslToRGB(
-    float h,
-    float s,
-    float l,
-    unsigned char& r,
-    unsigned char& g,
-    unsigned char& b
-)
-{
-    float c = (1.0f - std::fabs(2.0f * l - 1.0f)) * s;
-    float x = c * (1.0f - std::fabs(std::fmod(h / 60.0f, 2.0f) - 1.0f));
-    float m = l - c / 2.0f; // Match lightness
-
-    float rf, gf, bf;
-
-    if (h < 60.0f) {
-        rf = c; gf = x; bf = 0.0f;
-    } else if (h < 120.0f) {
-        rf = x; gf = c; bf = 0.0f;
-    } else if (h < 180.0f) {
-        rf = 0.0f; gf = c; bf = x;
-    } else if (h < 240.0f) {
-        rf = 0.0f; gf = x; bf = c;
-    } else if (h < 300.0f) {
-        rf = x; gf = 0.0f; bf = c;
-    } else {
-        rf = c; gf = 0.0f; bf = x;
-    }
-
-    // Use std::round to avoid truncation bias, and std::clamp to prevent edge overflow
-    r = static_cast<unsigned char>(std::clamp(static_cast<int>(std::round((rf + m) * 255.0f)), 0, 255));
-    g = static_cast<unsigned char>(std::clamp(static_cast<int>(std::round((gf + m) * 255.0f)), 0, 255));
-    b = static_cast<unsigned char>(std::clamp(static_cast<int>(std::round((bf + m) * 255.0f)), 0, 255));
-}
 
 /**
  * @brief Computes the frequency histogram of an array of intensity values.
@@ -352,11 +174,11 @@ void equaliseRGBImage(Image& image, const std::string& colourspace)
 
             if (colourspace == "HSV") {
                 float h, s, v;
-                rgbToHSV(r, g, b, h, s, v);
+                HSV::RGBtoHSV(r, g, b, h, s, v);
                 value = static_cast<unsigned char>(std::round(v * 255.0f));
             } else {
                 float h, s, l;
-                rgbToHSL(r, g, b, h, s, l);
+                HSV::RGBtoHSL(r, g, b, h, s, l);
                 value = static_cast<unsigned char>(std::round(l * 255.0f));
             }
 
@@ -378,22 +200,22 @@ void equaliseRGBImage(Image& image, const std::string& colourspace)
 
             if (colourspace == "HSV") {
                 float h, s, v;
-                rgbToHSV(r, g, b, h, s, v);
+                HSV::RGBtoHSV(r, g, b, h, s, v);
 
                 unsigned char oldValue = static_cast<unsigned char>(std::round(v * 255.0f));
                 unsigned char newValue = mapping[oldValue];
                 float newV = newValue / 255.0f;
 
-                hsvToRGB(h, s, newV, r, g, b);
+                HSV::HSVtoRGB(h, s, newV, r, g, b);
             } else {
                 float h, s, l;
-                rgbToHSL(r, g, b, h, s, l);
+                HSV::RGBtoHSL(r, g, b, h, s, l);
 
                 unsigned char oldValue = static_cast<unsigned char>(std::round(l * 255.0f));
                 unsigned char newValue = mapping[oldValue];
                 float newL = newValue / 255.0f;
 
-                hslToRGB(h, s, newL, r, g, b);
+                HSV::HSLtoRGB(h, s, newL, r, g, b);
             }
 
             image.at(x, y, 0) = r;
