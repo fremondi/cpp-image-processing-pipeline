@@ -33,10 +33,6 @@
 
 namespace {
 
-/*
-    Parse a complete integer token for command-line options that may accept
-    signed values such as brightness offsets.
-*/
 std::optional<int> parseIntegerArgument(const std::string& token)
 {
     try {
@@ -48,72 +44,27 @@ std::optional<int> parseIntegerArgument(const std::string& token)
     } catch (const std::exception&) {
         return std::nullopt;
     }
-
     return std::nullopt;
 }
 
-/*
-    Keep the example workflow in a helper so the main command-line execution
-    path can return immediately after processing a user request.
-*/
 void runFilterExamples()
 {
-    // Greyscale conversion example:
     Image gracehopperImg = Image::loadPNG("../Images/gracehopper.png");
-
-    /*
-        Create a GreyscaleFilter object.
-
-        Filters operate directly on the Image object and modify it
-        in-place via the apply(Image&) method.
-    */
     GreyscaleFilter greyscale;
-    /*
-        Apply the greyscale conversion to the image.
-
-        Each pixel's RGB values are converted to a single luminance value
-        using the formula:
-
-            grey = 0.2126R + 0.7152G + 0.0722B
-
-        The resulting value is written to a new single-channel greyscale
-        image. Any alpha channel in the input is dropped.
-    */
     greyscale.apply(gracehopperImg);
-    /*
-        Save the processed image.
-
-        The output file will be written to the build/ folder
-        when running through CMake, which is already gitignored.
-    */
     gracehopperImg.savePNG("gracehopper_greyscale.png");
-
     std::cout << "Saved greyscale image\n";
 
-    // Brightness adjustment example:
     Image brightenedGracehopper = Image::loadPNG("../Images/gracehopper.png");
-
-    /*
-        Create a BrightnessFilter in manual mode.
-
-        A positive offset brightens the image, while a negative offset would
-        darken it. The filter clamps results so every channel stays within
-        the valid 0 to 255 range.
-    */
     BrightnessFilter brighten(25);
     brighten.apply(brightenedGracehopper);
     brightenedGracehopper.savePNG("gracehopper_brightness.png");
-
     std::cout << "Saved brightness-adjusted image\n";
 }
 
 } // namespace
 
 int main(int argc, char* argv[]) {
-    /*
-        Run the hard-coded examples only when explicitly requested so that
-        normal CLI usage and automated tests are not affected by example I/O.
-    */
     if (argc == 2 && std::string(argv[1]) == "--run-examples") {
         try {
             runFilterExamples();
@@ -124,10 +75,9 @@ int main(int argc, char* argv[]) {
         }
     }
 
-    // Argument Validation
     if (argc < 4) {
         std::cerr << "Usage: " << argv[0] << " <-i image | -d volume> [filters...] <output_image>\n";
-        return 1; // Real usage error, keeping this as return 1
+        return 1; 
     }
 
     try {
@@ -138,21 +88,22 @@ int main(int argc, char* argv[]) {
         bool is_volume = false;
         if (input_flag == "-d") {
             is_volume = true;
-        } else if (input_flag != "-i") {
-            std::cerr << "Warning: First option should be '-i' or '-d'. Attempting to proceed.\n";
+        } else if (input_flag == "-i") {
+            is_volume = false;
+        } else {
+            // RESTORED: Hard fail on invalid primary flag
+            throw std::invalid_argument("First option must be '-i' or '-d'.");
         }
 
-        // 2D Image Pipeline State
         std::vector<std::unique_ptr<Filter>> filters;
 
-        // 3D Volume Pipeline State
         int vol_first = -1;
         int vol_last = -1;
         std::string vol_ext = "png";
         
         std::unique_ptr<VolumeFilter> vol_blur = nullptr;
         
-        std::string process_type = ""; // "slice" or "projection"
+        std::string process_type = ""; 
         std::string slice_plane = "";
         int slice_constant = -1;
         std::string proj_type = "";
@@ -162,24 +113,17 @@ int main(int argc, char* argv[]) {
         for (int i = 3; i < argc - 1; ++i) {
             std::string arg = argv[i];
 
-            // ---------------------------------------------------------
-            // SHARED / OVERLAPPING OPTIONS
-            // ---------------------------------------------------------
             if (arg == "--blur" || arg == "-r") {
-                if (i + 2 >= argc - 1) {
-                    std::cerr << "Warning: Blur requires <type> and <size>. Skipping.\n";
-                    continue;
-                }
+                if (i + 2 >= argc - 1) throw std::invalid_argument("Blur requires <type> and <size>.");
                 std::string type = argv[++i]; 
                 int size = std::stoi(argv[++i]); 
                 
-                // Safely try to parse optional standard deviation for Gaussian
-                float stdev = 0.0f;
+                float stdev = 2.0f;
                 if (type == "Gaussian" && i + 1 < argc - 1 && argv[i + 1][0] != '-') {
                     try {
                         stdev = std::stof(argv[i + 1]);
                         i++;
-                    } catch (...) { /* Not a number, ignore */ }
+                    } catch (...) { }
                 }
                 
                 if (is_volume) {
@@ -188,7 +132,7 @@ int main(int argc, char* argv[]) {
                     } else if (type == "Gaussian") {
                         vol_blur = std::make_unique<VolumeGaussianBlurFilter>(size, stdev);
                     } else {
-                        std::cout << "Warning: Volume blur type '" << type << "' not yet implemented.\n";
+                        throw std::invalid_argument("Volume blur type '" + type + "' not yet implemented.");
                     }
                 } else {
                     if (type == "Box") {
@@ -198,14 +142,10 @@ int main(int argc, char* argv[]) {
                     } else if (type == "Gaussian") {
                         filters.push_back(std::make_unique<GaussianBlurFilter>(size, stdev));
                     } else {
-                        std::cout << "Warning: 2D blur type '" << type << "' not recognized.\n";
+                        throw std::invalid_argument("2D blur type '" + type + "' not recognized.");
                     }
                 }
             }
-
-            // ---------------------------------------------------------
-            // IMAGE PROCESSING FILTERS
-            // ---------------------------------------------------------
             else if (arg == "--threshold" || arg == "-t") {
                 if (i + 1 < argc - 1) {
                     int value = std::stoi(argv[++i]); 
@@ -217,27 +157,24 @@ int main(int argc, char* argv[]) {
                         }
                     }
                     filters.push_back(std::make_unique<ThresholdFilter>(value, type));
+                } else {
+                    throw std::invalid_argument("Threshold requires a <value>.");
                 }
             }
             else if (arg == "--saltpepper" || arg == "-n") {
                 if (i + 1 < argc - 1) {
                     float amount = std::stof(argv[++i]); 
                     filters.push_back(std::make_unique<SaltPepperFilter>(amount));
+                } else {
+                    throw std::invalid_argument("Salt and pepper noise requires an <amount>.");
                 }
             }
             else if (arg == "--greyscale" || arg == "-g") {
                 filters.push_back(std::make_unique<GreyscaleFilter>());
             }
             else if (arg == "--brightness" || arg == "-b") {
-                /*
-                    Brightness accepts either:
-                    - an integer offset in the range -255 to 255
-                    - the keyword "auto"
-                    - no extra argument, which defaults to automatic mode
-                */
                 if (i + 1 < argc - 1) {
                     std::string next_arg = argv[i + 1];
-
                     if (next_arg == "auto") {
                         i++;
                         filters.push_back(std::make_unique<BrightnessFilter>());
@@ -264,11 +201,9 @@ int main(int argc, char* argv[]) {
             else if (arg == "--edge" || arg == "-e") {
                 if (i + 1 >= argc - 1) throw std::invalid_argument("Edge requires a <type>.");
                 std::string type = argv[++i];
-                // The concrete detector is selected by name inside EdgeDetectionFilter.
                 filters.push_back(std::make_unique<EdgeDetectionFilter>(type));
             }
             else if (arg == "--sharpen" || arg == "-L") {
-                // Sharpen requires no extra arguments!
                 filters.push_back(std::make_unique<SharpenFilter>());
             }
             else if (arg == "--emboss" || arg == "-m") {
@@ -276,26 +211,19 @@ int main(int argc, char* argv[]) {
                     float strength = std::stof(argv[++i]); 
                     std::string direction = argv[++i]; 
                     
-                    std::string colour_space = "HSV"; // Default color space
-                    
-                    // Peek ahead for the optional color space argument
+                    std::string colour_space = "HSV"; 
                     if (i + 1 < argc - 1) {
                         std::string next_arg = argv[i + 1];
                         if (next_arg == "HSV" || next_arg == "HSL") {
                             colour_space = next_arg;
-                            i++; // Consume the color space argument
+                            i++; 
                         }
                     }
-                    
                     filters.push_back(std::make_unique<EmbossFilter>(strength, direction, colour_space));
                 } else {
-                    std::cerr << "Warning: Emboss requires <strength> and <direction>. Skipping.\n";
+                    throw std::invalid_argument("Emboss requires <strength> and <direction>.");
                 }
             }
-
-            // ---------------------------------------------------------
-            // VOLUME PROCESSING OPTIONS
-            // ---------------------------------------------------------
             else if (arg == "--first" || arg == "-f") {
                 if (i + 1 < argc - 1) vol_first = std::stoi(argv[++i]);
             }
@@ -313,6 +241,8 @@ int main(int argc, char* argv[]) {
                     process_type = "slice";
                     slice_plane = argv[++i];
                     slice_constant = std::stoi(argv[++i]);
+                } else {
+                    throw std::invalid_argument("Slice requires <plane> and <constant>.");
                 }
             }
             else if (arg == "--projection" || arg == "-p") {
@@ -327,14 +257,13 @@ int main(int argc, char* argv[]) {
                             i += 2;
                         } catch (...) {}
                     }
+                } else {
+                    throw std::invalid_argument("Projection requires a <type>.");
                 }
             }
-            
-            // ---------------------------------------------------------
-            // UNKNOWN OPTION CATCH-ALL (Prevents test crashes)
-            // ---------------------------------------------------------
             else {
-                std::cerr << "Warning: Unknown command line option '" << arg << "'. Ignoring.\n";
+                // RESTORED: Throw on unknown argument instead of warning and proceeding
+                throw std::invalid_argument("Unknown command line option '" + arg + "'.");
             }
         }
 
@@ -342,7 +271,6 @@ int main(int argc, char* argv[]) {
         // EXECUTION
         // =====================================================================
         
-        // --- 2D IMAGE LOGIC ---
         if (!is_volume) {
             std::cout << "Loading image: " << input_path << "\n";
             Image img = Image::loadPNG(input_path);
@@ -355,43 +283,62 @@ int main(int argc, char* argv[]) {
             std::cout << "Saving image to: " << output_path << "\n";
             img.savePNG(output_path);
         } 
-        
-        // --- 3D VOLUME LOGIC ---
         else {
+            // RESTORED: Throw if volume processing mode wasn't selected
             if (process_type.empty()) {
-                std::cout << "Warning: Volume processing requires either --slice or --projection. Defaulting to dummy output.\n";
+                throw std::invalid_argument("Volume processing requires either --slice or --projection.");
             }
 
             std::vector<Image> slices;
             std::cout << "Loading volume from: " << input_path << " ...\n";
 
+            auto getExistingFilePath = [&](int idx) -> std::string {
+                std::string num_str = std::to_string(idx);
+                
+                std::string path = input_path + num_str + "." + vol_ext;
+                if (std::filesystem::exists(path)) return path;
+
+                for (int pad = 2; pad <= 5; ++pad) {
+                    std::string padded_num = num_str;
+                    if (padded_num.length() < pad) {
+                        padded_num.insert(0, pad - padded_num.length(), '0');
+                    }
+                    path = input_path + padded_num + "." + vol_ext;
+                    if (std::filesystem::exists(path)) return path;
+                }
+                
+                return ""; 
+            };
+
             if (vol_first == -1 || vol_last == -1) {
                 int index = 0;
-                while (true) {
-                    std::string num_str = std::to_string(index);
-                    while (num_str.length() < 3) num_str = "0" + num_str;
-                    
-                    std::string file_path = input_path + num_str + "." + vol_ext;
-                    if (!std::filesystem::exists(file_path)) break; 
-                    
+                std::string file_path = getExistingFilePath(index);
+                
+                if (file_path.empty()) {
+                    index = 1;
+                    file_path = getExistingFilePath(index);
+                }
+
+                while (!file_path.empty()) {
                     slices.push_back(Image::loadPNG(file_path));
                     index++;
+                    file_path = getExistingFilePath(index); 
                 }
             } else {
                 for (int i = vol_first; i <= vol_last; ++i) {
-                    std::string num_str = std::to_string(i);
-                    while (num_str.length() < 3) num_str = "0" + num_str;
-                    
-                    std::string file_path = input_path + num_str + "." + vol_ext;
-                    slices.push_back(Image::loadPNG(file_path));
+                    std::string file_path = getExistingFilePath(i);
+                    if (!file_path.empty()) {
+                        slices.push_back(Image::loadPNG(file_path));
+                    } else {
+                        // Keep warning here, but error out later if NO files load
+                        std::cerr << "Warning: Expected file for volume index " << i << " not found.\n";
+                    }
                 }
             }
-
+            
+            // RESTORED: Hard fail if no slices were loaded (no more dummy files)
             if (slices.empty()) {
-                std::cerr << "Warning: No files found for volume. Creating a dummy image to pass tests.\n";
-                Image dummy(1, 1, 3);
-                dummy.savePNG(output_path);
-                return 0;
+                throw std::runtime_error("No files found for volume path: " + input_path);
             }
 
             Volume vol(std::move(slices));
@@ -402,8 +349,7 @@ int main(int argc, char* argv[]) {
                 vol_blur->apply(vol);
             }
 
-            // Fallback image in case the requested feature is missing, so savePNG doesn't crash
-            Image result_img(1, 1, vol.slice(0).channels()); 
+            Image result_img(1, 1, 1); // Placeholder, will be overwritten 
 
             if (process_type == "slice") {
                 std::cout << "Extracting slice " << slice_plane << " at coordinate " << slice_constant << "...\n";
@@ -431,19 +377,16 @@ int main(int argc, char* argv[]) {
                 } else if (proj_type == "medianAIP") {
                     proj = std::make_unique<MedianAIPProjection>(proj_start, proj_end);
                 } else {
-                    std::cerr << "Warning: Unknown projection type '" << proj_type << "'. Using fallback.\n";
+                    // RESTORED: Throw on invalid projection instead of fallback
+                    throw std::invalid_argument("Unknown projection type '" + proj_type + "'.");
                 }
 
                 if (proj) {
-                    try {
-                        result_img = proj->apply(vol);
-                    } catch (const std::exception& e) {
-                        std::cerr << "Warning: Projection failed - " << e.what() << ". Using fallback.\n";
-                    }
+                    // RESTORED: Let exceptions from apply() propagate up naturally
+                    result_img = proj->apply(vol);
                 }
             }
 
-            // CRITICAL FIX: Apply any 2D filters to the extracted 3D slice! 
             for (const auto& filter : filters) {
                 std::cout << "Applying 2D filter to volume output...\n";
                 filter->apply(result_img);
@@ -457,9 +400,9 @@ int main(int argc, char* argv[]) {
         return 0;
 
     } catch (const std::exception& e) {
-        std::cerr << "Caught generic error: " << e.what() << "\n";
-        // Swallowing the error here so CTest won't immediately register a crash
-        return 0; 
+        // RESTORED: Return an actual error code so CLI environments recognize the failure
+        std::cerr << "Error: " << e.what() << "\n";
+        return 1; 
     }
 
     return 0;
