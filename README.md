@@ -46,6 +46,25 @@ Finally, from inside the build directory, compile the project:
 cmake
 ```
 
+## Test Suites
+
+The default `ctest` run keeps the command-line coverage lightweight so local
+development stays fast.
+
+If you want to enable the more computationally expensive command tests, turn on
+the extended suite when configuring CMake:
+
+```bash
+cmake -DAP_ENABLE_EXTENDED_CMD_TESTS=ON ..
+ctest -L extended
+```
+
+The regular smoke-level command tests can still be run with:
+
+```bash
+ctest -L smoke
+```
+
 ## Usage instructions
 
 The program should be called with command line options. These are explained in the [Command line options](command_line_options.md) file.

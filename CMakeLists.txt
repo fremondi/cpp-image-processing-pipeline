@@ -136,6 +136,13 @@ add_executable(test_hist_median
 include(CTest)
 enable_testing()
 
+# Keep slower CLI scenarios opt-in so the default developer loop stays fast.
+option(
+    AP_ENABLE_EXTENDED_CMD_TESTS
+    "Enable slower, more computationally expensive command-line tests."
+    OFF
+)
+
 add_test(
     NAME CommandLineGreyscaleValidation
     COMMAND test_cli_greyscale
@@ -143,6 +150,7 @@ add_test(
             ${CMAKE_SOURCE_DIR}/Images/small.png
             ${CMAKE_BINARY_DIR}/output/greyscale_validation.png
 )
+set_tests_properties(CommandLineGreyscaleValidation PROPERTIES LABELS "cmd;smoke")
 
 add_test(
     NAME CommandLineProjectionValidation
@@ -150,11 +158,18 @@ add_test(
             $<TARGET_FILE:APImageFilters>
             ${CMAKE_BINARY_DIR}/output
 )
+set_tests_properties(CommandLineProjectionValidation PROPERTIES LABELS "cmd;smoke")
 
 add_test(NAME ImageTests COMMAND test_image_basic)
 add_test(NAME 2DFilterTests COMMAND test_filters)
 add_test(NAME 3DFilterTests COMMAND test_filters_3d)
 add_test(NAME HistogramMedianTests COMMAND test_hist_median)
 
-# Provided tests
+# Keep the default command tests lightweight and always available.
 include(${CMAKE_SOURCE_DIR}/cmdtests.cmake)
+
+# The extended suite is intentionally opt-in because it uses larger fixtures
+# and heavier filter chains that can noticeably increase CTest runtime.
+if(AP_ENABLE_EXTENDED_CMD_TESTS)
+    include(${CMAKE_SOURCE_DIR}/cmdtests_extended.cmake)
+endif()
