@@ -118,7 +118,7 @@ int main(int argc, char* argv[]) {
                 std::string type = argv[++i]; 
                 int size = std::stoi(argv[++i]); 
                 
-                float stdev = 0.0f;
+                float stdev = 2.0f;
                 if (type == "Gaussian" && i + 1 < argc - 1 && argv[i + 1][0] != '-') {
                     try {
                         stdev = std::stof(argv[i + 1]);
