@@ -38,3 +38,8 @@ it easily.
   - Link: https://www.w3.org/WAI/GL/WCAG20/WD-WCAG20-20070220/
   - Used for: Greyscale luminance weights used by `GreyscaleFilter` and the shared luminance helper (`0.2126R + 0.7152G + 0.0722B`)
   - Accessed: 2026-03-16
+
+- OpenCV documentation, "Changing the contrast and brightness of an image!"
+  - Link: https://docs.opencv.org/4.x/d3/dc1/tutorial_basic_linear_transform.html
+  - Used for: Brightness adjustment as a constant per-pixel offset with saturation/clamping to the valid 8-bit range
+  - Accessed: 2026-03-17
