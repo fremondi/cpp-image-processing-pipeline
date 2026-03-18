@@ -66,6 +66,27 @@ ap_add_cmd_extended_test(AdversarialUnknownOptionRecovery 180 APImageFilters
     ${OUTPUT_DIR}/adversarial_unknown_option_recovery.png
 )
 
+# Cover the documented default behaviour for optional filter arguments and make
+# sure JPEG output paths are exercised in the command suite as well.
+ap_add_cmd_extended_test(DefaultOptionalArgsJpegOutput 180 APImageFilters
+    -i ${SOURCE_DIR}/Images/gracehopper.png
+    --brightness
+    --histogram
+    --threshold 128
+    --emboss 2.5 SW
+    ${OUTPUT_DIR}/default_optional_args.jpg
+)
+
+# Exercise the documented numeric boundaries for image-space filters without
+# relying on invalid inputs that would make the test expectation ambiguous.
+ap_add_cmd_extended_test(BoundaryValueImagePipeline 180 APImageFilters
+    -i ${SOURCE_DIR}/Images/vh_ct.png
+    -b 255
+    -t 0
+    -m 10 SE
+    ${OUTPUT_DIR}/boundary_value_image_pipeline.png
+)
+
 
 ### EXTENDED VOLUME PROCESSING TESTS ###
 # The bundled volume is still modest in size, so the extra cost here comes from
@@ -113,4 +134,46 @@ ap_add_cmd_extended_test(SliceWindowExtensionPostFilters 240 APImageFilters
     -g
     -L
     ${OUTPUT_DIR}/slice_window_extension_post_filters.png
+)
+
+# The parser accepts both AIP and meanAIP, so we keep explicit coverage for the
+# alias instead of assuming the two spellings always stay wired together.
+ap_add_cmd_extended_test(AIPAliasProjectionJpegOutput 240 APImageFilters
+    -d ${SOURCE_DIR}/Scans/TestVolume/vol
+    -p AIP
+    ${OUTPUT_DIR}/aip_alias_projection.jpg
+)
+
+# Stress the single-slice and single-index volume boundaries that the spec
+# allows, including post-processing on the resulting 2D output.
+ap_add_cmd_extended_test(SingleSliceWindowPostFilters 240 APImageFilters
+    -d ${SOURCE_DIR}/Scans/TestVolume/vol
+    -f 12
+    -l 12
+    -s XZ 16
+    -g
+    -L
+    ${OUTPUT_DIR}/single_slice_window_post_filters.png
+)
+
+ap_add_cmd_extended_test(SingleIndexProjectionWindow 240 APImageFilters
+    -d ${SOURCE_DIR}/Scans/TestVolume/vol
+    -p MIP 0 0
+    -g
+    ${OUTPUT_DIR}/single_index_projection_window.png
+)
+
+# These recovery-path tests intentionally lean on the CLI's warning/fallback
+# behaviour so we keep visibility on non-ideal but non-crashing invocations.
+ap_add_cmd_extended_test(InvalidExtensionDummyFallback 180 APImageFilters
+    -d ${SOURCE_DIR}/Scans/TestVolume/vol
+    -x jpg
+    -p MIP
+    ${OUTPUT_DIR}/invalid_extension_dummy_fallback.png
+)
+
+ap_add_cmd_extended_test(InvalidSlicePlaneRecovery 180 APImageFilters
+    -d ${SOURCE_DIR}/Scans/TestVolume/vol
+    -s XY 10
+    ${OUTPUT_DIR}/invalid_slice_plane_recovery.png
 )
