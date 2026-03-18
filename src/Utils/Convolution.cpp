@@ -35,6 +35,16 @@ void Convolution::apply(
     const int height = image.height();
     const int channels = image.channels();
 
+    // Flatten the kernel once so the hot loop reads contiguous weights.
+    std::vector<float> flatKernel;
+    flatKernel.reserve(static_cast<std::size_t>(kHeight) * kWidth);
+    for (const auto& row : kernel) {
+        if (static_cast<int>(row.size()) != kWidth) {
+            throw std::invalid_argument("Convolution: Kernel rows must have equal width.");
+        }
+        flatKernel.insert(flatKernel.end(), row.begin(), row.end());
+    }
+
     // Write results to a temporary image to avoid read/write conflicts
     Image result(width, height, channels);
 
@@ -53,7 +63,7 @@ void Convolution::apply(
                             static_cast<float>(image.getExtended(x + kx, y + ky, c));
 
                         float weight =
-                            kernel[ky + offset][kx + offset];
+                            flatKernel[(ky + offset) * kWidth + (kx + offset)];
 
                         sum += pixelValue * weight;
                     }
