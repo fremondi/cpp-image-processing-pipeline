@@ -31,3 +31,10 @@ it easily.
   - Link: `./AdvProg_ProjectBriefing_2026.pdf`
   - Used for: Supporting project context and course guidance
   - Accessed: 2026-03-16
+
+## Task-specific references
+
+- W3C Web Content Accessibility Guidelines (WCAG) 2.0, relative luminance definition
+  - Link: https://www.w3.org/WAI/GL/WCAG20/WD-WCAG20-20070220/
+  - Used for: Greyscale luminance weights used by `GreyscaleFilter` and the shared luminance helper (`0.2126R + 0.7152G + 0.0722B`)
+  - Accessed: 2026-03-16
