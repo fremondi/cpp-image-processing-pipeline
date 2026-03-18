@@ -1,12 +1,15 @@
 #include <iostream>
 #include <vector>
 #include <cassert>
+#include <algorithm>
 #include <cmath>
 
 #include "../../src/Image/Image.h"
 #include "../../src/Filters/blur/BoxBlurFilter.h"
 #include "../../src/Filters/blur/GaussianBlurFilter.h"
 #include "../../src/Filters/blur/MedianBlurFilter.h"
+
+constexpr float TEST_PI = 3.14159265358979323846f;
 
 
 // generate a simple 3x3 test image with a known pattern for testing
@@ -18,6 +21,67 @@ Image createTestImage() {
     };
     // 3 width, 3 height, 1 channel (Greyscale)
     return Image(3, 3, 1, data);
+}
+
+Image createGaussianReferenceImage() {
+    std::vector<unsigned char> data = {
+        10,  20,  30,  40,
+        50,  60,  70,  80,
+        90,  100, 110, 120,
+        130, 140, 150, 160
+    };
+
+    return Image(4, 4, 1, data);
+}
+
+Image applyReferenceGaussian(Image image, int kernelSize, float stdev) {
+    const int width = image.width();
+    const int height = image.height();
+    const int radius = kernelSize / 2;
+    std::vector<std::vector<float>> kernel(kernelSize, std::vector<float>(kernelSize, 0.0f));
+
+    float sum = 0.0f;
+    const float twoSigmaSquared = 2.0f * stdev * stdev;
+    const float normalizationPrefix = 1.0f / (TEST_PI * twoSigmaSquared);
+
+    for (int ky = -radius; ky <= radius; ++ky) {
+        for (int kx = -radius; kx <= radius; ++kx) {
+            const float distanceSquared = static_cast<float>(kx * kx + ky * ky);
+            const float weight = normalizationPrefix * std::exp(-distanceSquared / twoSigmaSquared);
+            kernel[ky + radius][kx + radius] = weight;
+            sum += weight;
+        }
+    }
+
+    for (auto& row : kernel) {
+        for (float& value : row) {
+            value /= sum;
+        }
+    }
+
+    std::vector<unsigned char> out(static_cast<std::size_t>(width) * height, 0);
+
+    for (int y = 0; y < height; ++y) {
+        for (int x = 0; x < width; ++x) {
+            float weightedSum = 0.0f;
+
+            for (int ky = -radius; ky <= radius; ++ky) {
+                for (int kx = -radius; kx <= radius; ++kx) {
+                    const int sampleX = std::clamp(x + kx, 0, width - 1);
+                    const int sampleY = std::clamp(y + ky, 0, height - 1);
+                    weightedSum +=
+                        static_cast<float>(image.at(sampleX, sampleY, 0)) *
+                        kernel[ky + radius][kx + radius];
+                }
+            }
+
+            out[static_cast<std::size_t>(y * width + x)] = static_cast<unsigned char>(
+                std::clamp(static_cast<int>(std::round(weightedSum)), 0, 255)
+            );
+        }
+    }
+
+    return Image(width, height, 1, out);
 }
 
 void testBoxBlur() {
@@ -63,6 +127,27 @@ void testGaussianBlur() {
     std::cout << "PASS!" << std::endl;
 }
 
+void testGaussianBlurMatchesReference() {
+    std::cout << "Running GaussianBlur reference test... ";
+
+    Image img = createGaussianReferenceImage();
+    Image expected = applyReferenceGaussian(createGaussianReferenceImage(), 5, 1.2f);
+
+    GaussianBlurFilter gaussianFilter(5, 1.2f);
+    gaussianFilter.apply(img);
+
+    for (int y = 0; y < img.height(); ++y) {
+        for (int x = 0; x < img.width(); ++x) {
+            assert(
+                img.at(x, y, 0) == expected.at(x, y, 0) &&
+                "GaussianBlur optimized path diverged from reference convolution!"
+            );
+        }
+    }
+
+    std::cout << "PASS!" << std::endl;
+}
+
 // This test specifically checks the edge extension logic by verifying the value of a corner pixel after applying a box blur.
 void testEdgeExtension() {
     std::cout << "Running Edge Extension test... ";
@@ -89,6 +174,7 @@ int runBlurTests() {
     testBoxBlur();
     testMedianBlur();
     testGaussianBlur();
+    testGaussianBlurMatchesReference();
     testEdgeExtension();
     
     std::cout << "=== All Tests Passed Successfully! ===" << std::endl;

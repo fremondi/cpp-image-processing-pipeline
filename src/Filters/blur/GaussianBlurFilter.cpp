@@ -1,12 +1,45 @@
 #include "Filters/blur/GaussianBlurFilter.h"
 #include "Image/Image.h"
-#include "Utils/Convolution.h"
+#include <algorithm>
 #include <vector>
 #include <cmath>
 #include <stdexcept>
 
 // Ensure pi is defined for the Gaussian formula
 constexpr float PI = 3.14159265358979323846f;
+
+namespace {
+
+int clampIndex(int value, int low, int high) {
+    return std::max(low, std::min(value, high));
+}
+
+// A 2D Gaussian is separable, so a normalized 1D kernel can be reused for
+// both passes instead of materializing a full k x k matrix.
+std::vector<float> buildKernel1D(int kernelSize, float stdev) {
+    const int radius = kernelSize / 2;
+    const float twoSigmaSquared = 2.0f * stdev * stdev;
+
+    std::vector<float> kernel(kernelSize, 0.0f);
+    float sum = 0.0f;
+
+    for (int i = -radius; i <= radius; ++i) {
+        const float distanceSquared = static_cast<float>(i * i);
+        const float weight =
+            (1.0f / std::sqrt(PI * twoSigmaSquared)) *
+            std::exp(-distanceSquared / twoSigmaSquared);
+        kernel[i + radius] = weight;
+        sum += weight;
+    }
+
+    for (float& value : kernel) {
+        value /= sum;
+    }
+
+    return kernel;
+}
+
+} // namespace
 
 GaussianBlurFilter::GaussianBlurFilter(int kernelSize, float stdev) 
     : BlurFilter(kernelSize), stdev_(stdev) {
@@ -23,41 +56,69 @@ GaussianBlurFilter::GaussianBlurFilter(int kernelSize, float stdev)
 }
 
 void GaussianBlurFilter::apply(Image& image) {
-    int kSize = kernelSize();
-    std::vector<std::vector<float>> kernel(kSize, std::vector<float>(kSize, 0.0f));
+    if (image.empty()) {
+        return;
+    }
 
-    float sum = 0.0f;
-    int offset = kSize / 2;
-    
-    // Pre-compute common terms for the Gaussian formula
-    float twoSigmaSquared = 2.0f * stdev_ * stdev_;
-    float normalizationPrefix = 1.0f / (PI * twoSigmaSquared);
+    const int width = image.width();
+    const int height = image.height();
+    const int channels = image.channels();
+    const int rowStride = width * channels;
+    const int radius = kernelSize() / 2;
+    const std::vector<float> kernel = buildKernel1D(kernelSize(), stdev_);
 
-    // 1. Generate the Gaussian weights
-    for (int ky = -offset; ky <= offset; ++ky) {
-        for (int kx = -offset; kx <= offset; ++kx) {
-            
-            // Calculate the distance squared from the center (0,0)
-            float distanceSquared = static_cast<float>(kx * kx + ky * ky);
-            
-            // Apply the 2D Gaussian formula
-            float weight = normalizationPrefix * std::exp(-distanceSquared / twoSigmaSquared);
-            
-            // Map the (-offset to offset) coordinates to array indices (0 to kSize-1)
-            kernel[ky + offset][kx + offset] = weight;
-            sum += weight;
+    const unsigned char* src = image.data();
+    // Keep the horizontal pass in floating point so we round only once after
+    // the final vertical pass, matching the full 2D convolution more closely.
+    std::vector<float> horizontalPass(
+        static_cast<std::size_t>(width) * height * channels,
+        0.0f
+    );
+
+    for (int y = 0; y < height; ++y) {
+        const int rowBase = y * rowStride;
+
+        for (int x = 0; x < width; ++x) {
+            const int pixelBase = rowBase + x * channels;
+
+            for (int c = 0; c < channels; ++c) {
+                float sum = 0.0f;
+
+                for (int dx = -radius; dx <= radius; ++dx) {
+                    const int sampleX = clampIndex(x + dx, 0, width - 1);
+                    const int srcIndex = rowBase + sampleX * channels + c;
+                    sum += static_cast<float>(src[srcIndex]) * kernel[dx + radius];
+                }
+
+                horizontalPass[static_cast<std::size_t>(pixelBase + c)] = sum;
+            }
         }
     }
 
-    // 2. Normalize the kernel
-    // The sum of all weights must equal exactly 1.0 to ensure the image 
-    // doesn't artificially brighten or darken after the convolution.
-    for (int y = 0; y < kSize; ++y) {
-        for (int x = 0; x < kSize; ++x) {
-            kernel[y][x] /= sum;
+    unsigned char* dst = image.data();
+
+    // The second 1D pass completes the separable blur and writes the final
+    // clamped image values back into the original image buffer.
+    for (int y = 0; y < height; ++y) {
+        for (int x = 0; x < width; ++x) {
+            const int pixelBase = (y * width + x) * channels;
+
+            for (int c = 0; c < channels; ++c) {
+                float sum = 0.0f;
+
+                for (int dy = -radius; dy <= radius; ++dy) {
+                    const int sampleY = clampIndex(y + dy, 0, height - 1);
+                    const int sampleIndex = (sampleY * width + x) * channels + c;
+                    sum += horizontalPass[static_cast<std::size_t>(sampleIndex)] * kernel[dy + radius];
+                }
+
+                const int value = std::clamp(
+                    static_cast<int>(std::round(sum)),
+                    0,
+                    255
+                );
+                dst[pixelBase + c] = static_cast<unsigned char>(value);
+            }
         }
     }
-
-    // 3. Delegate to the convolution engine
-    Convolution::apply(image, kernel);
 }

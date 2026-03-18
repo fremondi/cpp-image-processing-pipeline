@@ -5,13 +5,16 @@
 /**
  * @brief A spatial filter that applies a Gaussian blur to an image.
  *
- * Inheriting from BlurFilter, this class performs a convolution using a 
- * kernel generated from a 2D Gaussian distribution. Unlike a box blur, 
- * which weights all neighboring pixels equally, a Gaussian blur assigns 
- * the highest weight to the central pixel, with weights tapering off 
- * exponentially toward the edges of the kernel. This produces a much 
- * smoother, more natural-looking blur that excels at reducing high-frequency 
- * noise while better preserving apparent image boundaries.
+ * Inheriting from BlurFilter, this class applies a Gaussian blur using the
+ * separability of the Gaussian kernel: one horizontal 1D pass followed by one
+ * vertical 1D pass. This produces the same result as convolving with the full
+ * 2D Gaussian kernel while reducing the per-pixel work from O(k^2) to O(2k).
+ *
+ * Unlike a box blur, which weights all neighboring pixels equally, a Gaussian
+ * blur assigns the highest weight to the central pixel, with weights tapering
+ * off exponentially toward the edges of the kernel. This produces a smoother,
+ * more natural-looking blur that excels at reducing high-frequency noise while
+ * better preserving apparent image boundaries.
  */
 class GaussianBlurFilter : public BlurFilter {
 public:
