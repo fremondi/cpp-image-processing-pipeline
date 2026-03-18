@@ -25,6 +25,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/cd1725/group project C/advanced-programming-group-euler/src/Utils/HSV.cpp" "CMakeFiles/test_filters.dir/src/Utils/HSV.cpp.o" "gcc" "CMakeFiles/test_filters.dir/src/Utils/HSV.cpp.o.d"
   "/home/cd1725/group project C/advanced-programming-group-euler/src/Utils/Kernel.cpp" "CMakeFiles/test_filters.dir/src/Utils/Kernel.cpp.o" "gcc" "CMakeFiles/test_filters.dir/src/Utils/Kernel.cpp.o.d"
   "/home/cd1725/group project C/advanced-programming-group-euler/src/Utils/Median.cpp" "CMakeFiles/test_filters.dir/src/Utils/Median.cpp.o" "gcc" "CMakeFiles/test_filters.dir/src/Utils/Median.cpp.o.d"
+  "/home/cd1725/group project C/advanced-programming-group-euler/src/Utils/hist_median.cpp" "CMakeFiles/test_filters.dir/src/Utils/hist_median.cpp.o" "gcc" "CMakeFiles/test_filters.dir/src/Utils/hist_median.cpp.o.d"
   "/home/cd1725/group project C/advanced-programming-group-euler/src/Utils/stb_image_impl.cpp" "CMakeFiles/test_filters.dir/src/Utils/stb_image_impl.cpp.o" "gcc" "CMakeFiles/test_filters.dir/src/Utils/stb_image_impl.cpp.o.d"
   "/home/cd1725/group project C/advanced-programming-group-euler/src/Volume/Volume.cpp" "CMakeFiles/test_filters.dir/src/Volume/Volume.cpp.o" "gcc" "CMakeFiles/test_filters.dir/src/Volume/Volume.cpp.o.d"
   "/home/cd1725/group project C/advanced-programming-group-euler/tests/Filters/test_blur.cpp" "CMakeFiles/test_filters.dir/tests/Filters/test_blur.cpp.o" "gcc" "CMakeFiles/test_filters.dir/tests/Filters/test_blur.cpp.o.d"

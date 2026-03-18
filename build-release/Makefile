@@ -192,6 +192,32 @@ test_cli_greyscale/fast:
 .PHONY : test_cli_greyscale/fast
 
 #=============================================================================
+# Target rules for targets named test_cli_projection
+
+# Build rule for target.
+test_cli_projection: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_cli_projection
+.PHONY : test_cli_projection
+
+# fast build rule for target.
+test_cli_projection/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cli_projection.dir/build.make CMakeFiles/test_cli_projection.dir/build
+.PHONY : test_cli_projection/fast
+
+#=============================================================================
+# Target rules for targets named test_hist_median
+
+# Build rule for target.
+test_hist_median: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_hist_median
+.PHONY : test_hist_median
+
+# fast build rule for target.
+test_hist_median/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_hist_median.dir/build.make CMakeFiles/test_hist_median.dir/build
+.PHONY : test_hist_median/fast
+
+#=============================================================================
 # Target rules for targets named Experimental
 
 # Build rule for target.
@@ -919,6 +945,7 @@ src/Image/Image.cpp.o:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_filters_3d.dir/build.make CMakeFiles/test_filters_3d.dir/src/Image/Image.cpp.o
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_image_basic.dir/build.make CMakeFiles/test_image_basic.dir/src/Image/Image.cpp.o
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cli_greyscale.dir/build.make CMakeFiles/test_cli_greyscale.dir/src/Image/Image.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cli_projection.dir/build.make CMakeFiles/test_cli_projection.dir/src/Image/Image.cpp.o
 .PHONY : src/Image/Image.cpp.o
 
 src/Image/Image.i: src/Image/Image.cpp.i
@@ -931,6 +958,7 @@ src/Image/Image.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_filters_3d.dir/build.make CMakeFiles/test_filters_3d.dir/src/Image/Image.cpp.i
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_image_basic.dir/build.make CMakeFiles/test_image_basic.dir/src/Image/Image.cpp.i
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cli_greyscale.dir/build.make CMakeFiles/test_cli_greyscale.dir/src/Image/Image.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cli_projection.dir/build.make CMakeFiles/test_cli_projection.dir/src/Image/Image.cpp.i
 .PHONY : src/Image/Image.cpp.i
 
 src/Image/Image.s: src/Image/Image.cpp.s
@@ -943,6 +971,7 @@ src/Image/Image.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_filters_3d.dir/build.make CMakeFiles/test_filters_3d.dir/src/Image/Image.cpp.s
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_image_basic.dir/build.make CMakeFiles/test_image_basic.dir/src/Image/Image.cpp.s
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cli_greyscale.dir/build.make CMakeFiles/test_cli_greyscale.dir/src/Image/Image.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cli_projection.dir/build.make CMakeFiles/test_cli_projection.dir/src/Image/Image.cpp.s
 .PHONY : src/Image/Image.cpp.s
 
 src/Projection/Projection.o: src/Projection/Projection.cpp.o
@@ -1025,6 +1054,33 @@ src/Projection/projections/MIPProjection.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/APImageFilters.dir/build.make CMakeFiles/APImageFilters.dir/src/Projection/projections/MIPProjection.cpp.s
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_filters_3d.dir/build.make CMakeFiles/test_filters_3d.dir/src/Projection/projections/MIPProjection.cpp.s
 .PHONY : src/Projection/projections/MIPProjection.cpp.s
+
+src/Projection/projections/MedianAIPProjection.o: src/Projection/projections/MedianAIPProjection.cpp.o
+.PHONY : src/Projection/projections/MedianAIPProjection.o
+
+# target to build an object file
+src/Projection/projections/MedianAIPProjection.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/APImageFilters.dir/build.make CMakeFiles/APImageFilters.dir/src/Projection/projections/MedianAIPProjection.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_filters_3d.dir/build.make CMakeFiles/test_filters_3d.dir/src/Projection/projections/MedianAIPProjection.cpp.o
+.PHONY : src/Projection/projections/MedianAIPProjection.cpp.o
+
+src/Projection/projections/MedianAIPProjection.i: src/Projection/projections/MedianAIPProjection.cpp.i
+.PHONY : src/Projection/projections/MedianAIPProjection.i
+
+# target to preprocess a source file
+src/Projection/projections/MedianAIPProjection.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/APImageFilters.dir/build.make CMakeFiles/APImageFilters.dir/src/Projection/projections/MedianAIPProjection.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_filters_3d.dir/build.make CMakeFiles/test_filters_3d.dir/src/Projection/projections/MedianAIPProjection.cpp.i
+.PHONY : src/Projection/projections/MedianAIPProjection.cpp.i
+
+src/Projection/projections/MedianAIPProjection.s: src/Projection/projections/MedianAIPProjection.cpp.s
+.PHONY : src/Projection/projections/MedianAIPProjection.s
+
+# target to generate assembly for a file
+src/Projection/projections/MedianAIPProjection.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/APImageFilters.dir/build.make CMakeFiles/APImageFilters.dir/src/Projection/projections/MedianAIPProjection.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_filters_3d.dir/build.make CMakeFiles/test_filters_3d.dir/src/Projection/projections/MedianAIPProjection.cpp.s
+.PHONY : src/Projection/projections/MedianAIPProjection.cpp.s
 
 src/Projection/projections/MinIPProjection.o: src/Projection/projections/MinIPProjection.cpp.o
 .PHONY : src/Projection/projections/MinIPProjection.o
@@ -1218,6 +1274,39 @@ src/Utils/Median.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_filters_3d.dir/build.make CMakeFiles/test_filters_3d.dir/src/Utils/Median.cpp.s
 .PHONY : src/Utils/Median.cpp.s
 
+src/Utils/hist_median.o: src/Utils/hist_median.cpp.o
+.PHONY : src/Utils/hist_median.o
+
+# target to build an object file
+src/Utils/hist_median.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/APImageFilters.dir/build.make CMakeFiles/APImageFilters.dir/src/Utils/hist_median.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_filters.dir/build.make CMakeFiles/test_filters.dir/src/Utils/hist_median.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_filters_3d.dir/build.make CMakeFiles/test_filters_3d.dir/src/Utils/hist_median.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_hist_median.dir/build.make CMakeFiles/test_hist_median.dir/src/Utils/hist_median.cpp.o
+.PHONY : src/Utils/hist_median.cpp.o
+
+src/Utils/hist_median.i: src/Utils/hist_median.cpp.i
+.PHONY : src/Utils/hist_median.i
+
+# target to preprocess a source file
+src/Utils/hist_median.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/APImageFilters.dir/build.make CMakeFiles/APImageFilters.dir/src/Utils/hist_median.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_filters.dir/build.make CMakeFiles/test_filters.dir/src/Utils/hist_median.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_filters_3d.dir/build.make CMakeFiles/test_filters_3d.dir/src/Utils/hist_median.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_hist_median.dir/build.make CMakeFiles/test_hist_median.dir/src/Utils/hist_median.cpp.i
+.PHONY : src/Utils/hist_median.cpp.i
+
+src/Utils/hist_median.s: src/Utils/hist_median.cpp.s
+.PHONY : src/Utils/hist_median.s
+
+# target to generate assembly for a file
+src/Utils/hist_median.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/APImageFilters.dir/build.make CMakeFiles/APImageFilters.dir/src/Utils/hist_median.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_filters.dir/build.make CMakeFiles/test_filters.dir/src/Utils/hist_median.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_filters_3d.dir/build.make CMakeFiles/test_filters_3d.dir/src/Utils/hist_median.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_hist_median.dir/build.make CMakeFiles/test_hist_median.dir/src/Utils/hist_median.cpp.s
+.PHONY : src/Utils/hist_median.cpp.s
+
 src/Utils/stb_image_impl.o: src/Utils/stb_image_impl.cpp.o
 .PHONY : src/Utils/stb_image_impl.o
 
@@ -1228,6 +1317,7 @@ src/Utils/stb_image_impl.cpp.o:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_filters_3d.dir/build.make CMakeFiles/test_filters_3d.dir/src/Utils/stb_image_impl.cpp.o
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_image_basic.dir/build.make CMakeFiles/test_image_basic.dir/src/Utils/stb_image_impl.cpp.o
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cli_greyscale.dir/build.make CMakeFiles/test_cli_greyscale.dir/src/Utils/stb_image_impl.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cli_projection.dir/build.make CMakeFiles/test_cli_projection.dir/src/Utils/stb_image_impl.cpp.o
 .PHONY : src/Utils/stb_image_impl.cpp.o
 
 src/Utils/stb_image_impl.i: src/Utils/stb_image_impl.cpp.i
@@ -1240,6 +1330,7 @@ src/Utils/stb_image_impl.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_filters_3d.dir/build.make CMakeFiles/test_filters_3d.dir/src/Utils/stb_image_impl.cpp.i
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_image_basic.dir/build.make CMakeFiles/test_image_basic.dir/src/Utils/stb_image_impl.cpp.i
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cli_greyscale.dir/build.make CMakeFiles/test_cli_greyscale.dir/src/Utils/stb_image_impl.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cli_projection.dir/build.make CMakeFiles/test_cli_projection.dir/src/Utils/stb_image_impl.cpp.i
 .PHONY : src/Utils/stb_image_impl.cpp.i
 
 src/Utils/stb_image_impl.s: src/Utils/stb_image_impl.cpp.s
@@ -1252,6 +1343,7 @@ src/Utils/stb_image_impl.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_filters_3d.dir/build.make CMakeFiles/test_filters_3d.dir/src/Utils/stb_image_impl.cpp.s
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_image_basic.dir/build.make CMakeFiles/test_image_basic.dir/src/Utils/stb_image_impl.cpp.s
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cli_greyscale.dir/build.make CMakeFiles/test_cli_greyscale.dir/src/Utils/stb_image_impl.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cli_projection.dir/build.make CMakeFiles/test_cli_projection.dir/src/Utils/stb_image_impl.cpp.s
 .PHONY : src/Utils/stb_image_impl.cpp.s
 
 src/Volume/Volume.o: src/Volume/Volume.cpp.o
@@ -1331,6 +1423,30 @@ tests/CommandLine/test_cli_greyscale.s: tests/CommandLine/test_cli_greyscale.cpp
 tests/CommandLine/test_cli_greyscale.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cli_greyscale.dir/build.make CMakeFiles/test_cli_greyscale.dir/tests/CommandLine/test_cli_greyscale.cpp.s
 .PHONY : tests/CommandLine/test_cli_greyscale.cpp.s
+
+tests/CommandLine/test_cli_projection.o: tests/CommandLine/test_cli_projection.cpp.o
+.PHONY : tests/CommandLine/test_cli_projection.o
+
+# target to build an object file
+tests/CommandLine/test_cli_projection.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cli_projection.dir/build.make CMakeFiles/test_cli_projection.dir/tests/CommandLine/test_cli_projection.cpp.o
+.PHONY : tests/CommandLine/test_cli_projection.cpp.o
+
+tests/CommandLine/test_cli_projection.i: tests/CommandLine/test_cli_projection.cpp.i
+.PHONY : tests/CommandLine/test_cli_projection.i
+
+# target to preprocess a source file
+tests/CommandLine/test_cli_projection.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cli_projection.dir/build.make CMakeFiles/test_cli_projection.dir/tests/CommandLine/test_cli_projection.cpp.i
+.PHONY : tests/CommandLine/test_cli_projection.cpp.i
+
+tests/CommandLine/test_cli_projection.s: tests/CommandLine/test_cli_projection.cpp.s
+.PHONY : tests/CommandLine/test_cli_projection.s
+
+# target to generate assembly for a file
+tests/CommandLine/test_cli_projection.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cli_projection.dir/build.make CMakeFiles/test_cli_projection.dir/tests/CommandLine/test_cli_projection.cpp.s
+.PHONY : tests/CommandLine/test_cli_projection.cpp.s
 
 tests/Filters/test_blur.o: tests/Filters/test_blur.cpp.o
 .PHONY : tests/Filters/test_blur.o
@@ -1716,6 +1832,30 @@ tests/ImageAndVolume/test_yzslice.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_filters_3d.dir/build.make CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_yzslice.cpp.s
 .PHONY : tests/ImageAndVolume/test_yzslice.cpp.s
 
+tests/Utils/test_hist_median.o: tests/Utils/test_hist_median.cpp.o
+.PHONY : tests/Utils/test_hist_median.o
+
+# target to build an object file
+tests/Utils/test_hist_median.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_hist_median.dir/build.make CMakeFiles/test_hist_median.dir/tests/Utils/test_hist_median.cpp.o
+.PHONY : tests/Utils/test_hist_median.cpp.o
+
+tests/Utils/test_hist_median.i: tests/Utils/test_hist_median.cpp.i
+.PHONY : tests/Utils/test_hist_median.i
+
+# target to preprocess a source file
+tests/Utils/test_hist_median.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_hist_median.dir/build.make CMakeFiles/test_hist_median.dir/tests/Utils/test_hist_median.cpp.i
+.PHONY : tests/Utils/test_hist_median.cpp.i
+
+tests/Utils/test_hist_median.s: tests/Utils/test_hist_median.cpp.s
+.PHONY : tests/Utils/test_hist_median.s
+
+# target to generate assembly for a file
+tests/Utils/test_hist_median.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_hist_median.dir/build.make CMakeFiles/test_hist_median.dir/tests/Utils/test_hist_median.cpp.s
+.PHONY : tests/Utils/test_hist_median.cpp.s
+
 tests/test_image_basic.o: tests/test_image_basic.cpp.o
 .PHONY : tests/test_image_basic.o
 
@@ -1779,8 +1919,10 @@ help:
 	@echo "... NightlyUpdate"
 	@echo "... APImageFilters"
 	@echo "... test_cli_greyscale"
+	@echo "... test_cli_projection"
 	@echo "... test_filters"
 	@echo "... test_filters_3d"
+	@echo "... test_hist_median"
 	@echo "... test_image_basic"
 	@echo "... src/Filters/blur/BoxBlurFilter.o"
 	@echo "... src/Filters/blur/BoxBlurFilter.i"
@@ -1833,6 +1975,9 @@ help:
 	@echo "... src/Projection/projections/MIPProjection.o"
 	@echo "... src/Projection/projections/MIPProjection.i"
 	@echo "... src/Projection/projections/MIPProjection.s"
+	@echo "... src/Projection/projections/MedianAIPProjection.o"
+	@echo "... src/Projection/projections/MedianAIPProjection.i"
+	@echo "... src/Projection/projections/MedianAIPProjection.s"
 	@echo "... src/Projection/projections/MinIPProjection.o"
 	@echo "... src/Projection/projections/MinIPProjection.i"
 	@echo "... src/Projection/projections/MinIPProjection.s"
@@ -1854,6 +1999,9 @@ help:
 	@echo "... src/Utils/Median.o"
 	@echo "... src/Utils/Median.i"
 	@echo "... src/Utils/Median.s"
+	@echo "... src/Utils/hist_median.o"
+	@echo "... src/Utils/hist_median.i"
+	@echo "... src/Utils/hist_median.s"
 	@echo "... src/Utils/stb_image_impl.o"
 	@echo "... src/Utils/stb_image_impl.i"
 	@echo "... src/Utils/stb_image_impl.s"
@@ -1866,6 +2014,9 @@ help:
 	@echo "... tests/CommandLine/test_cli_greyscale.o"
 	@echo "... tests/CommandLine/test_cli_greyscale.i"
 	@echo "... tests/CommandLine/test_cli_greyscale.s"
+	@echo "... tests/CommandLine/test_cli_projection.o"
+	@echo "... tests/CommandLine/test_cli_projection.i"
+	@echo "... tests/CommandLine/test_cli_projection.s"
 	@echo "... tests/Filters/test_blur.o"
 	@echo "... tests/Filters/test_blur.i"
 	@echo "... tests/Filters/test_blur.s"
@@ -1914,6 +2065,9 @@ help:
 	@echo "... tests/ImageAndVolume/test_yzslice.o"
 	@echo "... tests/ImageAndVolume/test_yzslice.i"
 	@echo "... tests/ImageAndVolume/test_yzslice.s"
+	@echo "... tests/Utils/test_hist_median.o"
+	@echo "... tests/Utils/test_hist_median.i"
+	@echo "... tests/Utils/test_hist_median.s"
 	@echo "... tests/test_image_basic.o"
 	@echo "... tests/test_image_basic.i"
 	@echo "... tests/test_image_basic.s"

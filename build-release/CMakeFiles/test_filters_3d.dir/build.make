@@ -111,10 +111,24 @@ CMakeFiles/test_filters_3d.dir/src/Utils/Median.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/test_filters_3d.dir/src/Utils/Median.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/cd1725/group project C/advanced-programming-group-euler/src/Utils/Median.cpp" -o CMakeFiles/test_filters_3d.dir/src/Utils/Median.cpp.s
 
+CMakeFiles/test_filters_3d.dir/src/Utils/hist_median.cpp.o: CMakeFiles/test_filters_3d.dir/flags.make
+CMakeFiles/test_filters_3d.dir/src/Utils/hist_median.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/src/Utils/hist_median.cpp
+CMakeFiles/test_filters_3d.dir/src/Utils/hist_median.cpp.o: CMakeFiles/test_filters_3d.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/test_filters_3d.dir/src/Utils/hist_median.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_filters_3d.dir/src/Utils/hist_median.cpp.o -MF CMakeFiles/test_filters_3d.dir/src/Utils/hist_median.cpp.o.d -o CMakeFiles/test_filters_3d.dir/src/Utils/hist_median.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/src/Utils/hist_median.cpp"
+
+CMakeFiles/test_filters_3d.dir/src/Utils/hist_median.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/test_filters_3d.dir/src/Utils/hist_median.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/cd1725/group project C/advanced-programming-group-euler/src/Utils/hist_median.cpp" > CMakeFiles/test_filters_3d.dir/src/Utils/hist_median.cpp.i
+
+CMakeFiles/test_filters_3d.dir/src/Utils/hist_median.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/test_filters_3d.dir/src/Utils/hist_median.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/cd1725/group project C/advanced-programming-group-euler/src/Utils/hist_median.cpp" -o CMakeFiles/test_filters_3d.dir/src/Utils/hist_median.cpp.s
+
 CMakeFiles/test_filters_3d.dir/src/Volume/Volume.cpp.o: CMakeFiles/test_filters_3d.dir/flags.make
 CMakeFiles/test_filters_3d.dir/src/Volume/Volume.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/src/Volume/Volume.cpp
 CMakeFiles/test_filters_3d.dir/src/Volume/Volume.cpp.o: CMakeFiles/test_filters_3d.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/test_filters_3d.dir/src/Volume/Volume.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/test_filters_3d.dir/src/Volume/Volume.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_filters_3d.dir/src/Volume/Volume.cpp.o -MF CMakeFiles/test_filters_3d.dir/src/Volume/Volume.cpp.o.d -o CMakeFiles/test_filters_3d.dir/src/Volume/Volume.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/src/Volume/Volume.cpp"
 
 CMakeFiles/test_filters_3d.dir/src/Volume/Volume.cpp.i: cmake_force
@@ -128,7 +142,7 @@ CMakeFiles/test_filters_3d.dir/src/Volume/Volume.cpp.s: cmake_force
 CMakeFiles/test_filters_3d.dir/src/Filters/volume_filters/MedianBlur3D.cpp.o: CMakeFiles/test_filters_3d.dir/flags.make
 CMakeFiles/test_filters_3d.dir/src/Filters/volume_filters/MedianBlur3D.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/src/Filters/volume_filters/MedianBlur3D.cpp
 CMakeFiles/test_filters_3d.dir/src/Filters/volume_filters/MedianBlur3D.cpp.o: CMakeFiles/test_filters_3d.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/test_filters_3d.dir/src/Filters/volume_filters/MedianBlur3D.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/test_filters_3d.dir/src/Filters/volume_filters/MedianBlur3D.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_filters_3d.dir/src/Filters/volume_filters/MedianBlur3D.cpp.o -MF CMakeFiles/test_filters_3d.dir/src/Filters/volume_filters/MedianBlur3D.cpp.o.d -o CMakeFiles/test_filters_3d.dir/src/Filters/volume_filters/MedianBlur3D.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/src/Filters/volume_filters/MedianBlur3D.cpp"
 
 CMakeFiles/test_filters_3d.dir/src/Filters/volume_filters/MedianBlur3D.cpp.i: cmake_force
@@ -142,7 +156,7 @@ CMakeFiles/test_filters_3d.dir/src/Filters/volume_filters/MedianBlur3D.cpp.s: cm
 CMakeFiles/test_filters_3d.dir/src/Filters/volume_filters/VolumeGaussianBlurFilter.cpp.o: CMakeFiles/test_filters_3d.dir/flags.make
 CMakeFiles/test_filters_3d.dir/src/Filters/volume_filters/VolumeGaussianBlurFilter.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/src/Filters/volume_filters/VolumeGaussianBlurFilter.cpp
 CMakeFiles/test_filters_3d.dir/src/Filters/volume_filters/VolumeGaussianBlurFilter.cpp.o: CMakeFiles/test_filters_3d.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/test_filters_3d.dir/src/Filters/volume_filters/VolumeGaussianBlurFilter.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/test_filters_3d.dir/src/Filters/volume_filters/VolumeGaussianBlurFilter.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_filters_3d.dir/src/Filters/volume_filters/VolumeGaussianBlurFilter.cpp.o -MF CMakeFiles/test_filters_3d.dir/src/Filters/volume_filters/VolumeGaussianBlurFilter.cpp.o.d -o CMakeFiles/test_filters_3d.dir/src/Filters/volume_filters/VolumeGaussianBlurFilter.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/src/Filters/volume_filters/VolumeGaussianBlurFilter.cpp"
 
 CMakeFiles/test_filters_3d.dir/src/Filters/volume_filters/VolumeGaussianBlurFilter.cpp.i: cmake_force
@@ -156,7 +170,7 @@ CMakeFiles/test_filters_3d.dir/src/Filters/volume_filters/VolumeGaussianBlurFilt
 CMakeFiles/test_filters_3d.dir/src/Slice/slices/XZSlice.cpp.o: CMakeFiles/test_filters_3d.dir/flags.make
 CMakeFiles/test_filters_3d.dir/src/Slice/slices/XZSlice.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/src/Slice/slices/XZSlice.cpp
 CMakeFiles/test_filters_3d.dir/src/Slice/slices/XZSlice.cpp.o: CMakeFiles/test_filters_3d.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/test_filters_3d.dir/src/Slice/slices/XZSlice.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/test_filters_3d.dir/src/Slice/slices/XZSlice.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_filters_3d.dir/src/Slice/slices/XZSlice.cpp.o -MF CMakeFiles/test_filters_3d.dir/src/Slice/slices/XZSlice.cpp.o.d -o CMakeFiles/test_filters_3d.dir/src/Slice/slices/XZSlice.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/src/Slice/slices/XZSlice.cpp"
 
 CMakeFiles/test_filters_3d.dir/src/Slice/slices/XZSlice.cpp.i: cmake_force
@@ -170,7 +184,7 @@ CMakeFiles/test_filters_3d.dir/src/Slice/slices/XZSlice.cpp.s: cmake_force
 CMakeFiles/test_filters_3d.dir/src/Slice/slices/YZSlice.cpp.o: CMakeFiles/test_filters_3d.dir/flags.make
 CMakeFiles/test_filters_3d.dir/src/Slice/slices/YZSlice.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/src/Slice/slices/YZSlice.cpp
 CMakeFiles/test_filters_3d.dir/src/Slice/slices/YZSlice.cpp.o: CMakeFiles/test_filters_3d.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/test_filters_3d.dir/src/Slice/slices/YZSlice.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/test_filters_3d.dir/src/Slice/slices/YZSlice.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_filters_3d.dir/src/Slice/slices/YZSlice.cpp.o -MF CMakeFiles/test_filters_3d.dir/src/Slice/slices/YZSlice.cpp.o.d -o CMakeFiles/test_filters_3d.dir/src/Slice/slices/YZSlice.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/src/Slice/slices/YZSlice.cpp"
 
 CMakeFiles/test_filters_3d.dir/src/Slice/slices/YZSlice.cpp.i: cmake_force
@@ -184,7 +198,7 @@ CMakeFiles/test_filters_3d.dir/src/Slice/slices/YZSlice.cpp.s: cmake_force
 CMakeFiles/test_filters_3d.dir/src/Projection/Projection.cpp.o: CMakeFiles/test_filters_3d.dir/flags.make
 CMakeFiles/test_filters_3d.dir/src/Projection/Projection.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/src/Projection/Projection.cpp
 CMakeFiles/test_filters_3d.dir/src/Projection/Projection.cpp.o: CMakeFiles/test_filters_3d.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/test_filters_3d.dir/src/Projection/Projection.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/test_filters_3d.dir/src/Projection/Projection.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_filters_3d.dir/src/Projection/Projection.cpp.o -MF CMakeFiles/test_filters_3d.dir/src/Projection/Projection.cpp.o.d -o CMakeFiles/test_filters_3d.dir/src/Projection/Projection.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/src/Projection/Projection.cpp"
 
 CMakeFiles/test_filters_3d.dir/src/Projection/Projection.cpp.i: cmake_force
@@ -198,7 +212,7 @@ CMakeFiles/test_filters_3d.dir/src/Projection/Projection.cpp.s: cmake_force
 CMakeFiles/test_filters_3d.dir/src/Projection/projections/MIPProjection.cpp.o: CMakeFiles/test_filters_3d.dir/flags.make
 CMakeFiles/test_filters_3d.dir/src/Projection/projections/MIPProjection.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/src/Projection/projections/MIPProjection.cpp
 CMakeFiles/test_filters_3d.dir/src/Projection/projections/MIPProjection.cpp.o: CMakeFiles/test_filters_3d.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/test_filters_3d.dir/src/Projection/projections/MIPProjection.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/test_filters_3d.dir/src/Projection/projections/MIPProjection.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_filters_3d.dir/src/Projection/projections/MIPProjection.cpp.o -MF CMakeFiles/test_filters_3d.dir/src/Projection/projections/MIPProjection.cpp.o.d -o CMakeFiles/test_filters_3d.dir/src/Projection/projections/MIPProjection.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/src/Projection/projections/MIPProjection.cpp"
 
 CMakeFiles/test_filters_3d.dir/src/Projection/projections/MIPProjection.cpp.i: cmake_force
@@ -212,7 +226,7 @@ CMakeFiles/test_filters_3d.dir/src/Projection/projections/MIPProjection.cpp.s: c
 CMakeFiles/test_filters_3d.dir/src/Projection/projections/MinIPProjection.cpp.o: CMakeFiles/test_filters_3d.dir/flags.make
 CMakeFiles/test_filters_3d.dir/src/Projection/projections/MinIPProjection.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/src/Projection/projections/MinIPProjection.cpp
 CMakeFiles/test_filters_3d.dir/src/Projection/projections/MinIPProjection.cpp.o: CMakeFiles/test_filters_3d.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/test_filters_3d.dir/src/Projection/projections/MinIPProjection.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/test_filters_3d.dir/src/Projection/projections/MinIPProjection.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_filters_3d.dir/src/Projection/projections/MinIPProjection.cpp.o -MF CMakeFiles/test_filters_3d.dir/src/Projection/projections/MinIPProjection.cpp.o.d -o CMakeFiles/test_filters_3d.dir/src/Projection/projections/MinIPProjection.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/src/Projection/projections/MinIPProjection.cpp"
 
 CMakeFiles/test_filters_3d.dir/src/Projection/projections/MinIPProjection.cpp.i: cmake_force
@@ -226,7 +240,7 @@ CMakeFiles/test_filters_3d.dir/src/Projection/projections/MinIPProjection.cpp.s:
 CMakeFiles/test_filters_3d.dir/src/Projection/projections/AIPProjection.cpp.o: CMakeFiles/test_filters_3d.dir/flags.make
 CMakeFiles/test_filters_3d.dir/src/Projection/projections/AIPProjection.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/src/Projection/projections/AIPProjection.cpp
 CMakeFiles/test_filters_3d.dir/src/Projection/projections/AIPProjection.cpp.o: CMakeFiles/test_filters_3d.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/test_filters_3d.dir/src/Projection/projections/AIPProjection.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object CMakeFiles/test_filters_3d.dir/src/Projection/projections/AIPProjection.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_filters_3d.dir/src/Projection/projections/AIPProjection.cpp.o -MF CMakeFiles/test_filters_3d.dir/src/Projection/projections/AIPProjection.cpp.o.d -o CMakeFiles/test_filters_3d.dir/src/Projection/projections/AIPProjection.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/src/Projection/projections/AIPProjection.cpp"
 
 CMakeFiles/test_filters_3d.dir/src/Projection/projections/AIPProjection.cpp.i: cmake_force
@@ -237,10 +251,24 @@ CMakeFiles/test_filters_3d.dir/src/Projection/projections/AIPProjection.cpp.s: c
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/test_filters_3d.dir/src/Projection/projections/AIPProjection.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/cd1725/group project C/advanced-programming-group-euler/src/Projection/projections/AIPProjection.cpp" -o CMakeFiles/test_filters_3d.dir/src/Projection/projections/AIPProjection.cpp.s
 
+CMakeFiles/test_filters_3d.dir/src/Projection/projections/MedianAIPProjection.cpp.o: CMakeFiles/test_filters_3d.dir/flags.make
+CMakeFiles/test_filters_3d.dir/src/Projection/projections/MedianAIPProjection.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/src/Projection/projections/MedianAIPProjection.cpp
+CMakeFiles/test_filters_3d.dir/src/Projection/projections/MedianAIPProjection.cpp.o: CMakeFiles/test_filters_3d.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_14) "Building CXX object CMakeFiles/test_filters_3d.dir/src/Projection/projections/MedianAIPProjection.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_filters_3d.dir/src/Projection/projections/MedianAIPProjection.cpp.o -MF CMakeFiles/test_filters_3d.dir/src/Projection/projections/MedianAIPProjection.cpp.o.d -o CMakeFiles/test_filters_3d.dir/src/Projection/projections/MedianAIPProjection.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/src/Projection/projections/MedianAIPProjection.cpp"
+
+CMakeFiles/test_filters_3d.dir/src/Projection/projections/MedianAIPProjection.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/test_filters_3d.dir/src/Projection/projections/MedianAIPProjection.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/cd1725/group project C/advanced-programming-group-euler/src/Projection/projections/MedianAIPProjection.cpp" > CMakeFiles/test_filters_3d.dir/src/Projection/projections/MedianAIPProjection.cpp.i
+
+CMakeFiles/test_filters_3d.dir/src/Projection/projections/MedianAIPProjection.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/test_filters_3d.dir/src/Projection/projections/MedianAIPProjection.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/cd1725/group project C/advanced-programming-group-euler/src/Projection/projections/MedianAIPProjection.cpp" -o CMakeFiles/test_filters_3d.dir/src/Projection/projections/MedianAIPProjection.cpp.s
+
 CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_medianblur3d.cpp.o: CMakeFiles/test_filters_3d.dir/flags.make
 CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_medianblur3d.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/tests/ImageAndVolume/test_medianblur3d.cpp
 CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_medianblur3d.cpp.o: CMakeFiles/test_filters_3d.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_medianblur3d.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_15) "Building CXX object CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_medianblur3d.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_medianblur3d.cpp.o -MF CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_medianblur3d.cpp.o.d -o CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_medianblur3d.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/tests/ImageAndVolume/test_medianblur3d.cpp"
 
 CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_medianblur3d.cpp.i: cmake_force
@@ -254,7 +282,7 @@ CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_medianblur3d.cpp.s: cma
 CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_volume_gaussian.cpp.o: CMakeFiles/test_filters_3d.dir/flags.make
 CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_volume_gaussian.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/tests/ImageAndVolume/test_volume_gaussian.cpp
 CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_volume_gaussian.cpp.o: CMakeFiles/test_filters_3d.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_14) "Building CXX object CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_volume_gaussian.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_16) "Building CXX object CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_volume_gaussian.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_volume_gaussian.cpp.o -MF CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_volume_gaussian.cpp.o.d -o CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_volume_gaussian.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/tests/ImageAndVolume/test_volume_gaussian.cpp"
 
 CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_volume_gaussian.cpp.i: cmake_force
@@ -268,7 +296,7 @@ CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_volume_gaussian.cpp.s: 
 CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_volume_basic.cpp.o: CMakeFiles/test_filters_3d.dir/flags.make
 CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_volume_basic.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/tests/ImageAndVolume/test_volume_basic.cpp
 CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_volume_basic.cpp.o: CMakeFiles/test_filters_3d.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_15) "Building CXX object CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_volume_basic.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_17) "Building CXX object CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_volume_basic.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_volume_basic.cpp.o -MF CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_volume_basic.cpp.o.d -o CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_volume_basic.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/tests/ImageAndVolume/test_volume_basic.cpp"
 
 CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_volume_basic.cpp.i: cmake_force
@@ -282,7 +310,7 @@ CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_volume_basic.cpp.s: cma
 CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_projection.cpp.o: CMakeFiles/test_filters_3d.dir/flags.make
 CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_projection.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/tests/ImageAndVolume/test_projection.cpp
 CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_projection.cpp.o: CMakeFiles/test_filters_3d.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_16) "Building CXX object CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_projection.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_18) "Building CXX object CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_projection.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_projection.cpp.o -MF CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_projection.cpp.o.d -o CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_projection.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/tests/ImageAndVolume/test_projection.cpp"
 
 CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_projection.cpp.i: cmake_force
@@ -296,7 +324,7 @@ CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_projection.cpp.s: cmake
 CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_3d_main.cpp.o: CMakeFiles/test_filters_3d.dir/flags.make
 CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_3d_main.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/tests/ImageAndVolume/test_3d_main.cpp
 CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_3d_main.cpp.o: CMakeFiles/test_filters_3d.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_17) "Building CXX object CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_3d_main.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_19) "Building CXX object CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_3d_main.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_3d_main.cpp.o -MF CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_3d_main.cpp.o.d -o CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_3d_main.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/tests/ImageAndVolume/test_3d_main.cpp"
 
 CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_3d_main.cpp.i: cmake_force
@@ -310,7 +338,7 @@ CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_3d_main.cpp.s: cmake_fo
 CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_xzslice.cpp.o: CMakeFiles/test_filters_3d.dir/flags.make
 CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_xzslice.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/tests/ImageAndVolume/test_xzslice.cpp
 CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_xzslice.cpp.o: CMakeFiles/test_filters_3d.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_18) "Building CXX object CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_xzslice.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_20) "Building CXX object CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_xzslice.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_xzslice.cpp.o -MF CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_xzslice.cpp.o.d -o CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_xzslice.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/tests/ImageAndVolume/test_xzslice.cpp"
 
 CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_xzslice.cpp.i: cmake_force
@@ -324,7 +352,7 @@ CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_xzslice.cpp.s: cmake_fo
 CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_yzslice.cpp.o: CMakeFiles/test_filters_3d.dir/flags.make
 CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_yzslice.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/tests/ImageAndVolume/test_yzslice.cpp
 CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_yzslice.cpp.o: CMakeFiles/test_filters_3d.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_19) "Building CXX object CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_yzslice.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_21) "Building CXX object CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_yzslice.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_yzslice.cpp.o -MF CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_yzslice.cpp.o.d -o CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_yzslice.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/tests/ImageAndVolume/test_yzslice.cpp"
 
 CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_yzslice.cpp.i: cmake_force
@@ -340,6 +368,7 @@ test_filters_3d_OBJECTS = \
 "CMakeFiles/test_filters_3d.dir/src/Image/Image.cpp.o" \
 "CMakeFiles/test_filters_3d.dir/src/Utils/stb_image_impl.cpp.o" \
 "CMakeFiles/test_filters_3d.dir/src/Utils/Median.cpp.o" \
+"CMakeFiles/test_filters_3d.dir/src/Utils/hist_median.cpp.o" \
 "CMakeFiles/test_filters_3d.dir/src/Volume/Volume.cpp.o" \
 "CMakeFiles/test_filters_3d.dir/src/Filters/volume_filters/MedianBlur3D.cpp.o" \
 "CMakeFiles/test_filters_3d.dir/src/Filters/volume_filters/VolumeGaussianBlurFilter.cpp.o" \
@@ -349,6 +378,7 @@ test_filters_3d_OBJECTS = \
 "CMakeFiles/test_filters_3d.dir/src/Projection/projections/MIPProjection.cpp.o" \
 "CMakeFiles/test_filters_3d.dir/src/Projection/projections/MinIPProjection.cpp.o" \
 "CMakeFiles/test_filters_3d.dir/src/Projection/projections/AIPProjection.cpp.o" \
+"CMakeFiles/test_filters_3d.dir/src/Projection/projections/MedianAIPProjection.cpp.o" \
 "CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_medianblur3d.cpp.o" \
 "CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_volume_gaussian.cpp.o" \
 "CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_volume_basic.cpp.o" \
@@ -363,6 +393,7 @@ test_filters_3d_EXTERNAL_OBJECTS =
 test_filters_3d: CMakeFiles/test_filters_3d.dir/src/Image/Image.cpp.o
 test_filters_3d: CMakeFiles/test_filters_3d.dir/src/Utils/stb_image_impl.cpp.o
 test_filters_3d: CMakeFiles/test_filters_3d.dir/src/Utils/Median.cpp.o
+test_filters_3d: CMakeFiles/test_filters_3d.dir/src/Utils/hist_median.cpp.o
 test_filters_3d: CMakeFiles/test_filters_3d.dir/src/Volume/Volume.cpp.o
 test_filters_3d: CMakeFiles/test_filters_3d.dir/src/Filters/volume_filters/MedianBlur3D.cpp.o
 test_filters_3d: CMakeFiles/test_filters_3d.dir/src/Filters/volume_filters/VolumeGaussianBlurFilter.cpp.o
@@ -372,6 +403,7 @@ test_filters_3d: CMakeFiles/test_filters_3d.dir/src/Projection/Projection.cpp.o
 test_filters_3d: CMakeFiles/test_filters_3d.dir/src/Projection/projections/MIPProjection.cpp.o
 test_filters_3d: CMakeFiles/test_filters_3d.dir/src/Projection/projections/MinIPProjection.cpp.o
 test_filters_3d: CMakeFiles/test_filters_3d.dir/src/Projection/projections/AIPProjection.cpp.o
+test_filters_3d: CMakeFiles/test_filters_3d.dir/src/Projection/projections/MedianAIPProjection.cpp.o
 test_filters_3d: CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_medianblur3d.cpp.o
 test_filters_3d: CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_volume_gaussian.cpp.o
 test_filters_3d: CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_volume_basic.cpp.o
@@ -381,7 +413,7 @@ test_filters_3d: CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_xzslic
 test_filters_3d: CMakeFiles/test_filters_3d.dir/tests/ImageAndVolume/test_yzslice.cpp.o
 test_filters_3d: CMakeFiles/test_filters_3d.dir/build.make
 test_filters_3d: CMakeFiles/test_filters_3d.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_20) "Linking CXX executable test_filters_3d"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_22) "Linking CXX executable test_filters_3d"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/test_filters_3d.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

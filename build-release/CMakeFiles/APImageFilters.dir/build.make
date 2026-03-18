@@ -181,10 +181,24 @@ CMakeFiles/APImageFilters.dir/src/Projection/projections/AIPProjection.cpp.s: cm
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/APImageFilters.dir/src/Projection/projections/AIPProjection.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/cd1725/group project C/advanced-programming-group-euler/src/Projection/projections/AIPProjection.cpp" -o CMakeFiles/APImageFilters.dir/src/Projection/projections/AIPProjection.cpp.s
 
+CMakeFiles/APImageFilters.dir/src/Projection/projections/MedianAIPProjection.cpp.o: CMakeFiles/APImageFilters.dir/flags.make
+CMakeFiles/APImageFilters.dir/src/Projection/projections/MedianAIPProjection.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/src/Projection/projections/MedianAIPProjection.cpp
+CMakeFiles/APImageFilters.dir/src/Projection/projections/MedianAIPProjection.cpp.o: CMakeFiles/APImageFilters.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/APImageFilters.dir/src/Projection/projections/MedianAIPProjection.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/APImageFilters.dir/src/Projection/projections/MedianAIPProjection.cpp.o -MF CMakeFiles/APImageFilters.dir/src/Projection/projections/MedianAIPProjection.cpp.o.d -o CMakeFiles/APImageFilters.dir/src/Projection/projections/MedianAIPProjection.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/src/Projection/projections/MedianAIPProjection.cpp"
+
+CMakeFiles/APImageFilters.dir/src/Projection/projections/MedianAIPProjection.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/APImageFilters.dir/src/Projection/projections/MedianAIPProjection.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/cd1725/group project C/advanced-programming-group-euler/src/Projection/projections/MedianAIPProjection.cpp" > CMakeFiles/APImageFilters.dir/src/Projection/projections/MedianAIPProjection.cpp.i
+
+CMakeFiles/APImageFilters.dir/src/Projection/projections/MedianAIPProjection.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/APImageFilters.dir/src/Projection/projections/MedianAIPProjection.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/cd1725/group project C/advanced-programming-group-euler/src/Projection/projections/MedianAIPProjection.cpp" -o CMakeFiles/APImageFilters.dir/src/Projection/projections/MedianAIPProjection.cpp.s
+
 CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/ThresholdFilter.cpp.o: CMakeFiles/APImageFilters.dir/flags.make
 CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/ThresholdFilter.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/src/Filters/colour_correction/ThresholdFilter.cpp
 CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/ThresholdFilter.cpp.o: CMakeFiles/APImageFilters.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/ThresholdFilter.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/ThresholdFilter.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/ThresholdFilter.cpp.o -MF CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/ThresholdFilter.cpp.o.d -o CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/ThresholdFilter.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/src/Filters/colour_correction/ThresholdFilter.cpp"
 
 CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/ThresholdFilter.cpp.i: cmake_force
@@ -198,7 +212,7 @@ CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/ThresholdFilter.cpp.
 CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/SaltPepperNoise.cpp.o: CMakeFiles/APImageFilters.dir/flags.make
 CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/SaltPepperNoise.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/src/Filters/colour_correction/SaltPepperNoise.cpp
 CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/SaltPepperNoise.cpp.o: CMakeFiles/APImageFilters.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/SaltPepperNoise.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/SaltPepperNoise.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/SaltPepperNoise.cpp.o -MF CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/SaltPepperNoise.cpp.o.d -o CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/SaltPepperNoise.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/src/Filters/colour_correction/SaltPepperNoise.cpp"
 
 CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/SaltPepperNoise.cpp.i: cmake_force
@@ -212,7 +226,7 @@ CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/SaltPepperNoise.cpp.
 CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/GreyscaleFilter.cpp.o: CMakeFiles/APImageFilters.dir/flags.make
 CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/GreyscaleFilter.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/src/Filters/colour_correction/GreyscaleFilter.cpp
 CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/GreyscaleFilter.cpp.o: CMakeFiles/APImageFilters.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/GreyscaleFilter.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/GreyscaleFilter.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/GreyscaleFilter.cpp.o -MF CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/GreyscaleFilter.cpp.o.d -o CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/GreyscaleFilter.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/src/Filters/colour_correction/GreyscaleFilter.cpp"
 
 CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/GreyscaleFilter.cpp.i: cmake_force
@@ -226,7 +240,7 @@ CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/GreyscaleFilter.cpp.
 CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/BrightnessFilter.cpp.o: CMakeFiles/APImageFilters.dir/flags.make
 CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/BrightnessFilter.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/src/Filters/colour_correction/BrightnessFilter.cpp
 CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/BrightnessFilter.cpp.o: CMakeFiles/APImageFilters.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/BrightnessFilter.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/BrightnessFilter.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/BrightnessFilter.cpp.o -MF CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/BrightnessFilter.cpp.o.d -o CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/BrightnessFilter.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/src/Filters/colour_correction/BrightnessFilter.cpp"
 
 CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/BrightnessFilter.cpp.i: cmake_force
@@ -240,7 +254,7 @@ CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/BrightnessFilter.cpp
 CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/HistogramFilter.cpp.o: CMakeFiles/APImageFilters.dir/flags.make
 CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/HistogramFilter.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/src/Filters/colour_correction/HistogramFilter.cpp
 CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/HistogramFilter.cpp.o: CMakeFiles/APImageFilters.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/HistogramFilter.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_14) "Building CXX object CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/HistogramFilter.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/HistogramFilter.cpp.o -MF CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/HistogramFilter.cpp.o.d -o CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/HistogramFilter.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/src/Filters/colour_correction/HistogramFilter.cpp"
 
 CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/HistogramFilter.cpp.i: cmake_force
@@ -254,7 +268,7 @@ CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/HistogramFilter.cpp.
 CMakeFiles/APImageFilters.dir/src/Filters/edge/EdgeDetectionFilter.cpp.o: CMakeFiles/APImageFilters.dir/flags.make
 CMakeFiles/APImageFilters.dir/src/Filters/edge/EdgeDetectionFilter.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/src/Filters/edge/EdgeDetectionFilter.cpp
 CMakeFiles/APImageFilters.dir/src/Filters/edge/EdgeDetectionFilter.cpp.o: CMakeFiles/APImageFilters.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_14) "Building CXX object CMakeFiles/APImageFilters.dir/src/Filters/edge/EdgeDetectionFilter.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_15) "Building CXX object CMakeFiles/APImageFilters.dir/src/Filters/edge/EdgeDetectionFilter.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/APImageFilters.dir/src/Filters/edge/EdgeDetectionFilter.cpp.o -MF CMakeFiles/APImageFilters.dir/src/Filters/edge/EdgeDetectionFilter.cpp.o.d -o CMakeFiles/APImageFilters.dir/src/Filters/edge/EdgeDetectionFilter.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/src/Filters/edge/EdgeDetectionFilter.cpp"
 
 CMakeFiles/APImageFilters.dir/src/Filters/edge/EdgeDetectionFilter.cpp.i: cmake_force
@@ -268,7 +282,7 @@ CMakeFiles/APImageFilters.dir/src/Filters/edge/EdgeDetectionFilter.cpp.s: cmake_
 CMakeFiles/APImageFilters.dir/src/Filters/blur/BoxBlurFilter.cpp.o: CMakeFiles/APImageFilters.dir/flags.make
 CMakeFiles/APImageFilters.dir/src/Filters/blur/BoxBlurFilter.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/src/Filters/blur/BoxBlurFilter.cpp
 CMakeFiles/APImageFilters.dir/src/Filters/blur/BoxBlurFilter.cpp.o: CMakeFiles/APImageFilters.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_15) "Building CXX object CMakeFiles/APImageFilters.dir/src/Filters/blur/BoxBlurFilter.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_16) "Building CXX object CMakeFiles/APImageFilters.dir/src/Filters/blur/BoxBlurFilter.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/APImageFilters.dir/src/Filters/blur/BoxBlurFilter.cpp.o -MF CMakeFiles/APImageFilters.dir/src/Filters/blur/BoxBlurFilter.cpp.o.d -o CMakeFiles/APImageFilters.dir/src/Filters/blur/BoxBlurFilter.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/src/Filters/blur/BoxBlurFilter.cpp"
 
 CMakeFiles/APImageFilters.dir/src/Filters/blur/BoxBlurFilter.cpp.i: cmake_force
@@ -282,7 +296,7 @@ CMakeFiles/APImageFilters.dir/src/Filters/blur/BoxBlurFilter.cpp.s: cmake_force
 CMakeFiles/APImageFilters.dir/src/Filters/blur/GaussianBlurFilter.cpp.o: CMakeFiles/APImageFilters.dir/flags.make
 CMakeFiles/APImageFilters.dir/src/Filters/blur/GaussianBlurFilter.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/src/Filters/blur/GaussianBlurFilter.cpp
 CMakeFiles/APImageFilters.dir/src/Filters/blur/GaussianBlurFilter.cpp.o: CMakeFiles/APImageFilters.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_16) "Building CXX object CMakeFiles/APImageFilters.dir/src/Filters/blur/GaussianBlurFilter.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_17) "Building CXX object CMakeFiles/APImageFilters.dir/src/Filters/blur/GaussianBlurFilter.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/APImageFilters.dir/src/Filters/blur/GaussianBlurFilter.cpp.o -MF CMakeFiles/APImageFilters.dir/src/Filters/blur/GaussianBlurFilter.cpp.o.d -o CMakeFiles/APImageFilters.dir/src/Filters/blur/GaussianBlurFilter.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/src/Filters/blur/GaussianBlurFilter.cpp"
 
 CMakeFiles/APImageFilters.dir/src/Filters/blur/GaussianBlurFilter.cpp.i: cmake_force
@@ -296,7 +310,7 @@ CMakeFiles/APImageFilters.dir/src/Filters/blur/GaussianBlurFilter.cpp.s: cmake_f
 CMakeFiles/APImageFilters.dir/src/Filters/blur/MedianBlurFilter.cpp.o: CMakeFiles/APImageFilters.dir/flags.make
 CMakeFiles/APImageFilters.dir/src/Filters/blur/MedianBlurFilter.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/src/Filters/blur/MedianBlurFilter.cpp
 CMakeFiles/APImageFilters.dir/src/Filters/blur/MedianBlurFilter.cpp.o: CMakeFiles/APImageFilters.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_17) "Building CXX object CMakeFiles/APImageFilters.dir/src/Filters/blur/MedianBlurFilter.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_18) "Building CXX object CMakeFiles/APImageFilters.dir/src/Filters/blur/MedianBlurFilter.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/APImageFilters.dir/src/Filters/blur/MedianBlurFilter.cpp.o -MF CMakeFiles/APImageFilters.dir/src/Filters/blur/MedianBlurFilter.cpp.o.d -o CMakeFiles/APImageFilters.dir/src/Filters/blur/MedianBlurFilter.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/src/Filters/blur/MedianBlurFilter.cpp"
 
 CMakeFiles/APImageFilters.dir/src/Filters/blur/MedianBlurFilter.cpp.i: cmake_force
@@ -310,7 +324,7 @@ CMakeFiles/APImageFilters.dir/src/Filters/blur/MedianBlurFilter.cpp.s: cmake_for
 CMakeFiles/APImageFilters.dir/src/Filters/volume_filters/MedianBlur3D.cpp.o: CMakeFiles/APImageFilters.dir/flags.make
 CMakeFiles/APImageFilters.dir/src/Filters/volume_filters/MedianBlur3D.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/src/Filters/volume_filters/MedianBlur3D.cpp
 CMakeFiles/APImageFilters.dir/src/Filters/volume_filters/MedianBlur3D.cpp.o: CMakeFiles/APImageFilters.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_18) "Building CXX object CMakeFiles/APImageFilters.dir/src/Filters/volume_filters/MedianBlur3D.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_19) "Building CXX object CMakeFiles/APImageFilters.dir/src/Filters/volume_filters/MedianBlur3D.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/APImageFilters.dir/src/Filters/volume_filters/MedianBlur3D.cpp.o -MF CMakeFiles/APImageFilters.dir/src/Filters/volume_filters/MedianBlur3D.cpp.o.d -o CMakeFiles/APImageFilters.dir/src/Filters/volume_filters/MedianBlur3D.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/src/Filters/volume_filters/MedianBlur3D.cpp"
 
 CMakeFiles/APImageFilters.dir/src/Filters/volume_filters/MedianBlur3D.cpp.i: cmake_force
@@ -324,7 +338,7 @@ CMakeFiles/APImageFilters.dir/src/Filters/volume_filters/MedianBlur3D.cpp.s: cma
 CMakeFiles/APImageFilters.dir/src/Filters/volume_filters/VolumeGaussianBlurFilter.cpp.o: CMakeFiles/APImageFilters.dir/flags.make
 CMakeFiles/APImageFilters.dir/src/Filters/volume_filters/VolumeGaussianBlurFilter.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/src/Filters/volume_filters/VolumeGaussianBlurFilter.cpp
 CMakeFiles/APImageFilters.dir/src/Filters/volume_filters/VolumeGaussianBlurFilter.cpp.o: CMakeFiles/APImageFilters.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_19) "Building CXX object CMakeFiles/APImageFilters.dir/src/Filters/volume_filters/VolumeGaussianBlurFilter.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_20) "Building CXX object CMakeFiles/APImageFilters.dir/src/Filters/volume_filters/VolumeGaussianBlurFilter.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/APImageFilters.dir/src/Filters/volume_filters/VolumeGaussianBlurFilter.cpp.o -MF CMakeFiles/APImageFilters.dir/src/Filters/volume_filters/VolumeGaussianBlurFilter.cpp.o.d -o CMakeFiles/APImageFilters.dir/src/Filters/volume_filters/VolumeGaussianBlurFilter.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/src/Filters/volume_filters/VolumeGaussianBlurFilter.cpp"
 
 CMakeFiles/APImageFilters.dir/src/Filters/volume_filters/VolumeGaussianBlurFilter.cpp.i: cmake_force
@@ -338,7 +352,7 @@ CMakeFiles/APImageFilters.dir/src/Filters/volume_filters/VolumeGaussianBlurFilte
 CMakeFiles/APImageFilters.dir/src/Slice/slices/XZSlice.cpp.o: CMakeFiles/APImageFilters.dir/flags.make
 CMakeFiles/APImageFilters.dir/src/Slice/slices/XZSlice.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/src/Slice/slices/XZSlice.cpp
 CMakeFiles/APImageFilters.dir/src/Slice/slices/XZSlice.cpp.o: CMakeFiles/APImageFilters.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_20) "Building CXX object CMakeFiles/APImageFilters.dir/src/Slice/slices/XZSlice.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_21) "Building CXX object CMakeFiles/APImageFilters.dir/src/Slice/slices/XZSlice.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/APImageFilters.dir/src/Slice/slices/XZSlice.cpp.o -MF CMakeFiles/APImageFilters.dir/src/Slice/slices/XZSlice.cpp.o.d -o CMakeFiles/APImageFilters.dir/src/Slice/slices/XZSlice.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/src/Slice/slices/XZSlice.cpp"
 
 CMakeFiles/APImageFilters.dir/src/Slice/slices/XZSlice.cpp.i: cmake_force
@@ -352,7 +366,7 @@ CMakeFiles/APImageFilters.dir/src/Slice/slices/XZSlice.cpp.s: cmake_force
 CMakeFiles/APImageFilters.dir/src/Slice/slices/YZSlice.cpp.o: CMakeFiles/APImageFilters.dir/flags.make
 CMakeFiles/APImageFilters.dir/src/Slice/slices/YZSlice.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/src/Slice/slices/YZSlice.cpp
 CMakeFiles/APImageFilters.dir/src/Slice/slices/YZSlice.cpp.o: CMakeFiles/APImageFilters.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_21) "Building CXX object CMakeFiles/APImageFilters.dir/src/Slice/slices/YZSlice.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_22) "Building CXX object CMakeFiles/APImageFilters.dir/src/Slice/slices/YZSlice.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/APImageFilters.dir/src/Slice/slices/YZSlice.cpp.o -MF CMakeFiles/APImageFilters.dir/src/Slice/slices/YZSlice.cpp.o.d -o CMakeFiles/APImageFilters.dir/src/Slice/slices/YZSlice.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/src/Slice/slices/YZSlice.cpp"
 
 CMakeFiles/APImageFilters.dir/src/Slice/slices/YZSlice.cpp.i: cmake_force
@@ -366,7 +380,7 @@ CMakeFiles/APImageFilters.dir/src/Slice/slices/YZSlice.cpp.s: cmake_force
 CMakeFiles/APImageFilters.dir/src/Utils/Convolution.cpp.o: CMakeFiles/APImageFilters.dir/flags.make
 CMakeFiles/APImageFilters.dir/src/Utils/Convolution.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/src/Utils/Convolution.cpp
 CMakeFiles/APImageFilters.dir/src/Utils/Convolution.cpp.o: CMakeFiles/APImageFilters.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_22) "Building CXX object CMakeFiles/APImageFilters.dir/src/Utils/Convolution.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_23) "Building CXX object CMakeFiles/APImageFilters.dir/src/Utils/Convolution.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/APImageFilters.dir/src/Utils/Convolution.cpp.o -MF CMakeFiles/APImageFilters.dir/src/Utils/Convolution.cpp.o.d -o CMakeFiles/APImageFilters.dir/src/Utils/Convolution.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/src/Utils/Convolution.cpp"
 
 CMakeFiles/APImageFilters.dir/src/Utils/Convolution.cpp.i: cmake_force
@@ -380,7 +394,7 @@ CMakeFiles/APImageFilters.dir/src/Utils/Convolution.cpp.s: cmake_force
 CMakeFiles/APImageFilters.dir/src/Utils/Median.cpp.o: CMakeFiles/APImageFilters.dir/flags.make
 CMakeFiles/APImageFilters.dir/src/Utils/Median.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/src/Utils/Median.cpp
 CMakeFiles/APImageFilters.dir/src/Utils/Median.cpp.o: CMakeFiles/APImageFilters.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_23) "Building CXX object CMakeFiles/APImageFilters.dir/src/Utils/Median.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_24) "Building CXX object CMakeFiles/APImageFilters.dir/src/Utils/Median.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/APImageFilters.dir/src/Utils/Median.cpp.o -MF CMakeFiles/APImageFilters.dir/src/Utils/Median.cpp.o.d -o CMakeFiles/APImageFilters.dir/src/Utils/Median.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/src/Utils/Median.cpp"
 
 CMakeFiles/APImageFilters.dir/src/Utils/Median.cpp.i: cmake_force
@@ -391,10 +405,24 @@ CMakeFiles/APImageFilters.dir/src/Utils/Median.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/APImageFilters.dir/src/Utils/Median.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/cd1725/group project C/advanced-programming-group-euler/src/Utils/Median.cpp" -o CMakeFiles/APImageFilters.dir/src/Utils/Median.cpp.s
 
+CMakeFiles/APImageFilters.dir/src/Utils/hist_median.cpp.o: CMakeFiles/APImageFilters.dir/flags.make
+CMakeFiles/APImageFilters.dir/src/Utils/hist_median.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/src/Utils/hist_median.cpp
+CMakeFiles/APImageFilters.dir/src/Utils/hist_median.cpp.o: CMakeFiles/APImageFilters.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_25) "Building CXX object CMakeFiles/APImageFilters.dir/src/Utils/hist_median.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/APImageFilters.dir/src/Utils/hist_median.cpp.o -MF CMakeFiles/APImageFilters.dir/src/Utils/hist_median.cpp.o.d -o CMakeFiles/APImageFilters.dir/src/Utils/hist_median.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/src/Utils/hist_median.cpp"
+
+CMakeFiles/APImageFilters.dir/src/Utils/hist_median.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/APImageFilters.dir/src/Utils/hist_median.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/cd1725/group project C/advanced-programming-group-euler/src/Utils/hist_median.cpp" > CMakeFiles/APImageFilters.dir/src/Utils/hist_median.cpp.i
+
+CMakeFiles/APImageFilters.dir/src/Utils/hist_median.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/APImageFilters.dir/src/Utils/hist_median.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/cd1725/group project C/advanced-programming-group-euler/src/Utils/hist_median.cpp" -o CMakeFiles/APImageFilters.dir/src/Utils/hist_median.cpp.s
+
 CMakeFiles/APImageFilters.dir/src/Filters/sharpening/SharpenFilter.cpp.o: CMakeFiles/APImageFilters.dir/flags.make
 CMakeFiles/APImageFilters.dir/src/Filters/sharpening/SharpenFilter.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/src/Filters/sharpening/SharpenFilter.cpp
 CMakeFiles/APImageFilters.dir/src/Filters/sharpening/SharpenFilter.cpp.o: CMakeFiles/APImageFilters.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_24) "Building CXX object CMakeFiles/APImageFilters.dir/src/Filters/sharpening/SharpenFilter.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_26) "Building CXX object CMakeFiles/APImageFilters.dir/src/Filters/sharpening/SharpenFilter.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/APImageFilters.dir/src/Filters/sharpening/SharpenFilter.cpp.o -MF CMakeFiles/APImageFilters.dir/src/Filters/sharpening/SharpenFilter.cpp.o.d -o CMakeFiles/APImageFilters.dir/src/Filters/sharpening/SharpenFilter.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/src/Filters/sharpening/SharpenFilter.cpp"
 
 CMakeFiles/APImageFilters.dir/src/Filters/sharpening/SharpenFilter.cpp.i: cmake_force
@@ -408,7 +436,7 @@ CMakeFiles/APImageFilters.dir/src/Filters/sharpening/SharpenFilter.cpp.s: cmake_
 CMakeFiles/APImageFilters.dir/src/Filters/emboss/EmbossFilter.cpp.o: CMakeFiles/APImageFilters.dir/flags.make
 CMakeFiles/APImageFilters.dir/src/Filters/emboss/EmbossFilter.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/src/Filters/emboss/EmbossFilter.cpp
 CMakeFiles/APImageFilters.dir/src/Filters/emboss/EmbossFilter.cpp.o: CMakeFiles/APImageFilters.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_25) "Building CXX object CMakeFiles/APImageFilters.dir/src/Filters/emboss/EmbossFilter.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_27) "Building CXX object CMakeFiles/APImageFilters.dir/src/Filters/emboss/EmbossFilter.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/APImageFilters.dir/src/Filters/emboss/EmbossFilter.cpp.o -MF CMakeFiles/APImageFilters.dir/src/Filters/emboss/EmbossFilter.cpp.o.d -o CMakeFiles/APImageFilters.dir/src/Filters/emboss/EmbossFilter.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/src/Filters/emboss/EmbossFilter.cpp"
 
 CMakeFiles/APImageFilters.dir/src/Filters/emboss/EmbossFilter.cpp.i: cmake_force
@@ -422,7 +450,7 @@ CMakeFiles/APImageFilters.dir/src/Filters/emboss/EmbossFilter.cpp.s: cmake_force
 CMakeFiles/APImageFilters.dir/src/Utils/Kernel.cpp.o: CMakeFiles/APImageFilters.dir/flags.make
 CMakeFiles/APImageFilters.dir/src/Utils/Kernel.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/src/Utils/Kernel.cpp
 CMakeFiles/APImageFilters.dir/src/Utils/Kernel.cpp.o: CMakeFiles/APImageFilters.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_26) "Building CXX object CMakeFiles/APImageFilters.dir/src/Utils/Kernel.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_28) "Building CXX object CMakeFiles/APImageFilters.dir/src/Utils/Kernel.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/APImageFilters.dir/src/Utils/Kernel.cpp.o -MF CMakeFiles/APImageFilters.dir/src/Utils/Kernel.cpp.o.d -o CMakeFiles/APImageFilters.dir/src/Utils/Kernel.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/src/Utils/Kernel.cpp"
 
 CMakeFiles/APImageFilters.dir/src/Utils/Kernel.cpp.i: cmake_force
@@ -436,7 +464,7 @@ CMakeFiles/APImageFilters.dir/src/Utils/Kernel.cpp.s: cmake_force
 CMakeFiles/APImageFilters.dir/src/Utils/HSV.cpp.o: CMakeFiles/APImageFilters.dir/flags.make
 CMakeFiles/APImageFilters.dir/src/Utils/HSV.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/src/Utils/HSV.cpp
 CMakeFiles/APImageFilters.dir/src/Utils/HSV.cpp.o: CMakeFiles/APImageFilters.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_27) "Building CXX object CMakeFiles/APImageFilters.dir/src/Utils/HSV.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_29) "Building CXX object CMakeFiles/APImageFilters.dir/src/Utils/HSV.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/APImageFilters.dir/src/Utils/HSV.cpp.o -MF CMakeFiles/APImageFilters.dir/src/Utils/HSV.cpp.o.d -o CMakeFiles/APImageFilters.dir/src/Utils/HSV.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/src/Utils/HSV.cpp"
 
 CMakeFiles/APImageFilters.dir/src/Utils/HSV.cpp.i: cmake_force
@@ -457,6 +485,7 @@ APImageFilters_OBJECTS = \
 "CMakeFiles/APImageFilters.dir/src/Projection/projections/MIPProjection.cpp.o" \
 "CMakeFiles/APImageFilters.dir/src/Projection/projections/MinIPProjection.cpp.o" \
 "CMakeFiles/APImageFilters.dir/src/Projection/projections/AIPProjection.cpp.o" \
+"CMakeFiles/APImageFilters.dir/src/Projection/projections/MedianAIPProjection.cpp.o" \
 "CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/ThresholdFilter.cpp.o" \
 "CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/SaltPepperNoise.cpp.o" \
 "CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/GreyscaleFilter.cpp.o" \
@@ -472,6 +501,7 @@ APImageFilters_OBJECTS = \
 "CMakeFiles/APImageFilters.dir/src/Slice/slices/YZSlice.cpp.o" \
 "CMakeFiles/APImageFilters.dir/src/Utils/Convolution.cpp.o" \
 "CMakeFiles/APImageFilters.dir/src/Utils/Median.cpp.o" \
+"CMakeFiles/APImageFilters.dir/src/Utils/hist_median.cpp.o" \
 "CMakeFiles/APImageFilters.dir/src/Filters/sharpening/SharpenFilter.cpp.o" \
 "CMakeFiles/APImageFilters.dir/src/Filters/emboss/EmbossFilter.cpp.o" \
 "CMakeFiles/APImageFilters.dir/src/Utils/Kernel.cpp.o" \
@@ -488,6 +518,7 @@ APImageFilters: CMakeFiles/APImageFilters.dir/src/Projection/Projection.cpp.o
 APImageFilters: CMakeFiles/APImageFilters.dir/src/Projection/projections/MIPProjection.cpp.o
 APImageFilters: CMakeFiles/APImageFilters.dir/src/Projection/projections/MinIPProjection.cpp.o
 APImageFilters: CMakeFiles/APImageFilters.dir/src/Projection/projections/AIPProjection.cpp.o
+APImageFilters: CMakeFiles/APImageFilters.dir/src/Projection/projections/MedianAIPProjection.cpp.o
 APImageFilters: CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/ThresholdFilter.cpp.o
 APImageFilters: CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/SaltPepperNoise.cpp.o
 APImageFilters: CMakeFiles/APImageFilters.dir/src/Filters/colour_correction/GreyscaleFilter.cpp.o
@@ -503,13 +534,14 @@ APImageFilters: CMakeFiles/APImageFilters.dir/src/Slice/slices/XZSlice.cpp.o
 APImageFilters: CMakeFiles/APImageFilters.dir/src/Slice/slices/YZSlice.cpp.o
 APImageFilters: CMakeFiles/APImageFilters.dir/src/Utils/Convolution.cpp.o
 APImageFilters: CMakeFiles/APImageFilters.dir/src/Utils/Median.cpp.o
+APImageFilters: CMakeFiles/APImageFilters.dir/src/Utils/hist_median.cpp.o
 APImageFilters: CMakeFiles/APImageFilters.dir/src/Filters/sharpening/SharpenFilter.cpp.o
 APImageFilters: CMakeFiles/APImageFilters.dir/src/Filters/emboss/EmbossFilter.cpp.o
 APImageFilters: CMakeFiles/APImageFilters.dir/src/Utils/Kernel.cpp.o
 APImageFilters: CMakeFiles/APImageFilters.dir/src/Utils/HSV.cpp.o
 APImageFilters: CMakeFiles/APImageFilters.dir/build.make
 APImageFilters: CMakeFiles/APImageFilters.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_28) "Linking CXX executable APImageFilters"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_30) "Linking CXX executable APImageFilters"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/APImageFilters.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

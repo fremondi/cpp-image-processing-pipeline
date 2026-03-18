@@ -68,6 +68,8 @@ all: CMakeFiles/test_filters.dir/all
 all: CMakeFiles/test_filters_3d.dir/all
 all: CMakeFiles/test_image_basic.dir/all
 all: CMakeFiles/test_cli_greyscale.dir/all
+all: CMakeFiles/test_cli_projection.dir/all
+all: CMakeFiles/test_hist_median.dir/all
 .PHONY : all
 
 # The main recursive "preinstall" target.
@@ -80,6 +82,8 @@ clean: CMakeFiles/test_filters.dir/clean
 clean: CMakeFiles/test_filters_3d.dir/clean
 clean: CMakeFiles/test_image_basic.dir/clean
 clean: CMakeFiles/test_cli_greyscale.dir/clean
+clean: CMakeFiles/test_cli_projection.dir/clean
+clean: CMakeFiles/test_hist_median.dir/clean
 clean: CMakeFiles/Experimental.dir/clean
 clean: CMakeFiles/Nightly.dir/clean
 clean: CMakeFiles/Continuous.dir/clean
@@ -117,12 +121,12 @@ clean: CMakeFiles/ContinuousSubmit.dir/clean
 CMakeFiles/APImageFilters.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/APImageFilters.dir/build.make CMakeFiles/APImageFilters.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/APImageFilters.dir/build.make CMakeFiles/APImageFilters.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28 "Built target APImageFilters"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30 "Built target APImageFilters"
 .PHONY : CMakeFiles/APImageFilters.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/APImageFilters.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start "/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" 28
+	$(CMAKE_COMMAND) -E cmake_progress_start "/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" 30
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/APImageFilters.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start "/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" 0
 .PHONY : CMakeFiles/APImageFilters.dir/rule
@@ -143,12 +147,12 @@ CMakeFiles/APImageFilters.dir/clean:
 CMakeFiles/test_filters.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_filters.dir/build.make CMakeFiles/test_filters.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_filters.dir/build.make CMakeFiles/test_filters.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61 "Built target test_filters"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68 "Built target test_filters"
 .PHONY : CMakeFiles/test_filters.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/test_filters.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start "/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" 29
+	$(CMAKE_COMMAND) -E cmake_progress_start "/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" 30
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/test_filters.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start "/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" 0
 .PHONY : CMakeFiles/test_filters.dir/rule
@@ -169,12 +173,12 @@ CMakeFiles/test_filters.dir/clean:
 CMakeFiles/test_filters_3d.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_filters_3d.dir/build.make CMakeFiles/test_filters_3d.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_filters_3d.dir/build.make CMakeFiles/test_filters_3d.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81 "Built target test_filters_3d"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90 "Built target test_filters_3d"
 .PHONY : CMakeFiles/test_filters_3d.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/test_filters_3d.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start "/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" 20
+	$(CMAKE_COMMAND) -E cmake_progress_start "/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" 22
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/test_filters_3d.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start "/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" 0
 .PHONY : CMakeFiles/test_filters_3d.dir/rule
@@ -195,7 +199,7 @@ CMakeFiles/test_filters_3d.dir/clean:
 CMakeFiles/test_image_basic.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_image_basic.dir/build.make CMakeFiles/test_image_basic.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_image_basic.dir/build.make CMakeFiles/test_image_basic.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=82,83,84,85 "Built target test_image_basic"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=94,95,96,97 "Built target test_image_basic"
 .PHONY : CMakeFiles/test_image_basic.dir/all
 
 # Build rule for subdir invocation for target.
@@ -221,7 +225,7 @@ CMakeFiles/test_image_basic.dir/clean:
 CMakeFiles/test_cli_greyscale.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cli_greyscale.dir/build.make CMakeFiles/test_cli_greyscale.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cli_greyscale.dir/build.make CMakeFiles/test_cli_greyscale.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=29,30,31,32 "Built target test_cli_greyscale"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=31,32,33,34 "Built target test_cli_greyscale"
 .PHONY : CMakeFiles/test_cli_greyscale.dir/all
 
 # Build rule for subdir invocation for target.
@@ -239,6 +243,58 @@ test_cli_greyscale: CMakeFiles/test_cli_greyscale.dir/rule
 CMakeFiles/test_cli_greyscale.dir/clean:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cli_greyscale.dir/build.make CMakeFiles/test_cli_greyscale.dir/clean
 .PHONY : CMakeFiles/test_cli_greyscale.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/test_cli_projection.dir
+
+# All Build rule for target.
+CMakeFiles/test_cli_projection.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cli_projection.dir/build.make CMakeFiles/test_cli_projection.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cli_projection.dir/build.make CMakeFiles/test_cli_projection.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=35,36,37,38 "Built target test_cli_projection"
+.PHONY : CMakeFiles/test_cli_projection.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/test_cli_projection.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start "/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" 4
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/test_cli_projection.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start "/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" 0
+.PHONY : CMakeFiles/test_cli_projection.dir/rule
+
+# Convenience name for target.
+test_cli_projection: CMakeFiles/test_cli_projection.dir/rule
+.PHONY : test_cli_projection
+
+# clean rule for target.
+CMakeFiles/test_cli_projection.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cli_projection.dir/build.make CMakeFiles/test_cli_projection.dir/clean
+.PHONY : CMakeFiles/test_cli_projection.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/test_hist_median.dir
+
+# All Build rule for target.
+CMakeFiles/test_hist_median.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_hist_median.dir/build.make CMakeFiles/test_hist_median.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_hist_median.dir/build.make CMakeFiles/test_hist_median.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=91,92,93 "Built target test_hist_median"
+.PHONY : CMakeFiles/test_hist_median.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/test_hist_median.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start "/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" 3
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/test_hist_median.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start "/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" 0
+.PHONY : CMakeFiles/test_hist_median.dir/rule
+
+# Convenience name for target.
+test_hist_median: CMakeFiles/test_hist_median.dir/rule
+.PHONY : test_hist_median
+
+# clean rule for target.
+CMakeFiles/test_hist_median.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_hist_median.dir/build.make CMakeFiles/test_hist_median.dir/clean
+.PHONY : CMakeFiles/test_hist_median.dir/clean
 
 #=============================================================================
 # Target rules for target CMakeFiles/Experimental.dir

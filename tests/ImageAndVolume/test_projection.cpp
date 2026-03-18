@@ -1,4 +1,5 @@
 #include "Projection/projections/AIPProjection.h"
+#include "Projection/projections/MedianAIPProjection.h"
 #include "Projection/projections/MIPProjection.h"
 #include "Projection/projections/MinIPProjection.h"
 #include "Volume/Volume.h"
@@ -31,6 +32,35 @@ Volume makeTestVolume() {
     img3.at(1, 1, 0) = 25;
 
     return Volume({img1, img2, img3});
+}
+
+Volume makeMedianContrastVolume() {
+    Image img1(2, 2, 1);
+    Image img2(2, 2, 1);
+    Image img3(2, 2, 1);
+    Image img4(2, 2, 1);
+
+    img1.at(0, 0, 0) = 0;
+    img1.at(1, 0, 0) = 10;
+    img1.at(0, 1, 0) = 255;
+    img1.at(1, 1, 0) = 0;
+
+    img2.at(0, 0, 0) = 0;
+    img2.at(1, 0, 0) = 20;
+    img2.at(0, 1, 0) = 0;
+    img2.at(1, 1, 0) = 255;
+
+    img3.at(0, 0, 0) = 20;
+    img3.at(1, 0, 0) = 30;
+    img3.at(0, 1, 0) = 0;
+    img3.at(1, 1, 0) = 255;
+
+    img4.at(0, 0, 0) = 255;
+    img4.at(1, 0, 0) = 40;
+    img4.at(0, 1, 0) = 0;
+    img4.at(1, 1, 0) = 255;
+
+    return Volume({img1, img2, img3, img4});
 }
 
 }  // namespace
@@ -108,7 +138,47 @@ void testProjectionSlab() {
 }
 
 // -----------------------------------------------------------------------------
-// Test 5: invalid slab should throw
+// Test 5: median intensity projection over the whole volume
+// -----------------------------------------------------------------------------
+void testMedianAIPWholeVolume() {
+    Volume volume = makeMedianContrastVolume();
+    MedianAIPProjection projection;
+
+    Image output = projection.apply(volume);
+
+    assert(output.width() == 2);
+    assert(output.height() == 2);
+    assert(output.channels() == 1);
+
+    assert(output.at(0, 0, 0) == 10);
+    assert(output.at(1, 0, 0) == 25);
+    assert(output.at(0, 1, 0) == 0);
+    assert(output.at(1, 1, 0) == 255);
+}
+
+// -----------------------------------------------------------------------------
+// Test 6: median projection over a slab only
+// -----------------------------------------------------------------------------
+void testMedianAIPSlab() {
+    Volume volume = makeMedianContrastVolume();
+    MedianAIPProjection medianProjection(1, 3);
+
+    Image medianOutput = medianProjection.apply(volume);
+
+    assert(medianOutput.at(0, 0, 0) == 20);
+    assert(medianOutput.at(1, 0, 0) == 30);
+    assert(medianOutput.at(0, 1, 0) == 0);
+    assert(medianOutput.at(1, 1, 0) == 255);
+
+    AIPProjection meanProjection(1, 3);
+    Image meanOutput = meanProjection.apply(volume);
+
+    assert(meanOutput.at(0, 0, 0) == 91);
+    assert(meanOutput.at(0, 0, 0) != medianOutput.at(0, 0, 0));
+}
+
+// -----------------------------------------------------------------------------
+// Test 7: invalid slab should throw
 // -----------------------------------------------------------------------------
 void testInvalidSlabThrows() {
     Volume volume = makeTestVolume();
@@ -127,7 +197,7 @@ void testInvalidSlabThrows() {
 }
 
 // -----------------------------------------------------------------------------
-// Test 6: empty volume should throw
+// Test 8: empty volume should throw
 // -----------------------------------------------------------------------------
 void testEmptyVolumeThrows() {
     Volume volume;
@@ -162,6 +232,12 @@ int testProjection() {
 
     testProjectionSlab();
     std::cout << "  [OK] slab projection" << std::endl;
+
+    testMedianAIPWholeVolume();
+    std::cout << "  [OK] median AIP whole volume" << std::endl;
+
+    testMedianAIPSlab();
+    std::cout << "  [OK] median AIP slab" << std::endl;
 
     testInvalidSlabThrows();
     std::cout << "  [OK] invalid slab exception" << std::endl;

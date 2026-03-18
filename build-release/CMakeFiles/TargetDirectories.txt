@@ -3,6 +3,8 @@
 /home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles/test_filters_3d.dir
 /home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles/test_image_basic.dir
 /home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles/test_cli_greyscale.dir
+/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles/test_cli_projection.dir
+/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles/test_hist_median.dir
 /home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles/Experimental.dir
 /home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles/Nightly.dir
 /home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles/Continuous.dir

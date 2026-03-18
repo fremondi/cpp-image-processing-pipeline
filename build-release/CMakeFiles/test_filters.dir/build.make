@@ -293,10 +293,24 @@ CMakeFiles/test_filters.dir/src/Utils/Median.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/test_filters.dir/src/Utils/Median.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/cd1725/group project C/advanced-programming-group-euler/src/Utils/Median.cpp" -o CMakeFiles/test_filters.dir/src/Utils/Median.cpp.s
 
+CMakeFiles/test_filters.dir/src/Utils/hist_median.cpp.o: CMakeFiles/test_filters.dir/flags.make
+CMakeFiles/test_filters.dir/src/Utils/hist_median.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/src/Utils/hist_median.cpp
+CMakeFiles/test_filters.dir/src/Utils/hist_median.cpp.o: CMakeFiles/test_filters.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_17) "Building CXX object CMakeFiles/test_filters.dir/src/Utils/hist_median.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_filters.dir/src/Utils/hist_median.cpp.o -MF CMakeFiles/test_filters.dir/src/Utils/hist_median.cpp.o.d -o CMakeFiles/test_filters.dir/src/Utils/hist_median.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/src/Utils/hist_median.cpp"
+
+CMakeFiles/test_filters.dir/src/Utils/hist_median.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/test_filters.dir/src/Utils/hist_median.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/cd1725/group project C/advanced-programming-group-euler/src/Utils/hist_median.cpp" > CMakeFiles/test_filters.dir/src/Utils/hist_median.cpp.i
+
+CMakeFiles/test_filters.dir/src/Utils/hist_median.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/test_filters.dir/src/Utils/hist_median.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/cd1725/group project C/advanced-programming-group-euler/src/Utils/hist_median.cpp" -o CMakeFiles/test_filters.dir/src/Utils/hist_median.cpp.s
+
 CMakeFiles/test_filters.dir/src/Utils/Kernel.cpp.o: CMakeFiles/test_filters.dir/flags.make
 CMakeFiles/test_filters.dir/src/Utils/Kernel.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/src/Utils/Kernel.cpp
 CMakeFiles/test_filters.dir/src/Utils/Kernel.cpp.o: CMakeFiles/test_filters.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_17) "Building CXX object CMakeFiles/test_filters.dir/src/Utils/Kernel.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_18) "Building CXX object CMakeFiles/test_filters.dir/src/Utils/Kernel.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_filters.dir/src/Utils/Kernel.cpp.o -MF CMakeFiles/test_filters.dir/src/Utils/Kernel.cpp.o.d -o CMakeFiles/test_filters.dir/src/Utils/Kernel.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/src/Utils/Kernel.cpp"
 
 CMakeFiles/test_filters.dir/src/Utils/Kernel.cpp.i: cmake_force
@@ -310,7 +324,7 @@ CMakeFiles/test_filters.dir/src/Utils/Kernel.cpp.s: cmake_force
 CMakeFiles/test_filters.dir/src/Utils/HSV.cpp.o: CMakeFiles/test_filters.dir/flags.make
 CMakeFiles/test_filters.dir/src/Utils/HSV.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/src/Utils/HSV.cpp
 CMakeFiles/test_filters.dir/src/Utils/HSV.cpp.o: CMakeFiles/test_filters.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_18) "Building CXX object CMakeFiles/test_filters.dir/src/Utils/HSV.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_19) "Building CXX object CMakeFiles/test_filters.dir/src/Utils/HSV.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_filters.dir/src/Utils/HSV.cpp.o -MF CMakeFiles/test_filters.dir/src/Utils/HSV.cpp.o.d -o CMakeFiles/test_filters.dir/src/Utils/HSV.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/src/Utils/HSV.cpp"
 
 CMakeFiles/test_filters.dir/src/Utils/HSV.cpp.i: cmake_force
@@ -324,7 +338,7 @@ CMakeFiles/test_filters.dir/src/Utils/HSV.cpp.s: cmake_force
 CMakeFiles/test_filters.dir/src/Volume/Volume.cpp.o: CMakeFiles/test_filters.dir/flags.make
 CMakeFiles/test_filters.dir/src/Volume/Volume.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/src/Volume/Volume.cpp
 CMakeFiles/test_filters.dir/src/Volume/Volume.cpp.o: CMakeFiles/test_filters.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_19) "Building CXX object CMakeFiles/test_filters.dir/src/Volume/Volume.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_20) "Building CXX object CMakeFiles/test_filters.dir/src/Volume/Volume.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_filters.dir/src/Volume/Volume.cpp.o -MF CMakeFiles/test_filters.dir/src/Volume/Volume.cpp.o.d -o CMakeFiles/test_filters.dir/src/Volume/Volume.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/src/Volume/Volume.cpp"
 
 CMakeFiles/test_filters.dir/src/Volume/Volume.cpp.i: cmake_force
@@ -338,7 +352,7 @@ CMakeFiles/test_filters.dir/src/Volume/Volume.cpp.s: cmake_force
 CMakeFiles/test_filters.dir/tests/Filters/test_filters_main.cpp.o: CMakeFiles/test_filters.dir/flags.make
 CMakeFiles/test_filters.dir/tests/Filters/test_filters_main.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/tests/Filters/test_filters_main.cpp
 CMakeFiles/test_filters.dir/tests/Filters/test_filters_main.cpp.o: CMakeFiles/test_filters.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_20) "Building CXX object CMakeFiles/test_filters.dir/tests/Filters/test_filters_main.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_21) "Building CXX object CMakeFiles/test_filters.dir/tests/Filters/test_filters_main.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_filters.dir/tests/Filters/test_filters_main.cpp.o -MF CMakeFiles/test_filters.dir/tests/Filters/test_filters_main.cpp.o.d -o CMakeFiles/test_filters.dir/tests/Filters/test_filters_main.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/tests/Filters/test_filters_main.cpp"
 
 CMakeFiles/test_filters.dir/tests/Filters/test_filters_main.cpp.i: cmake_force
@@ -352,7 +366,7 @@ CMakeFiles/test_filters.dir/tests/Filters/test_filters_main.cpp.s: cmake_force
 CMakeFiles/test_filters.dir/tests/Filters/test_blur.cpp.o: CMakeFiles/test_filters.dir/flags.make
 CMakeFiles/test_filters.dir/tests/Filters/test_blur.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/tests/Filters/test_blur.cpp
 CMakeFiles/test_filters.dir/tests/Filters/test_blur.cpp.o: CMakeFiles/test_filters.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_21) "Building CXX object CMakeFiles/test_filters.dir/tests/Filters/test_blur.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_22) "Building CXX object CMakeFiles/test_filters.dir/tests/Filters/test_blur.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_filters.dir/tests/Filters/test_blur.cpp.o -MF CMakeFiles/test_filters.dir/tests/Filters/test_blur.cpp.o.d -o CMakeFiles/test_filters.dir/tests/Filters/test_blur.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/tests/Filters/test_blur.cpp"
 
 CMakeFiles/test_filters.dir/tests/Filters/test_blur.cpp.i: cmake_force
@@ -366,7 +380,7 @@ CMakeFiles/test_filters.dir/tests/Filters/test_blur.cpp.s: cmake_force
 CMakeFiles/test_filters.dir/tests/Filters/test_brightness.cpp.o: CMakeFiles/test_filters.dir/flags.make
 CMakeFiles/test_filters.dir/tests/Filters/test_brightness.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/tests/Filters/test_brightness.cpp
 CMakeFiles/test_filters.dir/tests/Filters/test_brightness.cpp.o: CMakeFiles/test_filters.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_22) "Building CXX object CMakeFiles/test_filters.dir/tests/Filters/test_brightness.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_23) "Building CXX object CMakeFiles/test_filters.dir/tests/Filters/test_brightness.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_filters.dir/tests/Filters/test_brightness.cpp.o -MF CMakeFiles/test_filters.dir/tests/Filters/test_brightness.cpp.o.d -o CMakeFiles/test_filters.dir/tests/Filters/test_brightness.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/tests/Filters/test_brightness.cpp"
 
 CMakeFiles/test_filters.dir/tests/Filters/test_brightness.cpp.i: cmake_force
@@ -380,7 +394,7 @@ CMakeFiles/test_filters.dir/tests/Filters/test_brightness.cpp.s: cmake_force
 CMakeFiles/test_filters.dir/tests/Filters/test_edge.cpp.o: CMakeFiles/test_filters.dir/flags.make
 CMakeFiles/test_filters.dir/tests/Filters/test_edge.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/tests/Filters/test_edge.cpp
 CMakeFiles/test_filters.dir/tests/Filters/test_edge.cpp.o: CMakeFiles/test_filters.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_23) "Building CXX object CMakeFiles/test_filters.dir/tests/Filters/test_edge.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_24) "Building CXX object CMakeFiles/test_filters.dir/tests/Filters/test_edge.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_filters.dir/tests/Filters/test_edge.cpp.o -MF CMakeFiles/test_filters.dir/tests/Filters/test_edge.cpp.o.d -o CMakeFiles/test_filters.dir/tests/Filters/test_edge.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/tests/Filters/test_edge.cpp"
 
 CMakeFiles/test_filters.dir/tests/Filters/test_edge.cpp.i: cmake_force
@@ -394,7 +408,7 @@ CMakeFiles/test_filters.dir/tests/Filters/test_edge.cpp.s: cmake_force
 CMakeFiles/test_filters.dir/tests/Filters/test_emboss.cpp.o: CMakeFiles/test_filters.dir/flags.make
 CMakeFiles/test_filters.dir/tests/Filters/test_emboss.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/tests/Filters/test_emboss.cpp
 CMakeFiles/test_filters.dir/tests/Filters/test_emboss.cpp.o: CMakeFiles/test_filters.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_24) "Building CXX object CMakeFiles/test_filters.dir/tests/Filters/test_emboss.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_25) "Building CXX object CMakeFiles/test_filters.dir/tests/Filters/test_emboss.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_filters.dir/tests/Filters/test_emboss.cpp.o -MF CMakeFiles/test_filters.dir/tests/Filters/test_emboss.cpp.o.d -o CMakeFiles/test_filters.dir/tests/Filters/test_emboss.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/tests/Filters/test_emboss.cpp"
 
 CMakeFiles/test_filters.dir/tests/Filters/test_emboss.cpp.i: cmake_force
@@ -408,7 +422,7 @@ CMakeFiles/test_filters.dir/tests/Filters/test_emboss.cpp.s: cmake_force
 CMakeFiles/test_filters.dir/tests/Filters/test_filter_threshold.cpp.o: CMakeFiles/test_filters.dir/flags.make
 CMakeFiles/test_filters.dir/tests/Filters/test_filter_threshold.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/tests/Filters/test_filter_threshold.cpp
 CMakeFiles/test_filters.dir/tests/Filters/test_filter_threshold.cpp.o: CMakeFiles/test_filters.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_25) "Building CXX object CMakeFiles/test_filters.dir/tests/Filters/test_filter_threshold.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_26) "Building CXX object CMakeFiles/test_filters.dir/tests/Filters/test_filter_threshold.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_filters.dir/tests/Filters/test_filter_threshold.cpp.o -MF CMakeFiles/test_filters.dir/tests/Filters/test_filter_threshold.cpp.o.d -o CMakeFiles/test_filters.dir/tests/Filters/test_filter_threshold.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/tests/Filters/test_filter_threshold.cpp"
 
 CMakeFiles/test_filters.dir/tests/Filters/test_filter_threshold.cpp.i: cmake_force
@@ -422,7 +436,7 @@ CMakeFiles/test_filters.dir/tests/Filters/test_filter_threshold.cpp.s: cmake_for
 CMakeFiles/test_filters.dir/tests/Filters/test_histogram.cpp.o: CMakeFiles/test_filters.dir/flags.make
 CMakeFiles/test_filters.dir/tests/Filters/test_histogram.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/tests/Filters/test_histogram.cpp
 CMakeFiles/test_filters.dir/tests/Filters/test_histogram.cpp.o: CMakeFiles/test_filters.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_26) "Building CXX object CMakeFiles/test_filters.dir/tests/Filters/test_histogram.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_27) "Building CXX object CMakeFiles/test_filters.dir/tests/Filters/test_histogram.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_filters.dir/tests/Filters/test_histogram.cpp.o -MF CMakeFiles/test_filters.dir/tests/Filters/test_histogram.cpp.o.d -o CMakeFiles/test_filters.dir/tests/Filters/test_histogram.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/tests/Filters/test_histogram.cpp"
 
 CMakeFiles/test_filters.dir/tests/Filters/test_histogram.cpp.i: cmake_force
@@ -436,7 +450,7 @@ CMakeFiles/test_filters.dir/tests/Filters/test_histogram.cpp.s: cmake_force
 CMakeFiles/test_filters.dir/tests/Filters/test_saltpepper.cpp.o: CMakeFiles/test_filters.dir/flags.make
 CMakeFiles/test_filters.dir/tests/Filters/test_saltpepper.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/tests/Filters/test_saltpepper.cpp
 CMakeFiles/test_filters.dir/tests/Filters/test_saltpepper.cpp.o: CMakeFiles/test_filters.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_27) "Building CXX object CMakeFiles/test_filters.dir/tests/Filters/test_saltpepper.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_28) "Building CXX object CMakeFiles/test_filters.dir/tests/Filters/test_saltpepper.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_filters.dir/tests/Filters/test_saltpepper.cpp.o -MF CMakeFiles/test_filters.dir/tests/Filters/test_saltpepper.cpp.o.d -o CMakeFiles/test_filters.dir/tests/Filters/test_saltpepper.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/tests/Filters/test_saltpepper.cpp"
 
 CMakeFiles/test_filters.dir/tests/Filters/test_saltpepper.cpp.i: cmake_force
@@ -450,7 +464,7 @@ CMakeFiles/test_filters.dir/tests/Filters/test_saltpepper.cpp.s: cmake_force
 CMakeFiles/test_filters.dir/tests/Filters/test_sharpen.cpp.o: CMakeFiles/test_filters.dir/flags.make
 CMakeFiles/test_filters.dir/tests/Filters/test_sharpen.cpp.o: /home/cd1725/group\ project\ C/advanced-programming-group-euler/tests/Filters/test_sharpen.cpp
 CMakeFiles/test_filters.dir/tests/Filters/test_sharpen.cpp.o: CMakeFiles/test_filters.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_28) "Building CXX object CMakeFiles/test_filters.dir/tests/Filters/test_sharpen.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_29) "Building CXX object CMakeFiles/test_filters.dir/tests/Filters/test_sharpen.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_filters.dir/tests/Filters/test_sharpen.cpp.o -MF CMakeFiles/test_filters.dir/tests/Filters/test_sharpen.cpp.o.d -o CMakeFiles/test_filters.dir/tests/Filters/test_sharpen.cpp.o -c "/home/cd1725/group project C/advanced-programming-group-euler/tests/Filters/test_sharpen.cpp"
 
 CMakeFiles/test_filters.dir/tests/Filters/test_sharpen.cpp.i: cmake_force
@@ -479,6 +493,7 @@ test_filters_OBJECTS = \
 "CMakeFiles/test_filters.dir/src/Filters/volume_filters/MedianBlur3D.cpp.o" \
 "CMakeFiles/test_filters.dir/src/Utils/Convolution.cpp.o" \
 "CMakeFiles/test_filters.dir/src/Utils/Median.cpp.o" \
+"CMakeFiles/test_filters.dir/src/Utils/hist_median.cpp.o" \
 "CMakeFiles/test_filters.dir/src/Utils/Kernel.cpp.o" \
 "CMakeFiles/test_filters.dir/src/Utils/HSV.cpp.o" \
 "CMakeFiles/test_filters.dir/src/Volume/Volume.cpp.o" \
@@ -511,6 +526,7 @@ test_filters: CMakeFiles/test_filters.dir/src/Filters/sharpening/SharpenFilter.c
 test_filters: CMakeFiles/test_filters.dir/src/Filters/volume_filters/MedianBlur3D.cpp.o
 test_filters: CMakeFiles/test_filters.dir/src/Utils/Convolution.cpp.o
 test_filters: CMakeFiles/test_filters.dir/src/Utils/Median.cpp.o
+test_filters: CMakeFiles/test_filters.dir/src/Utils/hist_median.cpp.o
 test_filters: CMakeFiles/test_filters.dir/src/Utils/Kernel.cpp.o
 test_filters: CMakeFiles/test_filters.dir/src/Utils/HSV.cpp.o
 test_filters: CMakeFiles/test_filters.dir/src/Volume/Volume.cpp.o
@@ -525,7 +541,7 @@ test_filters: CMakeFiles/test_filters.dir/tests/Filters/test_saltpepper.cpp.o
 test_filters: CMakeFiles/test_filters.dir/tests/Filters/test_sharpen.cpp.o
 test_filters: CMakeFiles/test_filters.dir/build.make
 test_filters: CMakeFiles/test_filters.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_29) "Linking CXX executable test_filters"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="/home/cd1725/group project C/advanced-programming-group-euler/build-release/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_30) "Linking CXX executable test_filters"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/test_filters.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

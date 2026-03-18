@@ -33,6 +33,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/test_filters.dir/src/Utils/Kernel.cpp.o.d"
   "CMakeFiles/test_filters.dir/src/Utils/Median.cpp.o"
   "CMakeFiles/test_filters.dir/src/Utils/Median.cpp.o.d"
+  "CMakeFiles/test_filters.dir/src/Utils/hist_median.cpp.o"
+  "CMakeFiles/test_filters.dir/src/Utils/hist_median.cpp.o.d"
   "CMakeFiles/test_filters.dir/src/Utils/stb_image_impl.cpp.o"
   "CMakeFiles/test_filters.dir/src/Utils/stb_image_impl.cpp.o.d"
   "CMakeFiles/test_filters.dir/src/Volume/Volume.cpp.o"
