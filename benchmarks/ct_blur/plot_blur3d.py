@@ -1,0 +1,201 @@
+#!/usr/bin/env python3
+
+import csv
+import math
+import pathlib
+import sys
+
+
+WIDTH = 960
+HEIGHT = 640
+MARGIN_LEFT = 100
+MARGIN_RIGHT = 40
+MARGIN_TOP = 50
+MARGIN_BOTTOM = 90
+
+
+def read_rows(path: pathlib.Path):
+    with path.open(newline="", encoding="utf-8") as handle:
+        reader = csv.DictReader(handle)
+        rows = []
+
+        for row in reader:
+            rows.append(
+                {
+                    "edge_length": float(row["edge_length"]),
+                    "total_voxels": float(row["total_voxels"]),
+                    "gaussian_seconds": float(row["gaussian_seconds"]),
+                    "median_seconds": float(row["median_seconds"]),
+                }
+            )
+
+    if not rows:
+        raise ValueError("CSV contained no data rows.")
+
+    return rows
+
+
+def svg_escape(text: str) -> str:
+    return (
+        text.replace("&", "&amp;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+        .replace('"', "&quot;")
+    )
+
+
+def scale_log(value: float, low: float, high: float, span: float) -> float:
+    return (math.log10(value) - math.log10(low)) / (math.log10(high) - math.log10(low)) * span
+
+
+def build_ticks(low: float, high: float):
+    start_power = math.floor(math.log10(low))
+    end_power = math.ceil(math.log10(high))
+    ticks = []
+
+    for power in range(start_power, end_power + 1):
+        base = 10 ** power
+        for multiplier in (1, 2, 5):
+            value = multiplier * base
+            if low <= value <= high:
+                ticks.append(value)
+
+    return sorted(set(ticks))
+
+
+def format_tick(value: float) -> str:
+    if value >= 1 and value.is_integer():
+        return str(int(value))
+    if value >= 1:
+        return f"{value:g}"
+    return f"{value:.3g}"
+
+
+def points(rows, field, x_min, x_max, y_min, y_max):
+    plot_width = WIDTH - MARGIN_LEFT - MARGIN_RIGHT
+    plot_height = HEIGHT - MARGIN_TOP - MARGIN_BOTTOM
+    result = []
+
+    for row in rows:
+        x = MARGIN_LEFT + scale_log(row["edge_length"], x_min, x_max, plot_width)
+        y = HEIGHT - MARGIN_BOTTOM - scale_log(row[field], y_min, y_max, plot_height)
+        result.append((x, y, row))
+
+    return result
+
+
+def polyline(point_rows, color: str):
+    pairs = " ".join(f"{x:.2f},{y:.2f}" for x, y, _ in point_rows)
+    return (
+        f'<polyline fill="none" stroke="{color}" stroke-width="3" '
+        f'stroke-linejoin="round" stroke-linecap="round" points="{pairs}" />'
+    )
+
+
+def circles(point_rows, color: str, label: str, field: str):
+    items = []
+
+    for x, y, row in point_rows:
+        tooltip = (
+            f"{label}: edge={int(row['edge_length'])}, voxels={int(row['total_voxels'])}, "
+            f"time={row[field]:.6f}s"
+        )
+        items.append(
+            f'<circle cx="{x:.2f}" cy="{y:.2f}" r="5" fill="{color}">'
+            f"<title>{svg_escape(tooltip)}</title></circle>"
+        )
+
+    return "\n".join(items)
+
+
+def main():
+    if len(sys.argv) != 3:
+        print("Usage: plot_blur3d.py input.csv output.svg", file=sys.stderr)
+        sys.exit(1)
+
+    input_path = pathlib.Path(sys.argv[1])
+    output_path = pathlib.Path(sys.argv[2])
+    rows = read_rows(input_path)
+
+    x_min = min(row["edge_length"] for row in rows)
+    x_max = max(row["edge_length"] for row in rows)
+    y_min = min(min(row["gaussian_seconds"], row["median_seconds"]) for row in rows)
+    y_max = max(max(row["gaussian_seconds"], row["median_seconds"]) for row in rows)
+
+    x_ticks = build_ticks(x_min, x_max)
+    y_ticks = build_ticks(y_min, y_max)
+    gaussian_points = points(rows, "gaussian_seconds", x_min, x_max, y_min, y_max)
+    median_points = points(rows, "median_seconds", x_min, x_max, y_min, y_max)
+
+    plot_width = WIDTH - MARGIN_LEFT - MARGIN_RIGHT
+    plot_height = HEIGHT - MARGIN_TOP - MARGIN_BOTTOM
+    bottom = HEIGHT - MARGIN_BOTTOM
+    right = WIDTH - MARGIN_RIGHT
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+
+    with output_path.open("w", encoding="utf-8") as handle:
+        handle.write(
+            f"""<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}">
+<rect width="100%" height="100%" fill="#fffaf3" />
+<rect x="{MARGIN_LEFT}" y="{MARGIN_TOP}" width="{plot_width}" height="{plot_height}" fill="#fffdf8" stroke="#d8ccb8" />
+<text x="{WIDTH / 2:.1f}" y="28" text-anchor="middle" font-size="24" font-family="sans-serif" fill="#2f2419">3D Blur Runtime Scaling on CT Cubes</text>
+<text x="{WIDTH / 2:.1f}" y="{HEIGHT - 24}" text-anchor="middle" font-size="18" font-family="sans-serif" fill="#2f2419">Cube edge length from CT scan (log scale)</text>
+<text x="26" y="{HEIGHT / 2:.1f}" text-anchor="middle" font-size="18" font-family="sans-serif" fill="#2f2419" transform="rotate(-90 26 {HEIGHT / 2:.1f})">Time in seconds (log scale)</text>
+"""
+        )
+
+        for tick in x_ticks:
+            x = MARGIN_LEFT + scale_log(tick, x_min, x_max, plot_width)
+            handle.write(
+                f'<line x1="{x:.2f}" y1="{MARGIN_TOP}" x2="{x:.2f}" y2="{bottom}" stroke="#ece2d2" />\n'
+            )
+            handle.write(
+                f'<text x="{x:.2f}" y="{bottom + 24}" text-anchor="middle" font-size="14" font-family="sans-serif" fill="#584b3b">{format_tick(tick)}</text>\n'
+            )
+
+        for tick in y_ticks:
+            y = bottom - scale_log(tick, y_min, y_max, plot_height)
+            handle.write(
+                f'<line x1="{MARGIN_LEFT}" y1="{y:.2f}" x2="{right}" y2="{y:.2f}" stroke="#ece2d2" />\n'
+            )
+            handle.write(
+                f'<text x="{MARGIN_LEFT - 12}" y="{y + 5:.2f}" text-anchor="end" font-size="14" font-family="sans-serif" fill="#584b3b">{format_tick(tick)}</text>\n'
+            )
+
+        handle.write(
+            f'<line x1="{MARGIN_LEFT}" y1="{bottom}" x2="{right}" y2="{bottom}" stroke="#7d6a55" stroke-width="2" />\n'
+        )
+        handle.write(
+            f'<line x1="{MARGIN_LEFT}" y1="{MARGIN_TOP}" x2="{MARGIN_LEFT}" y2="{bottom}" stroke="#7d6a55" stroke-width="2" />\n'
+        )
+        handle.write(polyline(gaussian_points, "#006d77") + "\n")
+        handle.write(polyline(median_points, "#c04b32") + "\n")
+        handle.write(circles(gaussian_points, "#006d77", "Gaussian 3D blur", "gaussian_seconds") + "\n")
+        handle.write(circles(median_points, "#c04b32", "Median 3D blur", "median_seconds") + "\n")
+        handle.write(
+            f'<rect x="{WIDTH - 260}" y="58" width="210" height="62" rx="10" fill="#fffdf8" stroke="#d8ccb8" />\n'
+        )
+        handle.write(
+            f'<line x1="{WIDTH - 242}" y1="82" x2="{WIDTH - 192}" y2="82" stroke="#006d77" stroke-width="3" />\n'
+        )
+        handle.write(
+            f'<circle cx="{WIDTH - 217}" cy="82" r="5" fill="#006d77" />\n'
+        )
+        handle.write(
+            f'<text x="{WIDTH - 180}" y="87" font-size="16" font-family="sans-serif" fill="#2f2419">Gaussian 3D blur</text>\n'
+        )
+        handle.write(
+            f'<line x1="{WIDTH - 242}" y1="106" x2="{WIDTH - 192}" y2="106" stroke="#c04b32" stroke-width="3" />\n'
+        )
+        handle.write(
+            f'<circle cx="{WIDTH - 217}" cy="106" r="5" fill="#c04b32" />\n'
+        )
+        handle.write(
+            f'<text x="{WIDTH - 180}" y="111" font-size="16" font-family="sans-serif" fill="#2f2419">Median 3D blur</text>\n'
+        )
+        handle.write("</svg>\n")
+
+
+if __name__ == "__main__":
+    main()
