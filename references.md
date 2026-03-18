@@ -53,3 +53,10 @@ it easily.
   - Link: https://docs.github.com/en/get-started/writing-on-github
   - Used for: Root project Markdown docs structure and formatting in files such as `README.md`, `contributing.md`, and `references.md`
   - Accessed: 2026-03-17
+
+## Tooling acknowledgement
+
+- OpenAI Codex
+  - Link: https://openai.com/codex/
+  - Used for: AI-assisted drafting and editing support while preparing project documentation updates
+  - Accessed: 2026-03-18
