@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/test_cli_greyscale.dir/tests/CommandLine/test_cli_greyscale.cpp.o CMakeFiles/test_cli_greyscale.dir/src/Image/Image.cpp.o CMakeFiles/test_cli_greyscale.dir/src/Utils/stb_image_impl.cpp.o -o test_cli_greyscale 
