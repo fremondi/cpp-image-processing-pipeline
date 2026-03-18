@@ -14,6 +14,8 @@ int clampIndex(int value, int low, int high) {
     return std::max(low, std::min(value, high));
 }
 
+// A 2D Gaussian is separable, so a normalized 1D kernel can be reused for
+// both passes instead of materializing a full k x k matrix.
 std::vector<float> buildKernel1D(int kernelSize, float stdev) {
     const int radius = kernelSize / 2;
     const float twoSigmaSquared = 2.0f * stdev * stdev;
@@ -66,6 +68,8 @@ void GaussianBlurFilter::apply(Image& image) {
     const std::vector<float> kernel = buildKernel1D(kernelSize(), stdev_);
 
     const unsigned char* src = image.data();
+    // Keep the horizontal pass in floating point so we round only once after
+    // the final vertical pass, matching the full 2D convolution more closely.
     std::vector<float> horizontalPass(
         static_cast<std::size_t>(width) * height * channels,
         0.0f
@@ -93,6 +97,8 @@ void GaussianBlurFilter::apply(Image& image) {
 
     unsigned char* dst = image.data();
 
+    // The second 1D pass completes the separable blur and writes the final
+    // clamped image values back into the original image buffer.
     for (int y = 0; y < height; ++y) {
         for (int x = 0; x < width; ++x) {
             const int pixelBase = (y * width + x) * channels;
