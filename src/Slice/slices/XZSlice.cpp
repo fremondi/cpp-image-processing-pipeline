@@ -1,6 +1,7 @@
 #include "XZSlice.h"
 #include "../../Volume/Volume.h"
 
+#include <cstring>
 #include <stdexcept>
 #include <string>
 
@@ -31,13 +32,13 @@ Image XZSlice::compute(const Volume& volume) const {
     for (int row = 0; row < d; ++row) {
         // z increases upward in the output image, so the top row (row=0)
         // corresponds to the highest z-slice (z = depth-1).
-        const int z_idx       = d - 1 - row;
-        const Image& sliceImg = volume.slice(z_idx);
-        for (int col = 0; col < w; ++col) {
-            for (int c = 0; c < ch; ++c) {
-                output.at(col, row, c) = sliceImg.at(col, y_idx, c);
-            }
-        }
+        const int z_idx = d - 1 - row;
+
+        // The pixels at fixed y_idx across all x form a contiguous block of
+        // w*ch bytes in the row-major buffer, so a single memcpy suffices.
+        const unsigned char* src = volume.slice(z_idx).data() + y_idx * w * ch;
+        unsigned char*       dst = output.data() + row * w * ch;
+        std::memcpy(dst, src, static_cast<std::size_t>(w * ch));
     }
     return output;
 }
