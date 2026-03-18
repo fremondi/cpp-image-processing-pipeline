@@ -116,8 +116,8 @@ add_executable(test_cli_greyscale
     src/Utils/stb_image_impl.cpp
 )
 
-add_executable(test_median_compare
-    tests/test_median_compare.cpp
+add_executable(test_hist_median
+    tests/Utils/test_hist_median.cpp
     src/Utils/hist_median.cpp
 )
 
@@ -135,7 +135,7 @@ add_test(
 add_test(NAME ImageTests COMMAND test_image_basic)
 add_test(NAME 2DFilterTests COMMAND test_filters)
 add_test(NAME 3DFilterTests COMMAND test_filters_3d)
-add_test(NAME MedianCompareTests COMMAND test_median_compare)
+add_test(NAME HistogramMedianTests COMMAND test_hist_median)
 
 # Provided tests
 include(${CMAKE_SOURCE_DIR}/cmdtests.cmake)
