@@ -34,6 +34,7 @@ void Convolution::apply(
     const int width = image.width();
     const int height = image.height();
     const int channels = image.channels();
+    const int rowStride = width * channels;
 
     // Flatten the kernel once so the hot loop reads contiguous weights.
     std::vector<float> flatKernel;
@@ -47,9 +48,12 @@ void Convolution::apply(
 
     // Write results to a temporary image to avoid read/write conflicts
     Image result(width, height, channels);
+    const unsigned char* src = image.data();
+    unsigned char* dst = result.data();
 
     for (int y = 0; y < height; ++y) {
         for (int x = 0; x < width; ++x) {
+            const int dstBase = (y * width + x) * channels;
 
             for (int c = 0; c < channels; ++c) {
 
@@ -57,15 +61,14 @@ void Convolution::apply(
 
                 // Apply convolution kernel
                 for (int ky = -offset; ky <= offset; ++ky) {
+                    const int sampleY = std::clamp(y + ky, 0, height - 1);
+                    const int kernelRow = (ky + offset) * kWidth;
+                    const int srcRowBase = sampleY * rowStride;
                     for (int kx = -offset; kx <= offset; ++kx) {
-
-                        float pixelValue =
-                            static_cast<float>(image.getExtended(x + kx, y + ky, c));
-
-                        float weight =
-                            flatKernel[(ky + offset) * kWidth + (kx + offset)];
-
-                        sum += pixelValue * weight;
+                        const int sampleX = std::clamp(x + kx, 0, width - 1);
+                        const int srcIndex = srcRowBase + sampleX * channels + c;
+                        const float weight = flatKernel[kernelRow + (kx + offset)];
+                        sum += static_cast<float>(src[srcIndex]) * weight;
                     }
                 }
 
@@ -76,8 +79,7 @@ void Convolution::apply(
 
                 value = std::clamp(value, 0, 255);
 
-                result.at(x, y, c) =
-                    static_cast<unsigned char>(value);
+                dst[dstBase + c] = static_cast<unsigned char>(value);
             }
         }
     }
