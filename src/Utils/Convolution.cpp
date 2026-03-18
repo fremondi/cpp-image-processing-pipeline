@@ -34,6 +34,7 @@ void Convolution::apply(
     const int width = image.width();
     const int height = image.height();
     const int channels = image.channels();
+    // Number of bytes between the start of adjacent rows in the interleaved buffer.
     const int rowStride = width * channels;
 
     // Flatten the kernel once so the hot loop reads contiguous weights.
@@ -46,16 +47,18 @@ void Convolution::apply(
         flatKernel.insert(flatKernel.end(), row.begin(), row.end());
     }
 
-    // Write results to a temporary image to avoid read/write conflicts
+    // Write into a separate image so every output pixel sees the original input.
     Image result(width, height, channels);
     const unsigned char* src = image.data();
     unsigned char* dst = result.data();
+    // Pixels outside this rectangle need edge-extension logic.
     const int interiorXStart = offset;
     const int interiorXEnd = width - offset;
     const int interiorYStart = offset;
     const int interiorYEnd = height - offset;
 
     auto convolveAt = [&](int x, int y, bool clampEdges) {
+        // Channels are interleaved, so one pixel occupies `channels` consecutive bytes.
         const int dstBase = (y * width + x) * channels;
 
         for (int c = 0; c < channels; ++c) {
@@ -63,6 +66,7 @@ void Convolution::apply(
             float sum = 0.0f;
 
             for (int ky = -offset; ky <= offset; ++ky) {
+                // Border pixels preserve extend-padding by clamping each sample.
                 const int sampleY = clampEdges
                     ? std::clamp(y + ky, 0, height - 1)
                     : (y + ky);
@@ -70,6 +74,7 @@ void Convolution::apply(
                 const int srcRowBase = sampleY * rowStride;
 
                 for (int kx = -offset; kx <= offset; ++kx) {
+                    // Interior pixels skip clamping because every sample is known in-bounds.
                     const int sampleX = clampEdges
                         ? std::clamp(x + kx, 0, width - 1)
                         : (x + kx);
@@ -91,6 +96,7 @@ void Convolution::apply(
         }
     };
 
+    // Process the border first, where extend-padding is required.
     for (int y = 0; y < height; ++y) {
         const bool isBorderRow = y < interiorYStart || y >= interiorYEnd;
         for (int x = 0; x < width; ++x) {
@@ -100,6 +106,7 @@ void Convolution::apply(
         }
     }
 
+    // The interior region never touches the image edge, so it can use the fast path.
     for (int y = interiorYStart; y < interiorYEnd; ++y) {
         for (int x = interiorXStart; x < interiorXEnd; ++x) {
             convolveAt(x, y, false);

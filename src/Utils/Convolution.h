@@ -22,7 +22,8 @@ public:
     /**
      * @brief Applies a 2D convolution kernel to the given image in-place.
      *
-     * Uses extend-padding boundary handling (Image::getExtended).
+     * Uses extend-padding boundary handling: out-of-range samples are clamped
+     * to the nearest valid edge pixel.
      * Each channel is processed independently.
      *
      * @param image The image to modify.
