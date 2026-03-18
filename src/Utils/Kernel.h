@@ -3,6 +3,14 @@
 
 #include <vector>
 
+/**
+ * @brief A utility class providing standard 3x3 convolution kernels.
+ *
+ * This class contains static methods that return pre-defined 2D matrices 
+ * (kernels) used for spatial image filtering. These kernels are passed into 
+ * a convolution function to achieve effects like sharpening, edge detection, 
+ * and directional embossing.
+ */
 class Kernel {
 public:
 

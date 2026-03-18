@@ -53,6 +53,16 @@ it easily.
   - Link: https://docs.github.com/en/get-started/writing-on-github
   - Used for: Root project Markdown docs structure and formatting in files such as `README.md`, `contributing.md`, and `references.md`
   - Accessed: 2026-03-17
+ 
+- Threshold/SaltPepper/MedianBlur3D test suites
+  - Link: `gemini.google.com`
+  - Used for: Brainstorming base and edge test cases, code implementation
+  - Accessed: 2026-03-17
+
+- Doxyfile
+  - Link: `gemini.google.com`
+  - Used for: Finetuning Doxygen configuration file to this project
+  - Accessed: 2026-03-18
 
 ## Tooling acknowledgement
 
