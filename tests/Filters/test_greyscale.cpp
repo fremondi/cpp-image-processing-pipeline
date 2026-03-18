@@ -9,7 +9,7 @@
 
     These tests check that:
     - RGB pixels are converted using the expected luminance formula
-    - the same greyscale value is written to R, G, and B
+    - RGB/RGBA inputs become single-channel greyscale images
     - 1-channel greyscale images are left unchanged
 */
 
@@ -35,10 +35,8 @@ void testGreyscaleRgbConversion() {
         0.0722f * 200.0f
     );
 
-    // After conversion, all three channels should match.
+    assert(img.channels() == 1);
     assert(img.at(0, 0, 0) == expected);
-    assert(img.at(0, 0, 1) == expected);
-    assert(img.at(0, 0, 2) == expected);
 }
 
 // -----------------------------------------------------------------------------
@@ -66,17 +64,37 @@ void testGreyscaleMultiplePixels() {
     const unsigned char expected1 =
         static_cast<unsigned char>(0.7152f * 255.0f);
 
+    assert(img.channels() == 1);
     assert(img.at(0, 0, 0) == expected0);
-    assert(img.at(0, 0, 1) == expected0);
-    assert(img.at(0, 0, 2) == expected0);
-
     assert(img.at(1, 0, 0) == expected1);
-    assert(img.at(1, 0, 1) == expected1);
-    assert(img.at(1, 0, 2) == expected1);
 }
 
 // -----------------------------------------------------------------------------
-// Test 3: greyscale images are unchanged
+// Test 3: RGBA input drops alpha and becomes single-channel greyscale
+// -----------------------------------------------------------------------------
+void testGreyscaleRgbaDropsAlpha() {
+    Image img(1, 1, 4);
+
+    img.at(0, 0, 0) = 20;
+    img.at(0, 0, 1) = 40;
+    img.at(0, 0, 2) = 80;
+    img.at(0, 0, 3) = 255;
+
+    GreyscaleFilter filter;
+    filter.apply(img);
+
+    const unsigned char expected = static_cast<unsigned char>(
+        0.2126f * 20.0f +
+        0.7152f * 40.0f +
+        0.0722f * 80.0f
+    );
+
+    assert(img.channels() == 1);
+    assert(img.at(0, 0, 0) == expected);
+}
+
+// -----------------------------------------------------------------------------
+// Test 4: greyscale images are unchanged
 // -----------------------------------------------------------------------------
 void testGreyscaleOnSingleChannelImage() {
     Image img(2, 2, 1);
@@ -97,9 +115,7 @@ void testGreyscaleOnSingleChannelImage() {
 }
 
 // -----------------------------------------------------------------------------
-// Main test runner
-// -----------------------------------------------------------------------------
-int main() {
+int runGreyscaleTests() {
     std::cout << "Running GreyscaleFilter tests..." << std::endl;
 
     testGreyscaleRgbConversion();
@@ -107,6 +123,9 @@ int main() {
 
     testGreyscaleMultiplePixels();
     std::cout << "  [OK] multiple pixel conversion" << std::endl;
+
+    testGreyscaleRgbaDropsAlpha();
+    std::cout << "  [OK] RGBA conversion drops alpha" << std::endl;
 
     testGreyscaleOnSingleChannelImage();
     std::cout << "  [OK] single-channel image unchanged" << std::endl;

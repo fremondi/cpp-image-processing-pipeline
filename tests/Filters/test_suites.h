@@ -2,6 +2,7 @@
 
 void runBlurTests();
 void runBrightnessTests();
+void runGreyscaleTests();
 void runEdgeDetectionTests();
 void runEmbossTests();
 void runThresholdTests();

@@ -14,8 +14,9 @@
  *
  * Design note:
  *  - This filter always produces a 1-channel output image.
- *  - That is different from GreyscaleFilter, which keeps a 3-channel image for
- *    general colour-correction workflows.
+ *  - GreyscaleFilter also produces a 1-channel image, but this helper keeps
+ *    its own luminance conversion path so edge detection does not need to
+ *    mutate the caller's image first.
  */
 class EdgeDetectionFilter : public Filter {
 public:
