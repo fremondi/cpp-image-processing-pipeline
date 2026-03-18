@@ -31,3 +31,13 @@ it easily.
   - Link: `./AdvProg_ProjectBriefing_2026.pdf`
   - Used for: Supporting project context and course guidance
   - Accessed: 2026-03-16
+
+- Threshold/SaltPepper/MedianBlur3D test suites
+  - Link: `gemini.google.com`
+  - Used for: Brainstorming base and edge test cases, code implementation
+  - Accessed: 2026-03-17
+
+- Doxyfile
+  - Link: `gemini.google.com`
+  - Used for: Finetuning Doxygen configuration file to this project
+  - Accessed: 2026-03-18
