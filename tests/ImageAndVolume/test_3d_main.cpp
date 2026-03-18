@@ -15,6 +15,7 @@ int main() {
         testMedianBlur3D();
         testXZSlice();
         testYZSlice();
+        testVolumeGaussianBlur();
         
         std::cout << "\n###########################################\n";
         std::cout << "    ALL TEST SUITES PASSED SUCCESSFULLY!\n";

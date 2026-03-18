@@ -11,6 +11,7 @@
 #include "Filters/Filter.h"
 #include "Filters/volume_filters/VolumeFilter.h"
 #include "Filters/volume_filters/MedianBlur3D.h"
+#include "Filters/volume_filters/VolumeGaussianBlurFilter.h"
 #include "Filters/colour_correction/ThresholdFilter.h"
 #include "Filters/colour_correction/SaltPepperNoise.h"
 #include "Filters/colour_correction/GreyscaleFilter.h"
@@ -181,6 +182,8 @@ int main(int argc, char* argv[]) {
                 if (is_volume) {
                     if (type == "Median") {
                         vol_blur = std::make_unique<MedianBlur3D>(size);
+                    } else if (type == "Gaussian") {
+                        vol_blur = std::make_unique<VolumeGaussianBlurFilter>(size, stdev);
                     } else {
                         std::cout << "Warning: Volume blur type '" << type << "' not yet implemented.\n";
                     }
