@@ -118,7 +118,6 @@ add_executable(test_cli_greyscale
 
 add_executable(test_median_compare
     tests/test_median_compare.cpp
-    src/Utils/Median.cpp
     src/Utils/hist_median.cpp
 )
 
