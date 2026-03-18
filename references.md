@@ -43,3 +43,8 @@ it easily.
   - Link: https://docs.opencv.org/4.x/d3/dc1/tutorial_basic_linear_transform.html
   - Used for: Brightness adjustment as a constant per-pixel offset with saturation/clamping to the valid 8-bit range
   - Accessed: 2026-03-17
+
+- Huang, T. S., Yang, G. J., and Tang, G. Y., "A Fast Two-Dimensional Median Filtering Algorithm"
+  - Link: https://doi.org/10.1109/TASSP.1979.1163188
+  - Used for: Background on histogram-based median selection for 8-bit neighbourhood values used by `hist_median`
+  - Accessed: 2026-03-17
