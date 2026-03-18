@@ -9,8 +9,8 @@
  *
  *      grey = 0.2126R + 0.7152G + 0.0722B
  *
- * The computed greyscale value replaces the R, G, and B channels so that
- * the image remains a 3-channel image. If the input image already has a
+ * The output is a single-channel greyscale image. RGBA inputs also lose the
+ * alpha channel to match the project brief. If the input image already has a
  * single channel (greyscale), the filter leaves it unchanged.
  *
  * This filter operates in-place on the provided Image object.

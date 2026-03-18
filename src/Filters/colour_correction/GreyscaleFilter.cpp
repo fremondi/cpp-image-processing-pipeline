@@ -9,8 +9,7 @@
 
         grey = 0.2126R + 0.7152G + 0.0722B
 
-    The resulting grey value replaces R, G, and B so that the
-    image remains a 3-channel image.
+    The output image stores a single greyscale channel.
 */
 unsigned char GreyscaleFilter::luminanceAt(const Image& image, int x, int y)
 {
@@ -43,13 +42,13 @@ void GreyscaleFilter::apply(Image& image)
         throw std::runtime_error("GreyscaleFilter requires at least 3 channels.");
     }
 
+    Image result(image.width(), image.height(), 1);
+
     for (int y = 0; y < image.height(); ++y) {
         for (int x = 0; x < image.width(); ++x) {
-            const unsigned char grey = luminanceAt(image, x, y);
-
-            image.at(x, y, 0) = grey;
-            image.at(x, y, 1) = grey;
-            image.at(x, y, 2) = grey;
+            result.at(x, y, 0) = luminanceAt(image, x, y);
         }
     }
+
+    image = std::move(result);
 }

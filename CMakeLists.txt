@@ -74,6 +74,7 @@ add_executable(test_filters
     tests/Filters/test_filters_main.cpp
     tests/Filters/test_blur.cpp
     tests/Filters/test_brightness.cpp
+    tests/Filters/test_greyscale.cpp
     tests/Filters/test_edge.cpp
     tests/Filters/test_emboss.cpp
     tests/Filters/test_filter_threshold.cpp

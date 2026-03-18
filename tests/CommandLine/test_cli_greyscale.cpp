@@ -22,18 +22,13 @@ void verifyGreyscaleOutput(const Image& input, const Image& output)
 {
     assert(output.width() == input.width());
     assert(output.height() == input.height());
-    assert(output.channels() >= 3);
+    assert(output.channels() == 1);
 
     bool foundConvertedPixel = false;
 
     for (int y = 0; y < output.height(); ++y) {
         for (int x = 0; x < output.width(); ++x) {
-            const unsigned char r = output.at(x, y, 0);
-            const unsigned char g = output.at(x, y, 1);
-            const unsigned char b = output.at(x, y, 2);
-
-            assert(r == g);
-            assert(g == b);
+            const unsigned char grey = output.at(x, y, 0);
 
             if (input.channels() >= 3) {
                 const unsigned char inputR = input.at(x, y, 0);
@@ -46,7 +41,7 @@ void verifyGreyscaleOutput(const Image& input, const Image& output)
                     0.0722f * inputB
                 );
 
-                assert(r == expected);
+                assert(grey == expected);
 
                 if (inputR != inputG || inputG != inputB) {
                     foundConvertedPixel = true;

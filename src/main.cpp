@@ -76,8 +76,8 @@ void runFilterExamples()
 
             grey = 0.2126R + 0.7152G + 0.0722B
 
-        The resulting value replaces the R, G and B channels so that
-        the output image remains a 3-channel image.
+        The resulting value is written to a new single-channel greyscale
+        image. Any alpha channel in the input is dropped.
     */
     greyscale.apply(gracehopperImg);
     /*
