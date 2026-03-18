@@ -1,4 +1,4 @@
-# CT Blur Benchmark
+# CT Blur Benchmark Usage
 
 This folder benchmarks the real `Scans/TestVolume` fixture rather than a synthetic volume.
 
