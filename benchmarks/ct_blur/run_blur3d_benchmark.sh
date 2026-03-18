@@ -6,7 +6,8 @@ BUILD_DIR="$ROOT_DIR/benchmarks/ct_blur/build"
 RESULT_DIR="$ROOT_DIR/benchmarks/ct_blur/results"
 BINARY="$BUILD_DIR/blur3d_benchmark"
 CSV_PATH="$RESULT_DIR/blur3d_runtime.csv"
-SVG_PATH="$RESULT_DIR/blur3d_runtime.svg"
+SVG_EDGE_PATH="$RESULT_DIR/blur3d_runtime_by_edge.svg"
+SVG_VOXELS_PATH="$RESULT_DIR/blur3d_runtime_by_voxels.svg"
 
 mkdir -p "$BUILD_DIR" "$RESULT_DIR"
 
@@ -26,7 +27,9 @@ g++ \
   -o "$BINARY"
 
 "$BINARY" "$@"
-python3 "$ROOT_DIR/benchmarks/ct_blur/plot_blur3d.py" "$CSV_PATH" "$SVG_PATH"
+python3 "$ROOT_DIR/benchmarks/ct_blur/plot_blur3d.py" "$CSV_PATH" "$SVG_EDGE_PATH"
+python3 "$ROOT_DIR/benchmarks/ct_blur/plot_blur3d.py" "$CSV_PATH" "$SVG_VOXELS_PATH" --x-field total_voxels
 
 printf 'CSV: %s\n' "$CSV_PATH"
-printf 'SVG: %s\n' "$SVG_PATH"
+printf 'SVG (edge): %s\n' "$SVG_EDGE_PATH"
+printf 'SVG (voxels): %s\n' "$SVG_VOXELS_PATH"

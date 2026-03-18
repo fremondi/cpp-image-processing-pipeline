@@ -13,6 +13,17 @@ MARGIN_RIGHT = 40
 MARGIN_TOP = 50
 MARGIN_BOTTOM = 90
 
+X_AXIS_OPTIONS = {
+    "edge_length": {
+        "title": "3D Blur Runtime Scaling on CT Cubes",
+        "label": "Cube edge length from CT scan (log scale)",
+    },
+    "total_voxels": {
+        "title": "3D Blur Runtime Scaling by CT Cube Volume",
+        "label": "Total voxels in centered CT crop (log scale)",
+    },
+}
+
 
 def read_rows(path: pathlib.Path):
     with path.open(newline="", encoding="utf-8") as handle:
@@ -71,14 +82,14 @@ def format_tick(value: float) -> str:
     return f"{value:.3g}"
 
 
-def points(rows, field, x_min, x_max, y_min, y_max):
+def points(rows, x_field, y_field, x_min, x_max, y_min, y_max):
     plot_width = WIDTH - MARGIN_LEFT - MARGIN_RIGHT
     plot_height = HEIGHT - MARGIN_TOP - MARGIN_BOTTOM
     result = []
 
     for row in rows:
-        x = MARGIN_LEFT + scale_log(row["edge_length"], x_min, x_max, plot_width)
-        y = HEIGHT - MARGIN_BOTTOM - scale_log(row[field], y_min, y_max, plot_height)
+        x = MARGIN_LEFT + scale_log(row[x_field], x_min, x_max, plot_width)
+        y = HEIGHT - MARGIN_BOTTOM - scale_log(row[y_field], y_min, y_max, plot_height)
         result.append((x, y, row))
 
     return result
@@ -109,23 +120,38 @@ def circles(point_rows, color: str, label: str, field: str):
 
 
 def main():
-    if len(sys.argv) != 3:
-        print("Usage: plot_blur3d.py input.csv output.svg", file=sys.stderr)
+    if len(sys.argv) not in (3, 5):
+        print("Usage: plot_blur3d.py input.csv output.svg [--x-field edge_length|total_voxels]", file=sys.stderr)
         sys.exit(1)
 
     input_path = pathlib.Path(sys.argv[1])
     output_path = pathlib.Path(sys.argv[2])
+    x_field = "edge_length"
+
+    if len(sys.argv) == 5:
+        if sys.argv[3] != "--x-field":
+            print("Expected --x-field as the third argument.", file=sys.stderr)
+            sys.exit(1)
+
+        x_field = sys.argv[4]
+
+    if x_field not in X_AXIS_OPTIONS:
+        print(f"Unsupported x-axis field: {x_field}", file=sys.stderr)
+        sys.exit(1)
+
     rows = read_rows(input_path)
 
-    x_min = min(row["edge_length"] for row in rows)
-    x_max = max(row["edge_length"] for row in rows)
+    # The CSV stores both geometric size and total voxel count, which lets us
+    # redraw the same benchmark data with different x-axis interpretations.
+    x_min = min(row[x_field] for row in rows)
+    x_max = max(row[x_field] for row in rows)
     y_min = min(min(row["gaussian_seconds"], row["median_seconds"]) for row in rows)
     y_max = max(max(row["gaussian_seconds"], row["median_seconds"]) for row in rows)
 
     x_ticks = build_ticks(x_min, x_max)
     y_ticks = build_ticks(y_min, y_max)
-    gaussian_points = points(rows, "gaussian_seconds", x_min, x_max, y_min, y_max)
-    median_points = points(rows, "median_seconds", x_min, x_max, y_min, y_max)
+    gaussian_points = points(rows, x_field, "gaussian_seconds", x_min, x_max, y_min, y_max)
+    median_points = points(rows, x_field, "median_seconds", x_min, x_max, y_min, y_max)
 
     plot_width = WIDTH - MARGIN_LEFT - MARGIN_RIGHT
     plot_height = HEIGHT - MARGIN_TOP - MARGIN_BOTTOM
@@ -139,8 +165,8 @@ def main():
             f"""<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}">
 <rect width="100%" height="100%" fill="#fffaf3" />
 <rect x="{MARGIN_LEFT}" y="{MARGIN_TOP}" width="{plot_width}" height="{plot_height}" fill="#fffdf8" stroke="#d8ccb8" />
-<text x="{WIDTH / 2:.1f}" y="28" text-anchor="middle" font-size="24" font-family="sans-serif" fill="#2f2419">3D Blur Runtime Scaling on CT Cubes</text>
-<text x="{WIDTH / 2:.1f}" y="{HEIGHT - 24}" text-anchor="middle" font-size="18" font-family="sans-serif" fill="#2f2419">Cube edge length from CT scan (log scale)</text>
+<text x="{WIDTH / 2:.1f}" y="28" text-anchor="middle" font-size="24" font-family="sans-serif" fill="#2f2419">{X_AXIS_OPTIONS[x_field]["title"]}</text>
+<text x="{WIDTH / 2:.1f}" y="{HEIGHT - 24}" text-anchor="middle" font-size="18" font-family="sans-serif" fill="#2f2419">{X_AXIS_OPTIONS[x_field]["label"]}</text>
 <text x="26" y="{HEIGHT / 2:.1f}" text-anchor="middle" font-size="18" font-family="sans-serif" fill="#2f2419" transform="rotate(-90 26 {HEIGHT / 2:.1f})">Time in seconds (log scale)</text>
 """
         )
