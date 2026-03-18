@@ -59,6 +59,10 @@ cmake -DAP_ENABLE_EXTENDED_CMD_TESTS=ON ..
 ctest -L extended
 ```
 
+That extended label now covers both heavier stress-style workloads and a few
+adversarial CLI combinations, such as noisy argument lists and post-processing
+applied after volume projections or slices.
+
 The regular smoke-level command tests can still be run with:
 
 ```bash

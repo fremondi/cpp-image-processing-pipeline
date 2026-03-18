@@ -40,6 +40,32 @@ ap_add_cmd_extended_test(LargeEmbossThresholdChain 180 APImageFilters
     ${OUTPUT_DIR}/large_emboss_threshold_chain.png
 )
 
+# Mix long and short flags in a deeper pipeline so we exercise both parsing
+# styles while also stacking multiple expensive 2D filters on a larger image.
+ap_add_cmd_extended_test(DeepMixedFlagImagePipeline 240 APImageFilters
+    -i ${SOURCE_DIR}/Images/vh_anatomy_sp15.png
+    --brightness auto
+    -h HSV
+    -r Gaussian 7 1.8
+    --blur Median 3
+    -L
+    --edge Sobel
+    ${OUTPUT_DIR}/deep_mixed_flag_image_pipeline.png
+)
+
+# Unknown options are deliberately ignored by the CLI, so this test makes sure
+# a noisy argument list still completes and applies the valid filters that
+# follow it.
+ap_add_cmd_extended_test(AdversarialUnknownOptionRecovery 180 APImageFilters
+    -i ${SOURCE_DIR}/Images/vh_anatomy.png
+    --unknown-switch
+    stray-token
+    -g
+    -r Box 9
+    -e RobertsCross
+    ${OUTPUT_DIR}/adversarial_unknown_option_recovery.png
+)
+
 
 ### EXTENDED VOLUME PROCESSING TESTS ###
 # The bundled volume is still modest in size, so the extra cost here comes from
@@ -63,4 +89,28 @@ ap_add_cmd_extended_test(FullVolumeGaussianXZSlice 240 APImageFilters
     -r Gaussian 5 2.0
     -s XZ 16
     ${OUTPUT_DIR}/full_volume_gaussian_xz_slice.png
+)
+
+# This path stresses projection-window parsing and then forces the CLI to run
+# 2D image filters on the generated projection before saving the result.
+ap_add_cmd_extended_test(ProjectionWindowWithPostFilters 240 APImageFilters
+    -d ${SOURCE_DIR}/Scans/TestVolume/vol
+    -r Median 5
+    -p meanAIP 4 28
+    -g
+    -e Sobel
+    ${OUTPUT_DIR}/projection_window_with_post_filters.png
+)
+
+# Keep one volume test slightly adversarial as well by mixing extension parsing,
+# partial-volume loading, and post-slice filtering in a single command.
+ap_add_cmd_extended_test(SliceWindowExtensionPostFilters 240 APImageFilters
+    -d ${SOURCE_DIR}/Scans/TestVolume/vol
+    -x .png
+    -f 2
+    -l 29
+    -s YZ 16
+    -g
+    -L
+    ${OUTPUT_DIR}/slice_window_extension_post_filters.png
 )
