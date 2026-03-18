@@ -1,6 +1,15 @@
 #ifndef HSV_HSL_H
 #define HSV_HSL_H
 
+/**
+ * @brief A utility class for color space conversions.
+ *
+ * This class provides static methods to convert pixel data between the standard 
+ * RGB color space and the HSV (Hue, Saturation, Value) or HSL (Hue, Saturation, 
+ * Lightness) color spaces. These conversions are essential for filters that 
+ * need to manipulate color intensity or hue independently of one another 
+ * (such as Histogram Equalisation or Emboss mapping).
+ */
 class HSV
 {
 public:
