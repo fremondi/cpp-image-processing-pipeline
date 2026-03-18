@@ -21,6 +21,9 @@
 #include "Filters/blur/BoxBlurFilter.h"
 #include "Filters/blur/GaussianBlurFilter.h"
 #include "Filters/blur/MedianBlurFilter.h"
+#include "Filters/edge/EdgeDetectionFilter.h"
+#include "Filters/emboss/EmbossFilter.h"
+#include "Filters/sharpening/SharpenFilter.h"
 #include "Projection/projections/MIPProjection.h"
 #include "Projection/projections/MinIPProjection.h"
 #include "Projection/projections/AIPProjection.h"
@@ -265,15 +268,29 @@ int main(int argc, char* argv[]) {
                 filters.push_back(std::make_unique<EdgeDetectionFilter>(type));
             }
             else if (arg == "--sharpen" || arg == "-L") {
-                std::cout << "Warning: Sharpen not yet implemented.\n";
+                // Sharpen requires no extra arguments!
+                filters.push_back(std::make_unique<SharpenFilter>());
             }
             else if (arg == "--emboss" || arg == "-m") {
-                if (i + 2 < argc - 1) i += 2; 
-                if (i + 1 < argc - 1) {
-                    std::string next_arg = argv[i + 1];
-                    if (next_arg == "HSV" || next_arg == "HSL") i++;
+                if (i + 2 < argc - 1) {
+                    float strength = std::stof(argv[++i]); 
+                    std::string direction = argv[++i]; 
+                    
+                    std::string colour_space = "HSV"; // Default color space
+                    
+                    // Peek ahead for the optional color space argument
+                    if (i + 1 < argc - 1) {
+                        std::string next_arg = argv[i + 1];
+                        if (next_arg == "HSV" || next_arg == "HSL") {
+                            colour_space = next_arg;
+                            i++; // Consume the color space argument
+                        }
+                    }
+                    
+                    filters.push_back(std::make_unique<EmbossFilter>(strength, direction, colour_space));
+                } else {
+                    std::cerr << "Warning: Emboss requires <strength> and <direction>. Skipping.\n";
                 }
-                std::cout << "Warning: Emboss not yet implemented.\n";
             }
 
             // ---------------------------------------------------------
