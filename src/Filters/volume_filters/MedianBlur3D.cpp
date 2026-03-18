@@ -1,6 +1,6 @@
 #include "Volume/Volume.h"
 #include "Image/Image.h"
-#include "Utils/Median.h"
+#include "Utils/hist_median.h"
 #include "VolumeFilter.h"
 #include "MedianBlur3D.h"
 
@@ -74,8 +74,8 @@ void MedianBlur3D::apply(Volume& volume) {
                         }
                     }
 
-                    // 4. Find the median using our custom Quickselect algorithm
-                    unsigned char medianValue = Median::findMedian(window);
+                    // 4. HistogramMedian is optimized for the 8-bit voxel data used here.
+                    unsigned char medianValue = HistogramMedian::findMedian(window);
                     
                     result.at(x, y, z, c) = medianValue;
                 }

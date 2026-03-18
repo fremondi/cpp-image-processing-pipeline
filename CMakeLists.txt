@@ -39,6 +39,7 @@ add_executable(APImageFilters
     src/Slice/slices/YZSlice.cpp
     src/Utils/Convolution.cpp
     src/Utils/Median.cpp
+    src/Utils/hist_median.cpp
     src/Filters/sharpening/SharpenFilter.cpp
     src/Filters/emboss/EmbossFilter.cpp
     src/Utils/Kernel.cpp
@@ -64,6 +65,7 @@ add_executable(test_filters
 
     src/Utils/Convolution.cpp
     src/Utils/Median.cpp
+    src/Utils/hist_median.cpp
     src/Utils/Kernel.cpp
     src/Utils/HSV.cpp
 
@@ -84,6 +86,7 @@ add_executable(test_filters_3d
     src/Image/Image.cpp
     src/Utils/stb_image_impl.cpp
     src/Utils/Median.cpp
+    src/Utils/hist_median.cpp
     src/Volume/Volume.cpp
     src/Filters/volume_filters/MedianBlur3D.cpp
     src/Filters/volume_filters/VolumeGaussianBlurFilter.cpp
@@ -116,6 +119,11 @@ add_executable(test_cli_greyscale
     src/Utils/stb_image_impl.cpp
 )
 
+add_executable(test_hist_median
+    tests/Utils/test_hist_median.cpp
+    src/Utils/hist_median.cpp
+)
+
 include(CTest)
 enable_testing()
 
@@ -130,6 +138,7 @@ add_test(
 add_test(NAME ImageTests COMMAND test_image_basic)
 add_test(NAME 2DFilterTests COMMAND test_filters)
 add_test(NAME 3DFilterTests COMMAND test_filters_3d)
+add_test(NAME HistogramMedianTests COMMAND test_hist_median)
 
 # Provided tests
 include(${CMAKE_SOURCE_DIR}/cmdtests.cmake)
