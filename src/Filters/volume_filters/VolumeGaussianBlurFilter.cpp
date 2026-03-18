@@ -7,18 +7,18 @@
 
 namespace {
 
+//Clamp index to valid range (extend boundary condition).
 int clampIndex(int value, int low, int high)
 {
     return std::max(low, std::min(value, high));
 }
 
-double gaussianWeight3D(int x, int y, int z, double sigma)
-{
-    double exponent = -(x * x + y * y + z * z) / (2.0 * sigma * sigma);
-    return std::exp(exponent);
-}
 
-std::vector<double> buildKernel3D(int kernelSize, double sigma)
+//Build a 1D Gaussian kernel.
+//Gaussian is separable, so a 3D Gaussian filter can be implemented
+//as three consecutive 1D convolutions (X, Y, Z).
+//This reduces complexity from O(K^3) to O(3K).
+std::vector<double> buildKernel1D(int kernelSize, double sigma)
 {
     if (kernelSize <= 0 || kernelSize % 2 == 0) {
         throw std::invalid_argument("VolumeGaussianBlurFilter: kernel size must be a positive odd number.");
@@ -29,27 +29,18 @@ std::vector<double> buildKernel3D(int kernelSize, double sigma)
     }
 
     int radius = kernelSize / 2;
-    std::vector<double> kernel(kernelSize * kernelSize * kernelSize, 0.0);
+    std::vector<double> kernel(kernelSize, 0.0);
 
     double sum = 0.0;
 
-    for (int dz = -radius; dz <= radius; ++dz) {
-        for (int dy = -radius; dy <= radius; ++dy) {
-            for (int dx = -radius; dx <= radius; ++dx) {
-                double weight = gaussianWeight3D(dx, dy, dz, sigma);
-
-                int kz = dz + radius;
-                int ky = dy + radius;
-                int kx = dx + radius;
-
-                int index = kz * kernelSize * kernelSize + ky * kernelSize + kx;
-                kernel[index] = weight;
-                sum += weight;
-            }
-        }
+    // Compute unnormalized Gaussian weights
+    for (int i = -radius; i <= radius; ++i) {
+        double weight = std::exp(-(i * i) / (2.0 * sigma * sigma));
+        kernel[i + radius] = weight;
+        sum += weight;
     }
 
-    // normalize
+    // Normalize kernel so that sum = 1
     for (double& value : kernel) {
         value /= sum;
     }
@@ -57,14 +48,146 @@ std::vector<double> buildKernel3D(int kernelSize, double sigma)
     return kernel;
 }
 
-int kernelIndex(int x, int y, int z, int kernelSize)
+
+ //Create a deep copy of a volume.
+ //Used for intermediate results between convolution passes.
+ 
+Volume copyVolume(const Volume& volume)
 {
-    return z * kernelSize * kernelSize + y * kernelSize + x;
+    std::vector<Image> slices;
+    slices.reserve(volume.depth());
+
+    for (int z = 0; z < volume.depth(); ++z) {
+        slices.push_back(volume.slice(z));
+    }
+
+    return Volume(slices);
+}
+
+
+ //Apply 1D Gaussian blur along X axis.
+ //Only neighbors along X are considered.
+ 
+Volume blurAlongX(const Volume& input, const std::vector<double>& kernel)
+{
+    int width = input.width();
+    int height = input.height();
+    int depth = input.depth();
+    int channels = input.slice(0).channels();
+    int radius = static_cast<int>(kernel.size()) / 2;
+
+    Volume output = copyVolume(input);
+
+    for (int z = 0; z < depth; ++z) {
+        for (int y = 0; y < height; ++y) {
+            for (int x = 0; x < width; ++x) {
+                for (int c = 0; c < channels; ++c) {
+
+                    double sum = 0.0;
+
+                    // Convolve along X
+                    for (int dx = -radius; dx <= radius; ++dx) {
+                        int nx = clampIndex(x + dx, 0, width - 1);
+                        double weight = kernel[dx + radius];
+                        sum += weight * input.at(nx, y, z, c);
+                    }
+
+                    // Round and clamp to valid pixel range
+                    sum = std::round(sum);
+                    sum = std::clamp(sum, 0.0, 255.0);
+
+                    output.at(x, y, z, c) = static_cast<unsigned char>(sum);
+                }
+            }
+        }
+    }
+
+    return output;
+}
+
+
+ //Apply 1D Gaussian blur along Y axis.
+Volume blurAlongY(const Volume& input, const std::vector<double>& kernel)
+{
+    int width = input.width();
+    int height = input.height();
+    int depth = input.depth();
+    int channels = input.slice(0).channels();
+    int radius = static_cast<int>(kernel.size()) / 2;
+
+    Volume output = copyVolume(input);
+
+    for (int z = 0; z < depth; ++z) {
+        for (int y = 0; y < height; ++y) {
+            for (int x = 0; x < width; ++x) {
+                for (int c = 0; c < channels; ++c) {
+
+                    double sum = 0.0;
+
+                    // Convolve along Y
+                    for (int dy = -radius; dy <= radius; ++dy) {
+                        int ny = clampIndex(y + dy, 0, height - 1);
+                        double weight = kernel[dy + radius];
+                        sum += weight * input.at(x, ny, z, c);
+                    }
+
+                    sum = std::round(sum);
+                    sum = std::clamp(sum, 0.0, 255.0);
+
+                    output.at(x, y, z, c) = static_cast<unsigned char>(sum);
+                }
+            }
+        }
+    }
+
+    return output;
+}
+
+
+ //Apply 1D Gaussian blur along Z axis.
+ 
+Volume blurAlongZ(const Volume& input, const std::vector<double>& kernel)
+{
+    int width = input.width();
+    int height = input.height();
+    int depth = input.depth();
+    int channels = input.slice(0).channels();
+    int radius = static_cast<int>(kernel.size()) / 2;
+
+    Volume output = copyVolume(input);
+
+    for (int z = 0; z < depth; ++z) {
+        for (int y = 0; y < height; ++y) {
+            for (int x = 0; x < width; ++x) {
+                for (int c = 0; c < channels; ++c) {
+
+                    double sum = 0.0;
+
+                    // Convolve along Z
+                    for (int dz = -radius; dz <= radius; ++dz) {
+                        int nz = clampIndex(z + dz, 0, depth - 1);
+                        double weight = kernel[dz + radius];
+                        sum += weight * input.at(x, y, nz, c);
+                    }
+
+                    sum = std::round(sum);
+                    sum = std::clamp(sum, 0.0, 255.0);
+
+                    output.at(x, y, z, c) = static_cast<unsigned char>(sum);
+                }
+            }
+        }
+    }
+
+    return output;
 }
 
 } // namespace
 
 
+
+ //Constructor with validation.
+ 
 VolumeGaussianBlurFilter::VolumeGaussianBlurFilter(int kernelSize, float sigma)
     : kernelSize_(kernelSize), sigma_(sigma)
 {
@@ -81,66 +204,22 @@ std::string VolumeGaussianBlurFilter::name() const
     return "VolumeGaussianBlur";
 }
 
-void VolumeGaussianBlurFilter::apply(Volume& volume)
+
+//Apply Gaussian blur to a 3D volume.
+ void VolumeGaussianBlurFilter::apply(Volume& volume)
 {
     if (volume.empty()) {
         throw std::runtime_error("VolumeGaussianBlurFilter: volume is empty.");
     }
 
-    int width = volume.width();
-    int height = volume.height();
-    int depth = volume.depth();
+    // Build 1D Gaussian kernel once
+    std::vector<double> kernel = buildKernel1D(kernelSize_, sigma_);
 
-    int channels = volume.slice(0).channels();
+    // Apply three separable passes
+    Volume tempX = blurAlongX(volume, kernel);
+    Volume tempY = blurAlongY(tempX, kernel);
+    Volume tempZ = blurAlongZ(tempY, kernel);
 
-    int kSize = kernelSize_;
-    int radius = kSize / 2;
-
-    std::vector<double> kernel = buildKernel3D(kSize, sigma_);
-
-    // copy volume
-    std::vector<Image> outputSlices;
-    outputSlices.reserve(depth);
-    for (int z = 0; z < depth; ++z) {
-        outputSlices.push_back(volume.slice(z));
-    }
-    Volume output(outputSlices);
-
-    // convolution
-    for (int z = 0; z < depth; ++z) {
-        for (int y = 0; y < height; ++y) {
-            for (int x = 0; x < width; ++x) {
-                for (int c = 0; c < channels; ++c) {
-                    double sum = 0.0;
-
-                    for (int dz = -radius; dz <= radius; ++dz) {
-                        for (int dy = -radius; dy <= radius; ++dy) {
-                            for (int dx = -radius; dx <= radius; ++dx) {
-
-                                int nx = clampIndex(x + dx, 0, width - 1);
-                                int ny = clampIndex(y + dy, 0, height - 1);
-                                int nz = clampIndex(z + dz, 0, depth - 1);
-
-                                int kx = dx + radius;
-                                int ky = dy + radius;
-                                int kz = dz + radius;
-
-                                double weight = kernel[kernelIndex(kx, ky, kz, kSize)];
-                                unsigned char voxel = volume.at(nx, ny, nz, c);
-
-                                sum += weight * voxel;
-                            }
-                        }
-                    }
-
-                    sum = std::round(sum);
-                    sum = std::clamp(sum, 0.0, 255.0);
-
-                    output.at(x, y, z, c) = static_cast<unsigned char>(sum);
-                }
-            }
-        }
-    }
-
-    volume = output;
+    // Write final result back
+    volume = tempZ;
 }
