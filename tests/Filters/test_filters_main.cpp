@@ -12,6 +12,7 @@ int main() {
         // Call the functions defined in your other files
         runBlurTests();
         runBrightnessTests();
+        runGreyscaleTests();
         runEdgeDetectionTests();
         runEmbossTests();
         runThresholdTests();
