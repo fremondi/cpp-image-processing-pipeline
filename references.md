@@ -48,3 +48,8 @@ it easily.
   - Link: https://doi.org/10.1109/TASSP.1979.1163188
   - Used for: Background on histogram-based median selection for 8-bit neighbourhood values used by `hist_median`
   - Accessed: 2026-03-17
+
+- GitHub Docs, "Basic writing and formatting syntax"
+  - Link: https://docs.github.com/en/get-started/writing-on-github
+  - Used for: Root project Markdown docs structure and formatting in files such as `README.md`, `contributing.md`, and `references.md`
+  - Accessed: 2026-03-17
