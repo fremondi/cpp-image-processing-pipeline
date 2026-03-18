@@ -59,4 +59,3 @@ it easily.
 - OpenAI Codex
   - Link: https://openai.com/codex/
   - Used for: AI-assisted drafting and editing support while preparing project documentation updates
-  - Accessed: 2026-03-18
