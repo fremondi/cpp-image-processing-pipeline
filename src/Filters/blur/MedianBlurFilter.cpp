@@ -1,6 +1,6 @@
 #include "Filters/blur/MedianBlurFilter.h"
 #include "Image/Image.h"
-#include "Utils/Median.h"
+#include "Utils/hist_median.h"
 #include <vector>
 #include <stdexcept>
 #include <utility> // For std::move
@@ -47,8 +47,8 @@ void MedianBlurFilter::apply(Image& image) {
                     }
                 }
 
-                // Find the median using our custom algorithm
-                unsigned char medianValue = Median::findMedian(window);
+                // HistogramMedian is optimized for the 8-bit pixel data used here.
+                unsigned char medianValue = HistogramMedian::findMedian(window);
                 
                 result.at(x, y, c) = medianValue;
             }
