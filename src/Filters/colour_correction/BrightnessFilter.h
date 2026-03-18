@@ -2,14 +2,14 @@
 
 #include "Filters/Filter.h"
 
-/*
-    Brightness filter declaration.
-
-    This filter can either:
-    - apply a fixed offset in the range -255 to 255 to every pixel channel
-    - compute an automatic offset that shifts the global average intensity
-      across the image to 128
-*/
+/**
+ * @brief A color correction filter that adjusts the overall brightness of an image.
+ *
+ * Inheriting from Filter, this class modifies the luminance of an image.
+ * It supports two modes of operation: a manual mode where a fixed, user-defined 
+ * offset is added to the pixel values, and an automatic mode that calculates 
+ * the optimal brightness adjustment dynamically based on the image's current state.
+ */
 
 class BrightnessFilter : public Filter {
 public:
