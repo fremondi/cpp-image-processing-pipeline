@@ -50,37 +50,59 @@ void Convolution::apply(
     Image result(width, height, channels);
     const unsigned char* src = image.data();
     unsigned char* dst = result.data();
+    const int interiorXStart = offset;
+    const int interiorXEnd = width - offset;
+    const int interiorYStart = offset;
+    const int interiorYEnd = height - offset;
+
+    auto convolveAt = [&](int x, int y, bool clampEdges) {
+        const int dstBase = (y * width + x) * channels;
+
+        for (int c = 0; c < channels; ++c) {
+
+            float sum = 0.0f;
+
+            for (int ky = -offset; ky <= offset; ++ky) {
+                const int sampleY = clampEdges
+                    ? std::clamp(y + ky, 0, height - 1)
+                    : (y + ky);
+                const int kernelRow = (ky + offset) * kWidth;
+                const int srcRowBase = sampleY * rowStride;
+
+                for (int kx = -offset; kx <= offset; ++kx) {
+                    const int sampleX = clampEdges
+                        ? std::clamp(x + kx, 0, width - 1)
+                        : (x + kx);
+                    const int srcIndex = srcRowBase + sampleX * channels + c;
+                    const float weight = flatKernel[kernelRow + (kx + offset)];
+                    sum += static_cast<float>(src[srcIndex]) * weight;
+                }
+            }
+
+            sum = scale * sum + bias;
+
+            const int value = std::clamp(
+                static_cast<int>(std::round(sum)),
+                0,
+                255
+            );
+
+            dst[dstBase + c] = static_cast<unsigned char>(value);
+        }
+    };
 
     for (int y = 0; y < height; ++y) {
+        const bool isBorderRow = y < interiorYStart || y >= interiorYEnd;
         for (int x = 0; x < width; ++x) {
-            const int dstBase = (y * width + x) * channels;
-
-            for (int c = 0; c < channels; ++c) {
-
-                float sum = 0.0f;
-
-                // Apply convolution kernel
-                for (int ky = -offset; ky <= offset; ++ky) {
-                    const int sampleY = std::clamp(y + ky, 0, height - 1);
-                    const int kernelRow = (ky + offset) * kWidth;
-                    const int srcRowBase = sampleY * rowStride;
-                    for (int kx = -offset; kx <= offset; ++kx) {
-                        const int sampleX = std::clamp(x + kx, 0, width - 1);
-                        const int srcIndex = srcRowBase + sampleX * channels + c;
-                        const float weight = flatKernel[kernelRow + (kx + offset)];
-                        sum += static_cast<float>(src[srcIndex]) * weight;
-                    }
-                }
-
-                // Apply scale and bias (important for emboss)
-                sum = scale * sum + bias;
-
-                int value = static_cast<int>(std::round(sum));
-
-                value = std::clamp(value, 0, 255);
-
-                dst[dstBase + c] = static_cast<unsigned char>(value);
+            if (isBorderRow || x < interiorXStart || x >= interiorXEnd) {
+                convolveAt(x, y, true);
             }
+        }
+    }
+
+    for (int y = interiorYStart; y < interiorYEnd; ++y) {
+        for (int x = interiorXStart; x < interiorXEnd; ++x) {
+            convolveAt(x, y, false);
         }
     }
 
