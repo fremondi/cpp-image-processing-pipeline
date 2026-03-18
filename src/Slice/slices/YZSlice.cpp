@@ -31,11 +31,18 @@ Image YZSlice::compute(const Volume& volume) const {
     for (int row = 0; row < d; ++row) {
         // z increases upward in the output image, so the top row (row=0)
         // corresponds to the highest z-slice (z = depth-1).
-        const int z_idx       = d - 1 - row;
-        const Image& sliceImg = volume.slice(z_idx);
+        const int z_idx          = d - 1 - row;
+        const unsigned char* src = volume.slice(z_idx).data();
+        unsigned char*       dst = output.data() + row * h * ch;
+
+        // Each source pixel at (x_idx, col) sits at offset col*w*ch + x_idx*ch.
+        // Consecutive col values are stride w*ch apart (strided access is
+        // unavoidable given the row-major layout), but at() overhead is eliminated.
         for (int col = 0; col < h; ++col) {
+            const unsigned char* srcPx = src + col * volume.width() * ch + x_idx * ch;
+            unsigned char*       dstPx = dst + col * ch;
             for (int c = 0; c < ch; ++c) {
-                output.at(col, row, c) = sliceImg.at(x_idx, col, c);
+                dstPx[c] = srcPx[c];
             }
         }
     }
