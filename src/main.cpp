@@ -26,6 +26,7 @@
 #include "Projection/projections/MIPProjection.h"
 #include "Projection/projections/MinIPProjection.h"
 #include "Projection/projections/AIPProjection.h"
+#include "Projection/projections/MedianAIPProjection.h"
 #include "Slice/Slices.h"
 #include "Slice/slices/XZSlice.h"
 #include "Slice/slices/YZSlice.h"
@@ -75,8 +76,8 @@ void runFilterExamples()
 
             grey = 0.2126R + 0.7152G + 0.0722B
 
-        The resulting value replaces the R, G and B channels so that
-        the output image remains a 3-channel image.
+        The resulting value is written to a new single-channel greyscale
+        image. Any alpha channel in the input is dropped.
     */
     greyscale.apply(gracehopperImg);
     /*
@@ -267,21 +268,29 @@ int main(int argc, char* argv[]) {
                 filters.push_back(std::make_unique<EdgeDetectionFilter>(type));
             }
             else if (arg == "--sharpen" || arg == "-L") {
+                // Sharpen requires no extra arguments!
                 filters.push_back(std::make_unique<SharpenFilter>());
             }
             else if (arg == "--emboss" || arg == "-m") {
-                if (i + 3 >= argc - 1) {
-                    std::cerr << "Warning: Emboss requires <strength> <direction> <colourspace>. Skipping.\n";
-                    continue;
+                if (i + 2 < argc - 1) {
+                    float strength = std::stof(argv[++i]); 
+                    std::string direction = argv[++i]; 
+                    
+                    std::string colour_space = "HSV"; // Default color space
+                    
+                    // Peek ahead for the optional color space argument
+                    if (i + 1 < argc - 1) {
+                        std::string next_arg = argv[i + 1];
+                        if (next_arg == "HSV" || next_arg == "HSL") {
+                            colour_space = next_arg;
+                            i++; // Consume the color space argument
+                        }
+                    }
+                    
+                    filters.push_back(std::make_unique<EmbossFilter>(strength, direction, colour_space));
+                } else {
+                    std::cerr << "Warning: Emboss requires <strength> and <direction>. Skipping.\n";
                 }
-
-                float strength = std::stof(argv[++i]);
-                std::string direction = argv[++i];   // NW / NE / SE / SW
-                std::string colourspace = argv[++i]; // HSV / HSL
-
-                filters.push_back(
-                    std::make_unique<EmbossFilter>(strength, direction, colourspace)
-                );
             }
 
             // ---------------------------------------------------------
@@ -417,8 +426,10 @@ int main(int argc, char* argv[]) {
                     proj = std::make_unique<MIPProjection>(proj_start, proj_end);
                 } else if (proj_type == "MinIP") {
                     proj = std::make_unique<MinIPProjection>(proj_start, proj_end);
-                } else if (proj_type == "AIP" || proj_type == "meanAIP" || proj_type == "medianAIP") {
+                } else if (proj_type == "AIP" || proj_type == "meanAIP") {
                     proj = std::make_unique<AIPProjection>(proj_start, proj_end);
+                } else if (proj_type == "medianAIP") {
+                    proj = std::make_unique<MedianAIPProjection>(proj_start, proj_end);
                 } else {
                     std::cerr << "Warning: Unknown projection type '" << proj_type << "'. Using fallback.\n";
                 }

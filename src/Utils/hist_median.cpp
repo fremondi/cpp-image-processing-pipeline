@@ -6,22 +6,31 @@ unsigned char HistogramMedian::findMedian(const std::vector<unsigned char>& valu
         return 0;
     }
 
-    // build histogram of 0-255 pixel intensities
-    int counts[256] = {};
+    // Build the histogram once, then delegate the median scan logic to the
+    // histogram overload so callers that already have counts can reuse it.
+    std::array<int, 256> counts = {};
     for (unsigned char v : values) {
-        counts[v]++;
+        ++counts[v];
     }
 
-    std::size_t n = values.size();
-    std::size_t target1 = (n - 1) / 2;  // lower median index for even/odd case
-    std::size_t target2 = n / 2;        // upper median index for even case (same as target1 for odd)
+    return findMedianFromHistogram(counts, values.size());
+}
+
+unsigned char HistogramMedian::findMedianFromHistogram(const std::array<int, 256>& counts,
+                                                       std::size_t sampleCount) {
+    if (sampleCount == 0) {
+        return 0;
+    }
+
+    const std::size_t target1 = (sampleCount - 1) / 2;  // lower median index for even/odd case
+    const std::size_t target2 = sampleCount / 2;        // upper median index for even case
 
     std::size_t cumulative = 0;
     int m1 = 0;
     int m2 = 0;
     bool foundM1 = false;
 
-    // scan histogram until we find median positions
+    // Scan histogram until we find median positions.
     for (int value = 0; value < 256; ++value) {
         cumulative += counts[value];
         if (!foundM1 && cumulative > target1) {

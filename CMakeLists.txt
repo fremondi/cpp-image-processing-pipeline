@@ -24,6 +24,7 @@ add_executable(APImageFilters
     src/Projection/projections/MIPProjection.cpp
     src/Projection/projections/MinIPProjection.cpp
     src/Projection/projections/AIPProjection.cpp
+    src/Projection/projections/MedianAIPProjection.cpp
     src/Filters/colour_correction/ThresholdFilter.cpp
     src/Filters/colour_correction/SaltPepperNoise.cpp
     src/Filters/colour_correction/GreyscaleFilter.cpp
@@ -74,6 +75,7 @@ add_executable(test_filters
     tests/Filters/test_filters_main.cpp
     tests/Filters/test_blur.cpp
     tests/Filters/test_brightness.cpp
+    tests/Filters/test_greyscale.cpp
     tests/Filters/test_edge.cpp
     tests/Filters/test_emboss.cpp
     tests/Filters/test_filter_threshold.cpp
@@ -97,6 +99,7 @@ add_executable(test_filters_3d
     src/Projection/projections/MIPProjection.cpp
     src/Projection/projections/MinIPProjection.cpp
     src/Projection/projections/AIPProjection.cpp
+    src/Projection/projections/MedianAIPProjection.cpp
 
     tests/ImageAndVolume/test_medianblur3d.cpp
     tests/ImageAndVolume/test_volume_gaussian.cpp
@@ -119,6 +122,12 @@ add_executable(test_cli_greyscale
     src/Utils/stb_image_impl.cpp
 )
 
+add_executable(test_cli_projection
+    tests/CommandLine/test_cli_projection.cpp
+    src/Image/Image.cpp
+    src/Utils/stb_image_impl.cpp
+)
+
 add_executable(test_hist_median
     tests/Utils/test_hist_median.cpp
     src/Utils/hist_median.cpp
@@ -133,6 +142,13 @@ add_test(
             $<TARGET_FILE:APImageFilters>
             ${CMAKE_SOURCE_DIR}/Images/small.png
             ${CMAKE_BINARY_DIR}/output/greyscale_validation.png
+)
+
+add_test(
+    NAME CommandLineProjectionValidation
+    COMMAND test_cli_projection
+            $<TARGET_FILE:APImageFilters>
+            ${CMAKE_BINARY_DIR}/output
 )
 
 add_test(NAME ImageTests COMMAND test_image_basic)

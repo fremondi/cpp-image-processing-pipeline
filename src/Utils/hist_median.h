@@ -1,5 +1,7 @@
 #pragma once
 
+#include <array>
+#include <cstddef>
 #include <vector>
 
 /**
@@ -10,4 +12,6 @@
 class HistogramMedian {
 public:
     static unsigned char findMedian(const std::vector<unsigned char>& values);
+    static unsigned char findMedianFromHistogram(const std::array<int, 256>& counts,
+                                                 std::size_t sampleCount);
 };

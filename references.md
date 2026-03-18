@@ -31,3 +31,31 @@ it easily.
   - Link: `./AdvProg_ProjectBriefing_2026.pdf`
   - Used for: Supporting project context and course guidance
   - Accessed: 2026-03-16
+
+## Task-specific references
+
+- W3C Web Content Accessibility Guidelines (WCAG) 2.0, relative luminance definition
+  - Link: https://www.w3.org/WAI/GL/WCAG20/WD-WCAG20-20070220/
+  - Used for: Greyscale luminance weights used by `GreyscaleFilter` and the shared luminance helper (`0.2126R + 0.7152G + 0.0722B`)
+  - Accessed: 2026-03-16
+
+- OpenCV documentation, "Changing the contrast and brightness of an image!"
+  - Link: https://docs.opencv.org/4.x/d3/dc1/tutorial_basic_linear_transform.html
+  - Used for: Brightness adjustment as a constant per-pixel offset with saturation/clamping to the valid 8-bit range
+  - Accessed: 2026-03-17
+
+- Huang, T. S., Yang, G. J., and Tang, G. Y., "A Fast Two-Dimensional Median Filtering Algorithm"
+  - Link: https://doi.org/10.1109/TASSP.1979.1163188
+  - Used for: Background on histogram-based median selection for 8-bit neighbourhood values used by `hist_median`
+  - Accessed: 2026-03-17
+
+- GitHub Docs, "Basic writing and formatting syntax"
+  - Link: https://docs.github.com/en/get-started/writing-on-github
+  - Used for: Root project Markdown docs structure and formatting in files such as `README.md`, `contributing.md`, and `references.md`
+  - Accessed: 2026-03-17
+
+## Tooling acknowledgement
+
+- OpenAI Codex
+  - Link: https://openai.com/codex/
+  - Used for: AI-assisted drafting and editing support while preparing project documentation updates
