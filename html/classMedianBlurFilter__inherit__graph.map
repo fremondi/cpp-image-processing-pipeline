@@ -1,7 +1,0 @@
-<map id="MedianBlurFilter" name="MedianBlurFilter">
-<area shape="rect" id="Node000001" title="A non&#45;linear spatial filter that applies a median blur to an image." alt="" coords="5,152,135,177"/>
-<area shape="rect" id="Node000002" href="$classBlurFilter.html" title="Abstract base for all blur filters (Gaussian, Box, Median)." alt="" coords="29,79,111,104"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="73,118,73,152,67,152,67,118"/>
-<area shape="rect" id="Node000003" href="$classFilter.html" title="Abstract base class for all 2D image filters." alt="" coords="43,5,97,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="73,44,73,79,67,79,67,44"/>
-</map>

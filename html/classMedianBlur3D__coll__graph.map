@@ -1,5 +1,0 @@
-<map id="MedianBlur3D" name="MedianBlur3D">
-<area shape="rect" id="Node000001" title="3D Median blur filter." alt="" coords="5,79,120,104"/>
-<area shape="rect" id="Node000002" href="$classVolumeFilter.html" title="Abstract base class for all 3D volume filters." alt="" coords="11,5,115,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="65,44,65,79,60,79,60,44"/>
-</map>

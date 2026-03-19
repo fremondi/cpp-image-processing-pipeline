@@ -1,8 +1,0 @@
-<map id="src/Filters/volume_filters/MedianBlur3D.h" name="src/Filters/volume_filters/MedianBlur3D.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,180,45"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="63,167,122,192"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="86,46,76,80,73,99,74,118,84,153,79,155,69,119,68,99,70,79,81,45"/>
-<area shape="rect" id="Node000003" href="$VolumeFilter_8h.html" title=" " alt="" coords="83,93,198,119"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="107,44,129,80,124,83,102,47"/>
-<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="135,121,110,157,106,154,131,118"/>
-</map>

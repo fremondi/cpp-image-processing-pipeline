@@ -1,7 +1,0 @@
-<map id="VolumeFilter" name="VolumeFilter">
-<area shape="rect" id="Node000001" title="Abstract base class for all 3D volume filters." alt="" coords="99,5,203,31"/>
-<area shape="rect" id="Node000002" href="$classMedianBlur3D.html" title="3D Median blur filter." alt="" coords="5,79,120,104"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="128,41,79,81,75,76,124,37"/>
-<area shape="rect" id="Node000003" href="$classVolumeGaussianBlurFilter.html" title="3D Gaussian blur filter." alt="" coords="145,79,335,104"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="177,37,227,76,224,81,174,41"/>
-</map>
