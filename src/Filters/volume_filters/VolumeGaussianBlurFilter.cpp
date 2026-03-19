@@ -1,4 +1,5 @@
 #include "VolumeGaussianBlurFilter.h"
+#include "Utils/Simd.h"
 
 #include <algorithm>
 #include <cmath>
@@ -21,7 +22,7 @@ int clampIndex(int value, int low, int high)
 // 3D convolution with three 1D convolutions along X, Y, and Z.
 //This reduces the per-voxel complexity from O(K^3) to O(3K).
  
-std::vector<double> buildKernel1D(int kernelSize, double sigma)
+std::vector<float> buildKernel1D(int kernelSize, float sigma)
 {
     if (kernelSize <= 0 || kernelSize % 2 == 0) {
         throw std::invalid_argument("VolumeGaussianBlurFilter: kernel size must be a positive odd number.");
@@ -32,17 +33,18 @@ std::vector<double> buildKernel1D(int kernelSize, double sigma)
     }
 
     int radius = kernelSize / 2;
-    std::vector<double> kernel(kernelSize, 0.0);
+    std::vector<float> kernel(kernelSize, 0.0f);
 
-    double sum = 0.0;
+    float sum = 0.0f;
 
     for (int i = -radius; i <= radius; ++i) {
-        double weight = std::exp(-(i * i) / (2.0 * sigma * sigma));
+        const float distance = static_cast<float>(i);
+        const float weight = std::exp(-(distance * distance) / (2.0f * sigma * sigma));
         kernel[i + radius] = weight;
         sum += weight;
     }
 
-    for (double& value : kernel) {
+    for (float& value : kernel) {
         value /= sum;
     }
 
@@ -73,31 +75,40 @@ Volume createEmptyVolumeLike(const Volume& input)
 
 // Apply 1D Gaussian blur along the X axis.
  
-Volume blurAlongX(const Volume& input, const std::vector<double>& kernel)
+Volume blurAlongX(const Volume& input, const std::vector<float>& kernel)
 {
     int width = input.width();
     int height = input.height();
     int depth = input.depth();
     int channels = input.slice(0).channels();
     int radius = static_cast<int>(kernel.size()) / 2;
+    const int rowStride = width * channels;
 
     Volume output = createEmptyVolumeLike(input);
 
     for (int z = 0; z < depth; ++z) {
+        const unsigned char* srcSlice = input.slice(z).data();
+        unsigned char* dstSlice = output.slice(z).data();
         for (int y = 0; y < height; ++y) {
+            const int rowBase = y * rowStride;
             for (int x = 0; x < width; ++x) {
+                const int pixelBase = rowBase + x * channels;
                 for (int c = 0; c < channels; ++c) {
-                    double sum = 0.0;
+                    float sum = 0.0f;
 
-                    for (int dx = -radius; dx <= radius; ++dx) {
-                        int nx = clampIndex(x + dx, 0, width - 1);
-                        double weight = kernel[dx + radius];
-                        sum += weight * input.at(nx, y, z, c);
+                    AP_OMP_SIMD_REDUCTION_PLUS(sum)
+                    for (int kernelIndex = 0; kernelIndex < static_cast<int>(kernel.size()); ++kernelIndex) {
+                        const int dx = kernelIndex - radius;
+                        const int nx = clampIndex(x + dx, 0, width - 1);
+                        sum += kernel[kernelIndex] * static_cast<float>(srcSlice[rowBase + nx * channels + c]);
                     }
 
-                    sum = std::round(sum);
-                    sum = std::clamp(sum, 0.0, 255.0);
-                    output.at(x, y, z, c) = static_cast<unsigned char>(sum);
+                    const int value = std::clamp(
+                        static_cast<int>(std::round(sum)),
+                        0,
+                        255
+                    );
+                    dstSlice[pixelBase + c] = static_cast<unsigned char>(value);
                 }
             }
         }
@@ -108,31 +119,40 @@ Volume blurAlongX(const Volume& input, const std::vector<double>& kernel)
 
 
  //Apply 1D Gaussian blur along the Y axis.
-Volume blurAlongY(const Volume& input, const std::vector<double>& kernel)
+Volume blurAlongY(const Volume& input, const std::vector<float>& kernel)
 {
     int width = input.width();
     int height = input.height();
     int depth = input.depth();
     int channels = input.slice(0).channels();
     int radius = static_cast<int>(kernel.size()) / 2;
+    const int rowStride = width * channels;
 
     Volume output = createEmptyVolumeLike(input);
 
     for (int z = 0; z < depth; ++z) {
+        const unsigned char* srcSlice = input.slice(z).data();
+        unsigned char* dstSlice = output.slice(z).data();
         for (int y = 0; y < height; ++y) {
             for (int x = 0; x < width; ++x) {
+                const int pixelBase = (y * width + x) * channels;
                 for (int c = 0; c < channels; ++c) {
-                    double sum = 0.0;
+                    float sum = 0.0f;
 
-                    for (int dy = -radius; dy <= radius; ++dy) {
-                        int ny = clampIndex(y + dy, 0, height - 1);
-                        double weight = kernel[dy + radius];
-                        sum += weight * input.at(x, ny, z, c);
+                    AP_OMP_SIMD_REDUCTION_PLUS(sum)
+                    for (int kernelIndex = 0; kernelIndex < static_cast<int>(kernel.size()); ++kernelIndex) {
+                        const int dy = kernelIndex - radius;
+                        const int ny = clampIndex(y + dy, 0, height - 1);
+                        sum += kernel[kernelIndex] *
+                               static_cast<float>(srcSlice[ny * rowStride + x * channels + c]);
                     }
 
-                    sum = std::round(sum);
-                    sum = std::clamp(sum, 0.0, 255.0);
-                    output.at(x, y, z, c) = static_cast<unsigned char>(sum);
+                    const int value = std::clamp(
+                        static_cast<int>(std::round(sum)),
+                        0,
+                        255
+                    );
+                    dstSlice[pixelBase + c] = static_cast<unsigned char>(value);
                 }
             }
         }
@@ -144,31 +164,39 @@ Volume blurAlongY(const Volume& input, const std::vector<double>& kernel)
 
  //Apply 1D Gaussian blur along the Z axis.
  
-Volume blurAlongZ(const Volume& input, const std::vector<double>& kernel)
+Volume blurAlongZ(const Volume& input, const std::vector<float>& kernel)
 {
     int width = input.width();
     int height = input.height();
     int depth = input.depth();
     int channels = input.slice(0).channels();
     int radius = static_cast<int>(kernel.size()) / 2;
+    const int rowStride = width * channels;
 
     Volume output = createEmptyVolumeLike(input);
 
     for (int z = 0; z < depth; ++z) {
         for (int y = 0; y < height; ++y) {
             for (int x = 0; x < width; ++x) {
+                const int pixelBase = (y * width + x) * channels;
                 for (int c = 0; c < channels; ++c) {
-                    double sum = 0.0;
+                    float sum = 0.0f;
 
-                    for (int dz = -radius; dz <= radius; ++dz) {
-                        int nz = clampIndex(z + dz, 0, depth - 1);
-                        double weight = kernel[dz + radius];
-                        sum += weight * input.at(x, y, nz, c);
+                    AP_OMP_SIMD_REDUCTION_PLUS(sum)
+                    for (int kernelIndex = 0; kernelIndex < static_cast<int>(kernel.size()); ++kernelIndex) {
+                        const int dz = kernelIndex - radius;
+                        const int nz = clampIndex(z + dz, 0, depth - 1);
+                        const unsigned char* srcSlice = input.slice(nz).data();
+                        sum += kernel[kernelIndex] *
+                               static_cast<float>(srcSlice[y * rowStride + x * channels + c]);
                     }
 
-                    sum = std::round(sum);
-                    sum = std::clamp(sum, 0.0, 255.0);
-                    output.at(x, y, z, c) = static_cast<unsigned char>(sum);
+                    const int value = std::clamp(
+                        static_cast<int>(std::round(sum)),
+                        0,
+                        255
+                    );
+                    output.slice(z).data()[pixelBase + c] = static_cast<unsigned char>(value);
                 }
             }
         }
@@ -205,7 +233,7 @@ void VolumeGaussianBlurFilter::apply(Volume& volume)
         throw std::runtime_error("VolumeGaussianBlurFilter: volume is empty.");
     }
 
-    std::vector<double> kernel = buildKernel1D(kernelSize_, sigma_);
+    std::vector<float> kernel = buildKernel1D(kernelSize_, sigma_);
 
     Volume tempX = blurAlongX(volume, kernel);
     Volume tempY = blurAlongY(tempX, kernel);

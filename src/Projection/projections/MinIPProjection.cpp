@@ -1,25 +1,27 @@
 #include "MinIPProjection.h"
+#include "Utils/Simd.h"
+
+#include <algorithm>
 
 Image MinIPProjection::apply(const Volume& volume) const {
     const auto [start, end] = slabBounds(volume);
 
     Image output(volume.width(), volume.height(), volume.slice(start).channels());
+    unsigned char* dst = output.data();
+    const std::size_t voxelBytes = output.size();
+    const unsigned char* firstSlice = volume.slice(start).data();
 
-    for (int y = 0; y < volume.height(); ++y) {
-        for (int x = 0; x < volume.width(); ++x) {
-            for (int c = 0; c < output.channels(); ++c) {
-                // Seed from the first slice so single-slice slabs work without sentinels.
-                unsigned char best = volume.at(x, y, start, c);
+    AP_OMP_SIMD
+    for (std::size_t index = 0; index < voxelBytes; ++index) {
+        dst[index] = firstSlice[index];
+    }
 
-                for (int z = start + 1; z <= end; ++z) {
-                    const unsigned char value = volume.at(x, y, z, c);
-                    if (value < best) {
-                        best = value;
-                    }
-                }
+    for (int z = start + 1; z <= end; ++z) {
+        const unsigned char* sliceData = volume.slice(z).data();
 
-                output.at(x, y, c) = best;
-            }
+        AP_OMP_SIMD
+        for (std::size_t index = 0; index < voxelBytes; ++index) {
+            dst[index] = std::min(dst[index], sliceData[index]);
         }
     }
 

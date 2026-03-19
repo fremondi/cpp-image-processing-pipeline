@@ -1,27 +1,29 @@
 #include "AIPProjection.h"
+#include "Utils/Simd.h"
 
 #include <cstdint>
+#include <vector>
 
 Image AIPProjection::apply(const Volume& volume) const {
     const auto [start, end] = slabBounds(volume);
     const std::uint64_t sampleCount = static_cast<std::uint64_t>(end - start + 1);
 
     Image output(volume.width(), volume.height(), volume.slice(start).channels());
+    std::vector<std::uint32_t> sums(output.size(), 0);
 
-    for (int y = 0; y < volume.height(); ++y) {
-        for (int x = 0; x < volume.width(); ++x) {
-            for (int c = 0; c < output.channels(); ++c) {
-                // Use a wide accumulator so deep slabs cannot overflow while averaging.
-                std::uint64_t sum = 0;
+    for (int z = start; z <= end; ++z) {
+        const unsigned char* sliceData = volume.slice(z).data();
 
-                for (int z = start; z <= end; ++z) {
-                    sum += volume.at(x, y, z, c);
-                }
-
-                // Integer division intentionally truncates toward zero for byte output.
-                output.at(x, y, c) = static_cast<unsigned char>(sum / sampleCount);
-            }
+        AP_OMP_SIMD
+        for (std::size_t index = 0; index < sums.size(); ++index) {
+            sums[index] += sliceData[index];
         }
+    }
+
+    unsigned char* dst = output.data();
+    AP_OMP_SIMD
+    for (std::size_t index = 0; index < sums.size(); ++index) {
+        dst[index] = static_cast<unsigned char>(sums[index] / sampleCount);
     }
 
     return output;
