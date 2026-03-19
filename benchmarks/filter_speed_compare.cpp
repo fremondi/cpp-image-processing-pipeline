@@ -10,7 +10,7 @@
 #include <array>
 #include <chrono>
 #include <cmath>
-#include <iomanip>
+#include <cstdio>
 #include <iostream>
 #include <numeric>
 #include <stdexcept>
@@ -277,13 +277,18 @@ void printResult(const BenchmarkResult& result)
     const double deltaMs = result.baselineMs - result.currentMs;
     const double speedup = (result.currentMs > 0.0) ? (result.baselineMs / result.currentMs) : 0.0;
 
-    std::cout << std::left << std::setw(18) << result.name
-              << std::right << std::fixed << std::setprecision(2)
-              << std::setw(12) << result.baselineMs
-              << std::setw(12) << result.currentMs
-              << std::setw(12) << deltaMs
-              << std::setw(10) << speedup
-              << "\n";
+    char line[160];
+    std::snprintf(
+        line,
+        sizeof(line),
+        "%-18s%12.2f%12.2f%12.2f%10.2f\n",
+        result.name.c_str(),
+        result.baselineMs,
+        result.currentMs,
+        deltaMs,
+        speedup
+    );
+    std::cout << line;
 }
 
 } // namespace
@@ -330,12 +335,18 @@ int main()
         };
 
         std::cout << "Filter speed comparison benchmark (" << repeats << " runs averaged)\n";
-        std::cout << std::left << std::setw(18) << "Filter"
-                  << std::right << std::setw(12) << "Baseline"
-                  << std::setw(12) << "Current"
-                  << std::setw(12) << "Delta"
-                  << std::setw(10) << "xFaster"
-                  << "\n";
+        char header[160];
+        std::snprintf(
+            header,
+            sizeof(header),
+            "%-18s%12s%12s%12s%10s\n",
+            "Filter",
+            "Baseline",
+            "Current",
+            "Delta",
+            "xFaster"
+        );
+        std::cout << header;
 
         for (const BenchmarkResult& result : results) {
             printResult(result);
