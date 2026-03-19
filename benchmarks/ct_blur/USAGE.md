@@ -1,0 +1,40 @@
+# CT Blur Benchmark Usage
+
+This folder benchmarks real scan stacks from `Scans/confuciusornis` and `Scans/fracture`
+rather than a synthetic volume.
+
+The benchmark loads each scan stack, extracts centered cubic crops with increasing edge lengths,
+and generates separate edge-space and voxel-space plots for each dataset.
+
+## Files
+
+- `blur3d_benchmark.cpp`: runs Gaussian and median 3D blur timings and writes a CSV file
+- `run_blur3d_benchmark.sh`: compiles the benchmark and generates fresh results
+- `plot_blur3d.py`: turns the CSV into SVG log-log plots without third-party Python packages
+
+## Typical usage
+
+```bash
+bash benchmarks/ct_blur/run_blur3d_benchmark.sh
+```
+
+That generates:
+
+- `benchmarks/ct_blur/results/confuciusornis_blur3d_runtime.csv`
+- `benchmarks/ct_blur/results/confuciusornis_blur3d_runtime_by_edge.svg`
+- `benchmarks/ct_blur/results/confuciusornis_blur3d_runtime_by_voxels.svg`
+- `benchmarks/ct_blur/results/fracture_blur3d_runtime.csv`
+- `benchmarks/ct_blur/results/fracture_blur3d_runtime_by_edge.svg`
+- `benchmarks/ct_blur/results/fracture_blur3d_runtime_by_voxels.svg`
+
+To override the measured cube sizes or repetition count:
+
+```bash
+bash benchmarks/ct_blur/run_blur3d_benchmark.sh --repeats 5
+```
+
+If you want to regenerate only one plot style manually:
+
+```bash
+python3 benchmarks/ct_blur/plot_blur3d.py benchmarks/ct_blur/results/confuciusornis_blur3d_runtime.csv /tmp/confuciusornis_blur3d_runtime_by_voxels.svg --x-field total_voxels --dataset-label confuciusornis
+```
