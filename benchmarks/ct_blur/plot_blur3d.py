@@ -24,7 +24,6 @@ X_AXIS_OPTIONS = {
     },
 }
 
-
 def read_rows(path: pathlib.Path):
     with path.open(newline="", encoding="utf-8") as handle:
         reader = csv.DictReader(handle)
@@ -95,16 +94,7 @@ def build_ticks(low: float, high: float):
 
 def build_x_ticks(rows, x_field: str, low: float, high: float):
     if x_field == "edge_length":
-        measured_values = sorted({row[x_field] for row in rows})
-
-        if len(measured_values) <= 10:
-            return measured_values, []
-
-        labeled_values = measured_values[::2]
-        if labeled_values[-1] != measured_values[-1]:
-            labeled_values.append(measured_values[-1])
-
-        return labeled_values, []
+        return build_ticks(low, high)
 
     return build_ticks(low, high)
 
@@ -126,7 +116,7 @@ def format_tick(value: float, axis: str, x_field: str) -> str:
     if axis == "y":
         return format_scientific(value)
 
-    if x_field == "total_voxels":
+    if x_field in {"edge_length", "total_voxels"}:
         return format_scientific(value)
 
     return str(int(value)) if value.is_integer() else f"{value:g}"
@@ -156,24 +146,28 @@ def points(rows, x_field, y_field, x_min, x_max, y_min, y_max):
     return result
 
 
-def polyline(point_rows, color: str):
+def polyline(point_rows, color: str, dashed: bool = False):
     pairs = " ".join(f"{x:.2f},{y:.2f}" for x, y, _ in point_rows)
+    dash_attr = ' stroke-dasharray="8 6"' if dashed else ""
     return (
-        f'<polyline fill="none" stroke="{color}" stroke-width="3" '
+        f'<polyline fill="none" stroke="{color}" stroke-width="3"{dash_attr} '
         f'stroke-linejoin="round" stroke-linecap="round" points="{pairs}" />'
     )
 
 
-def circles(point_rows, color: str, label: str, field: str):
+def circles(point_rows, color: str, label: str, field: str, hollow: bool = False):
     items = []
 
     for x, y, row in point_rows:
+        qualifier = "extrapolated, " if row.get("extrapolated") else ""
         tooltip = (
-            f"{label}: edge={int(row['edge_length'])}, voxels={int(row['total_voxels'])}, "
+            f"{label}: {qualifier}edge={int(row['edge_length'])}, voxels={int(row['total_voxels'])}, "
             f"time={row[field]:.6f}s"
         )
+        fill = "#fffdf8" if hollow else color
+        stroke = color
         items.append(
-            f'<circle cx="{x:.2f}" cy="{y:.2f}" r="5" fill="{color}">'
+            f'<circle cx="{x:.2f}" cy="{y:.2f}" r="5" fill="{fill}" stroke="{stroke}" stroke-width="2">'
             f"<title>{svg_escape(tooltip)}</title></circle>"
         )
 
@@ -200,7 +194,8 @@ def main():
         print(f"Unsupported x-axis field: {x_field}", file=sys.stderr)
         sys.exit(1)
 
-    rows = read_rows(input_path)
+    measured_rows = read_rows(input_path)
+    rows = measured_rows
 
     # The CSV stores both geometric size and total voxel count, which lets us
     # redraw the same benchmark data with different x-axis interpretations.
@@ -208,17 +203,20 @@ def main():
     raw_x_max = max(row[x_field] for row in rows)
     raw_y_min = min(min(row["gaussian_seconds"], row["median_seconds"]) for row in rows)
     raw_y_max = max(max(row["gaussian_seconds"], row["median_seconds"]) for row in rows)
-    # Keep the y-axis on full decades, but use tighter log padding on x so the
-    # edge plot does not waste most of its width on empty space.
-    x_min, x_max = padded_log_bounds(raw_x_min, raw_x_max, 0.08)
+    # Keep the edge plot on full decades so its x-axis reads like a standard
+    # log-log plot (1e0, 1e1, 1e2). The voxel plot keeps tighter padding.
+    if x_field == "edge_length":
+        x_min, x_max = snap_log_bounds(raw_x_min, raw_x_max)
+    else:
+        x_min, x_max = padded_log_bounds(raw_x_min, raw_x_max, 0.08)
     y_min, y_max = snap_log_bounds(raw_y_min, raw_y_max)
 
     x_major_ticks, x_minor_ticks = build_x_ticks(rows, x_field, x_min, x_max)
     y_major_ticks, y_minor_ticks = build_ticks(y_min, y_max)
-    gaussian_points = points(rows, x_field, "gaussian_seconds", x_min, x_max, y_min, y_max)
-    median_points = points(rows, x_field, "median_seconds", x_min, x_max, y_min, y_max)
-    gaussian_slope = regression_slope(rows, x_field, "gaussian_seconds")
-    median_slope = regression_slope(rows, x_field, "median_seconds")
+    gaussian_measured_points = points(measured_rows, x_field, "gaussian_seconds", x_min, x_max, y_min, y_max)
+    median_measured_points = points(measured_rows, x_field, "median_seconds", x_min, x_max, y_min, y_max)
+    gaussian_slope = regression_slope(measured_rows, x_field, "gaussian_seconds")
+    median_slope = regression_slope(measured_rows, x_field, "median_seconds")
 
     plot_width = WIDTH - MARGIN_LEFT - MARGIN_RIGHT
     plot_height = HEIGHT - MARGIN_TOP - MARGIN_BOTTOM
@@ -298,10 +296,10 @@ def main():
         handle.write(
             f'<line x1="{MARGIN_LEFT}" y1="{MARGIN_TOP}" x2="{MARGIN_LEFT}" y2="{bottom}" stroke="#7d6a55" stroke-width="2" />\n'
         )
-        handle.write(polyline(gaussian_points, "#006d77") + "\n")
-        handle.write(polyline(median_points, "#c04b32") + "\n")
-        handle.write(circles(gaussian_points, "#006d77", "Gaussian 3D blur", "gaussian_seconds") + "\n")
-        handle.write(circles(median_points, "#c04b32", "Median 3D blur", "median_seconds") + "\n")
+        handle.write(polyline(gaussian_measured_points, "#006d77") + "\n")
+        handle.write(polyline(median_measured_points, "#c04b32") + "\n")
+        handle.write(circles(gaussian_measured_points, "#006d77", "Gaussian 3D blur", "gaussian_seconds") + "\n")
+        handle.write(circles(median_measured_points, "#c04b32", "Median 3D blur", "median_seconds") + "\n")
         handle.write(
             f'<rect x="{WIDTH - 292}" y="58" width="242" height="90" rx="10" fill="#fffdf8" stroke="#d8ccb8" />\n'
         )
