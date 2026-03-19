@@ -101,14 +101,25 @@ void blurAlongX(const Volume& input, Volume& output, const std::vector<float>& k
             const int rowBase = y * rowStride;
             for (int x = 0; x < width; ++x) {
                 const int pixelBase = rowBase + x * channels;
+                const bool needsClampX = x < radius || x >= width - radius;
                 for (int c = 0; c < channels; ++c) {
                     float sum = 0.0f;
 
-                    AP_OMP_SIMD_REDUCTION_PLUS(sum)
-                    for (int kernelIndex = 0; kernelIndex < static_cast<int>(kernel.size()); ++kernelIndex) {
-                        const int dx = kernelIndex - radius;
-                        const int nx = clampIndex(x + dx, 0, width - 1);
-                        sum += kernel[kernelIndex] * static_cast<float>(srcSlice[rowBase + nx * channels + c]);
+                    if (needsClampX) {
+                        AP_OMP_SIMD_REDUCTION_PLUS(sum)
+                        for (int kernelIndex = 0; kernelIndex < static_cast<int>(kernel.size()); ++kernelIndex) {
+                            const int dx = kernelIndex - radius;
+                            const int nx = clampIndex(x + dx, 0, width - 1);
+                            sum += kernel[kernelIndex] *
+                                   static_cast<float>(srcSlice[rowBase + nx * channels + c]);
+                        }
+                    } else {
+                        AP_OMP_SIMD_REDUCTION_PLUS(sum)
+                        for (int kernelIndex = 0; kernelIndex < static_cast<int>(kernel.size()); ++kernelIndex) {
+                            const int dx = kernelIndex - radius;
+                            sum += kernel[kernelIndex] *
+                                   static_cast<float>(srcSlice[rowBase + (x + dx) * channels + c]);
+                        }
                     }
 
                     const int value = std::clamp(
@@ -138,17 +149,27 @@ void blurAlongY(const Volume& input, Volume& output, const std::vector<float>& k
         const unsigned char* srcSlice = input.slice(z).data();
         unsigned char* dstSlice = output.slice(z).data();
         for (int y = 0; y < height; ++y) {
+            const bool needsClampY = y < radius || y >= height - radius;
             for (int x = 0; x < width; ++x) {
                 const int pixelBase = (y * width + x) * channels;
                 for (int c = 0; c < channels; ++c) {
                     float sum = 0.0f;
 
-                    AP_OMP_SIMD_REDUCTION_PLUS(sum)
-                    for (int kernelIndex = 0; kernelIndex < static_cast<int>(kernel.size()); ++kernelIndex) {
-                        const int dy = kernelIndex - radius;
-                        const int ny = clampIndex(y + dy, 0, height - 1);
-                        sum += kernel[kernelIndex] *
-                               static_cast<float>(srcSlice[ny * rowStride + x * channels + c]);
+                    if (needsClampY) {
+                        AP_OMP_SIMD_REDUCTION_PLUS(sum)
+                        for (int kernelIndex = 0; kernelIndex < static_cast<int>(kernel.size()); ++kernelIndex) {
+                            const int dy = kernelIndex - radius;
+                            const int ny = clampIndex(y + dy, 0, height - 1);
+                            sum += kernel[kernelIndex] *
+                                   static_cast<float>(srcSlice[ny * rowStride + x * channels + c]);
+                        }
+                    } else {
+                        AP_OMP_SIMD_REDUCTION_PLUS(sum)
+                        for (int kernelIndex = 0; kernelIndex < static_cast<int>(kernel.size()); ++kernelIndex) {
+                            const int dy = kernelIndex - radius;
+                            sum += kernel[kernelIndex] *
+                                   static_cast<float>(srcSlice[(y + dy) * rowStride + x * channels + c]);
+                        }
                     }
 
                     const int value = std::clamp(
@@ -182,6 +203,7 @@ void blurAlongZ(const Volume& input, Volume& output, const std::vector<float>& k
 
     for (int z = 0; z < depth; ++z) {
         unsigned char* dstSlice = output.slice(z).data();
+        const bool needsClampZ = z < radius || z >= depth - radius;
         for (int y = 0; y < height; ++y) {
             const int rowBase = y * rowStride;
             for (int x = 0; x < width; ++x) {
@@ -189,12 +211,21 @@ void blurAlongZ(const Volume& input, Volume& output, const std::vector<float>& k
                 for (int c = 0; c < channels; ++c) {
                     float sum = 0.0f;
 
-                    AP_OMP_SIMD_REDUCTION_PLUS(sum)
-                    for (int kernelIndex = 0; kernelIndex < static_cast<int>(kernel.size()); ++kernelIndex) {
-                        const int dz = kernelIndex - radius;
-                        const int nz = clampIndex(z + dz, 0, depth - 1);
-                        sum += kernel[kernelIndex] *
-                               static_cast<float>(srcSlices[nz][pixelBase + c]);
+                    if (needsClampZ) {
+                        AP_OMP_SIMD_REDUCTION_PLUS(sum)
+                        for (int kernelIndex = 0; kernelIndex < static_cast<int>(kernel.size()); ++kernelIndex) {
+                            const int dz = kernelIndex - radius;
+                            const int nz = clampIndex(z + dz, 0, depth - 1);
+                            sum += kernel[kernelIndex] *
+                                   static_cast<float>(srcSlices[nz][pixelBase + c]);
+                        }
+                    } else {
+                        AP_OMP_SIMD_REDUCTION_PLUS(sum)
+                        for (int kernelIndex = 0; kernelIndex < static_cast<int>(kernel.size()); ++kernelIndex) {
+                            const int dz = kernelIndex - radius;
+                            sum += kernel[kernelIndex] *
+                                   static_cast<float>(srcSlices[z + dz][pixelBase + c]);
+                        }
                     }
 
                     const int value = std::clamp(

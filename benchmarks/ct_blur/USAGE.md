@@ -13,6 +13,8 @@ temporary voxel window before selecting the median.
 The 3D Gaussian blur keeps its separable X/Y/Z structure, but now reuses
 intermediate scratch volumes across passes so benchmark results better reflect
 the filter arithmetic instead of repeated allocation overhead.
+It also uses dedicated interior fast paths so most voxels avoid per-sample
+boundary clamping and only true border regions pay that cost.
 
 ## Files
 
