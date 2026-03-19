@@ -87,6 +87,7 @@ This project uses Doxygen for documentation. To regenerate the local HTML websit
 ```bash
 doxygen Doxyfile
 ```
+You can also find pregenerated autodocs in the html/ folder of the project root. Open the index.html file in your browser of choice to view the documentation for this project.
 
 ## Acknowledgments
 Image loading and saving is powered by the [stb_image and stb_image_write](https://github.com/nothings/stb) single-file public domain libraries for C/C++.
