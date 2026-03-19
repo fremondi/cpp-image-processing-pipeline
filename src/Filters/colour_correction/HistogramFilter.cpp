@@ -12,6 +12,7 @@
 #include "Image/Image.h"
 #include "Utils/HSV_HSL.h"
 
+#include <array>
 #include <algorithm>
 #include <cmath>
 #include <stdexcept>
@@ -23,10 +24,11 @@ namespace {
  * @brief Computes the frequency histogram of an array of intensity values.
  * @return A vector of size 256 containing the counts of each intensity [0-255].
  */
-std::vector<int> computeHistogram(const std::vector<unsigned char>& values)
+std::array<int, 256> computeHistogram(const unsigned char* values, std::size_t count)
 {
-    std::vector<int> hist(256, 0);
-    for (unsigned char value : values) {
+    std::array<int, 256> hist = {};
+    for (std::size_t index = 0; index < count; ++index) {
+        const unsigned char value = values[index];
         hist[value]++;
     }
     return hist;
@@ -35,13 +37,9 @@ std::vector<int> computeHistogram(const std::vector<unsigned char>& values)
 /**
  * @brief Computes the Cumulative Distribution Function (CDF) from a histogram.
  */
-std::vector<int> computeCDF(const std::vector<int>& hist)
+std::array<int, 256> computeCDF(const std::array<int, 256>& hist)
 {
-    if (hist.size() != 256) {
-        throw std::runtime_error("computeCDF: histogram size must be 256");
-    }
-
-    std::vector<int> cdf(256, 0);
+    std::array<int, 256> cdf = {};
     cdf[0] = hist[0];
 
     for (int i = 1; i < 256; i++) {
@@ -54,17 +52,13 @@ std::vector<int> computeCDF(const std::vector<int>& hist)
 /**
  * @brief Builds a look-up table (LUT) mapping old intensities to new equalised intensities.
  */
-std::vector<unsigned char> buildEqualisationMap(const std::vector<int>& cdf, int totalPixels)
+std::array<unsigned char, 256> buildEqualisationMap(const std::array<int, 256>& cdf, int totalPixels)
 {
-    if (cdf.size() != 256) {
-        throw std::runtime_error("buildEqualisationMap: CDF size must be 256");
-    }
-
     if (totalPixels <= 0) {
         throw std::runtime_error("buildEqualisationMap: totalPixels must be positive");
     }
 
-    std::vector<unsigned char> mapping(256, 0);
+    std::array<unsigned char, 256> mapping = {};
 
     int cdfMin = 0;
     bool found = false;
@@ -121,31 +115,15 @@ void equaliseGreyscaleImage(Image& image)
         throw std::runtime_error("equaliseGreyscaleImage: image is not greyscale");
     }
 
-    int width = image.width();
-    int height = image.height();
-    int totalPixels = width * height;
+    const int totalPixels = image.width() * image.height();
+    unsigned char* pixels = image.data();
 
-    std::vector<unsigned char> values;
-    values.reserve(totalPixels);
+    const std::array<int, 256> hist = computeHistogram(pixels, image.size());
+    const std::array<int, 256> cdf = computeCDF(hist);
+    const std::array<unsigned char, 256> mapping = buildEqualisationMap(cdf, totalPixels);
 
-    // Extract intensity values
-    for (int y = 0; y < height; y++) {
-        for (int x = 0; x < width; x++) {
-            values.push_back(image.at(x, y, 0));
-        }
-    }
-
-    // Compute histogram, CDF, and generate the LUT
-    std::vector<int> hist = computeHistogram(values);
-    std::vector<int> cdf = computeCDF(hist);
-    std::vector<unsigned char> mapping = buildEqualisationMap(cdf, totalPixels);
-
-    // Apply the mapping back to the image
-    for (int y = 0; y < height; y++) {
-        for (int x = 0; x < width; x++) {
-            unsigned char& pixel = image.at(x, y, 0);
-            pixel = mapping[pixel];
-        }
+    for (std::size_t index = 0; index < image.size(); ++index) {
+        pixels[index] = mapping[pixels[index]];
     }
 }
 
@@ -166,72 +144,79 @@ void equaliseRGBImage(Image& image, const std::string& colourspace)
         throw std::runtime_error("equaliseRGBImage: colourspace must be HSV or HSL");
     }
 
-    int width = image.width();
-    int height = image.height();
-    int totalPixels = width * height;
+    const int width = image.width();
+    const int height = image.height();
+    const int totalPixels = width * height;
+    const int channels = image.channels();
+    unsigned char* pixels = image.data();
 
-    std::vector<unsigned char> values;
-    values.reserve(totalPixels);
+    std::vector<float> cachedHues(totalPixels, 0.0f);
+    std::vector<float> cachedSaturations(totalPixels, 0.0f);
+    std::vector<unsigned char> intensities(totalPixels, 0);
+    std::array<int, 256> hist = {};
 
-    // Pass 1: Convert RGB to requested colourspace and extract the intensity channel (V or L)
-    for (int y = 0; y < height; y++) {
-        for (int x = 0; x < width; x++) {
-            unsigned char r = image.at(x, y, 0);
-            unsigned char g = image.at(x, y, 1);
-            unsigned char b = image.at(x, y, 2);
+    // Cache H/S plus the equalised intensity input so we do not convert the
+    // same pixel to HSV/HSL twice.
+    for (int pixelIndex = 0; pixelIndex < totalPixels; ++pixelIndex) {
+        const int base = pixelIndex * channels;
+        const unsigned char r = pixels[base];
+        const unsigned char g = pixels[base + 1];
+        const unsigned char b = pixels[base + 2];
 
-            unsigned char value = 0;
-
-            if (colourspace == "HSV") {
-                float h, s, v;
-                HSV::RGBtoHSV(r, g, b, h, s, v);
-                value = static_cast<unsigned char>(std::round(v * 255.0f));
-            } else {
-                float h, s, l;
-                HSV::RGBtoHSL(r, g, b, h, s, l);
-                value = static_cast<unsigned char>(std::round(l * 255.0f));
-            }
-
-            values.push_back(value);
+        if (colourspace == "HSV") {
+            float h = 0.0f;
+            float s = 0.0f;
+            float v = 0.0f;
+            HSV::RGBtoHSV(r, g, b, h, s, v);
+            cachedHues[pixelIndex] = h;
+            cachedSaturations[pixelIndex] = s;
+            intensities[pixelIndex] = static_cast<unsigned char>(std::round(v * 255.0f));
+        } else {
+            float h = 0.0f;
+            float s = 0.0f;
+            float l = 0.0f;
+            HSV::RGBtoHSL(r, g, b, h, s, l);
+            cachedHues[pixelIndex] = h;
+            cachedSaturations[pixelIndex] = s;
+            intensities[pixelIndex] = static_cast<unsigned char>(std::round(l * 255.0f));
         }
+
+        ++hist[intensities[pixelIndex]];
     }
 
-    // Compute histogram, CDF, and generate the LUT based on the intensity channel
-    std::vector<int> hist = computeHistogram(values);
-    std::vector<int> cdf = computeCDF(hist);
-    std::vector<unsigned char> mapping = buildEqualisationMap(cdf, totalPixels);
+    const std::array<int, 256> cdf = computeCDF(hist);
+    const std::array<unsigned char, 256> mapping = buildEqualisationMap(cdf, totalPixels);
 
-    // Pass 2: Apply the equalised mapping and convert back to RGB
-    for (int y = 0; y < height; y++) {
-        for (int x = 0; x < width; x++) {
-            unsigned char r = image.at(x, y, 0);
-            unsigned char g = image.at(x, y, 1);
-            unsigned char b = image.at(x, y, 2);
+    for (int pixelIndex = 0; pixelIndex < totalPixels; ++pixelIndex) {
+        const int base = pixelIndex * channels;
+        unsigned char r = pixels[base];
+        unsigned char g = pixels[base + 1];
+        unsigned char b = pixels[base + 2];
+        const float mappedIntensity = mapping[intensities[pixelIndex]] / 255.0f;
 
-            if (colourspace == "HSV") {
-                float h, s, v;
-                HSV::RGBtoHSV(r, g, b, h, s, v);
-
-                unsigned char oldValue = static_cast<unsigned char>(std::round(v * 255.0f));
-                unsigned char newValue = mapping[oldValue];
-                float newV = newValue / 255.0f;
-
-                HSV::HSVtoRGB(h, s, newV, r, g, b);
-            } else {
-                float h, s, l;
-                HSV::RGBtoHSL(r, g, b, h, s, l);
-
-                unsigned char oldValue = static_cast<unsigned char>(std::round(l * 255.0f));
-                unsigned char newValue = mapping[oldValue];
-                float newL = newValue / 255.0f;
-
-                HSV::HSLtoRGB(h, s, newL, r, g, b);
-            }
-
-            image.at(x, y, 0) = r;
-            image.at(x, y, 1) = g;
-            image.at(x, y, 2) = b;
+        if (colourspace == "HSV") {
+            HSV::HSVtoRGB(
+                cachedHues[pixelIndex],
+                cachedSaturations[pixelIndex],
+                mappedIntensity,
+                r,
+                g,
+                b
+            );
+        } else {
+            HSV::HSLtoRGB(
+                cachedHues[pixelIndex],
+                cachedSaturations[pixelIndex],
+                mappedIntensity,
+                r,
+                g,
+                b
+            );
         }
+
+        pixels[base] = r;
+        pixels[base + 1] = g;
+        pixels[base + 2] = b;
     }
 }
 
