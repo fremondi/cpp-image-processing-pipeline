@@ -1,4 +1,5 @@
 #include "Utils/Convolution.h"
+#include "Utils/Simd.h"
 #include <stdexcept>
 #include <cmath>
 #include <algorithm>
@@ -73,13 +74,15 @@ void Convolution::apply(
                 const int kernelRow = (ky + offset) * kWidth;
                 const int srcRowBase = sampleY * rowStride;
 
-                for (int kx = -offset; kx <= offset; ++kx) {
+                AP_OMP_SIMD_REDUCTION_PLUS(sum)
+                for (int kernelX = 0; kernelX < kWidth; ++kernelX) {
                     // Interior pixels skip clamping because every sample is known in-bounds.
+                    const int kx = kernelX - offset;
                     const int sampleX = clampEdges
                         ? std::clamp(x + kx, 0, width - 1)
                         : (x + kx);
                     const int srcIndex = srcRowBase + sampleX * channels + c;
-                    const float weight = flatKernel[kernelRow + (kx + offset)];
+                    const float weight = flatKernel[kernelRow + kernelX];
                     sum += static_cast<float>(src[srcIndex]) * weight;
                 }
             }

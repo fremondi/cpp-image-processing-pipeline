@@ -1,5 +1,6 @@
 #include "Filters/colour_correction/BrightnessFilter.h"
 #include "Image/Image.h"
+#include "Utils/Simd.h"
 
 #include <algorithm>
 #include <cstddef>
@@ -58,14 +59,12 @@ void BrightnessFilter::apply(Image& image)
 {
     const int brightnessOffset = autoMode_ ? computeAutoOffset(image) : offset_;
 
-    for (int y = 0; y < image.height(); ++y) {
-        for (int x = 0; x < image.width(); ++x) {
-            for (int channel = 0; channel < image.channels(); ++channel) {
-                const int adjustedValue =
-                    static_cast<int>(image.at(x, y, channel)) + brightnessOffset;
+    unsigned char* pixels = image.data();
+    const std::size_t pixelCount = image.size();
 
-                image.at(x, y, channel) = clampToByte(adjustedValue);
-            }
-        }
+    AP_OMP_SIMD
+    for (std::size_t index = 0; index < pixelCount; ++index) {
+        const int adjustedValue = static_cast<int>(pixels[index]) + brightnessOffset;
+        pixels[index] = clampToByte(adjustedValue);
     }
 }

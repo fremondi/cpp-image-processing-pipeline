@@ -1,5 +1,6 @@
 #include "Filters/blur/GaussianBlurFilter.h"
 #include "Image/Image.h"
+#include "Utils/Simd.h"
 #include <algorithm>
 #include <vector>
 #include <cmath>
@@ -84,10 +85,12 @@ void GaussianBlurFilter::apply(Image& image) {
             for (int c = 0; c < channels; ++c) {
                 float sum = 0.0f;
 
-                for (int dx = -radius; dx <= radius; ++dx) {
+                AP_OMP_SIMD_REDUCTION_PLUS(sum)
+                for (int kernelIndex = 0; kernelIndex < kernelSize(); ++kernelIndex) {
+                    const int dx = kernelIndex - radius;
                     const int sampleX = clampIndex(x + dx, 0, width - 1);
                     const int srcIndex = rowBase + sampleX * channels + c;
-                    sum += static_cast<float>(src[srcIndex]) * kernel[dx + radius];
+                    sum += static_cast<float>(src[srcIndex]) * kernel[kernelIndex];
                 }
 
                 horizontalPass[static_cast<std::size_t>(pixelBase + c)] = sum;
@@ -106,10 +109,12 @@ void GaussianBlurFilter::apply(Image& image) {
             for (int c = 0; c < channels; ++c) {
                 float sum = 0.0f;
 
-                for (int dy = -radius; dy <= radius; ++dy) {
+                AP_OMP_SIMD_REDUCTION_PLUS(sum)
+                for (int kernelIndex = 0; kernelIndex < kernelSize(); ++kernelIndex) {
+                    const int dy = kernelIndex - radius;
                     const int sampleY = clampIndex(y + dy, 0, height - 1);
                     const int sampleIndex = (sampleY * width + x) * channels + c;
-                    sum += horizontalPass[static_cast<std::size_t>(sampleIndex)] * kernel[dy + radius];
+                    sum += horizontalPass[static_cast<std::size_t>(sampleIndex)] * kernel[kernelIndex];
                 }
 
                 const int value = std::clamp(
