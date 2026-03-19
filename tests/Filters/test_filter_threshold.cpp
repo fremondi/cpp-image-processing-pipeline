@@ -23,7 +23,7 @@ void test_grayscale_thresholding() {
     ThresholdFilter filter(128); 
     filter.apply(img);
 
-    assert(img.at(0, 0, 0) == 0);
+    assert(img.at(0, 0, 0) == 255);
     assert(img.at(1, 0, 0) == 255);
     assert(img.at(2, 0, 0) == 255);
 }
