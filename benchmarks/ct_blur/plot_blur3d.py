@@ -94,7 +94,8 @@ def build_ticks(low: float, high: float):
 
 def build_x_ticks(rows, x_field: str, low: float, high: float):
     if x_field == "edge_length":
-        return build_ticks(low, high)
+        measured_values = sorted({row[x_field] for row in rows})
+        return measured_values, []
 
     return build_ticks(low, high)
 
@@ -116,8 +117,13 @@ def format_tick(value: float, axis: str, x_field: str) -> str:
     if axis == "y":
         return format_scientific(value)
 
-    if x_field in {"edge_length", "total_voxels"}:
+    if x_field == "total_voxels":
         return format_scientific(value)
+
+    if x_field == "edge_length":
+        if value >= 10:
+            return format_scientific(value)
+        return str(int(value)) if value.is_integer() else f"{value:g}"
 
     return str(int(value)) if value.is_integer() else f"{value:g}"
 
@@ -203,10 +209,10 @@ def main():
     raw_x_max = max(row[x_field] for row in rows)
     raw_y_min = min(min(row["gaussian_seconds"], row["median_seconds"]) for row in rows)
     raw_y_max = max(max(row["gaussian_seconds"], row["median_seconds"]) for row in rows)
-    # Keep the edge plot on full decades so its x-axis reads like a standard
-    # log-log plot (1e0, 1e1, 1e2). The voxel plot keeps tighter padding.
+    # Keep the edge plot tightly padded around the measured range so the points
+    # sit centered, while preserving logarithmic spacing between powers of two.
     if x_field == "edge_length":
-        x_min, x_max = snap_log_bounds(raw_x_min, raw_x_max)
+        x_min, x_max = padded_log_bounds(raw_x_min, raw_x_max, 0.18)
     else:
         x_min, x_max = padded_log_bounds(raw_x_min, raw_x_max, 0.08)
     y_min, y_max = snap_log_bounds(raw_y_min, raw_y_max)
