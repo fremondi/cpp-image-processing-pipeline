@@ -59,27 +59,61 @@ def scale_log(value: float, low: float, high: float, span: float) -> float:
     return (math.log10(value) - math.log10(low)) / (math.log10(high) - math.log10(low)) * span
 
 
+def snap_log_bounds(low: float, high: float):
+    return 10 ** math.floor(math.log10(low)), 10 ** math.ceil(math.log10(high))
+
+
 def build_ticks(low: float, high: float):
     start_power = math.floor(math.log10(low))
     end_power = math.ceil(math.log10(high))
-    ticks = []
+    major_ticks = []
+    minor_ticks = []
 
     for power in range(start_power, end_power + 1):
         base = 10 ** power
-        for multiplier in (1, 2, 5):
+        for multiplier in range(1, 10):
             value = multiplier * base
             if low <= value <= high:
-                ticks.append(value)
+                if multiplier == 1:
+                    major_ticks.append(value)
+                else:
+                    minor_ticks.append(value)
 
-    return sorted(set(ticks))
+    return sorted(set(major_ticks)), sorted(set(minor_ticks))
 
 
-def format_tick(value: float) -> str:
-    if value >= 1 and value.is_integer():
-        return str(int(value))
-    if value >= 1:
-        return f"{value:g}"
-    return f"{value:.3g}"
+def format_scientific(value: float) -> str:
+    exponent = int(math.floor(math.log10(value)))
+    mantissa = value / (10 ** exponent)
+    rounded = round(mantissa)
+
+    if abs(mantissa - rounded) < 1e-9:
+        mantissa_text = str(int(rounded))
+    else:
+        mantissa_text = f"{mantissa:.1f}".rstrip("0").rstrip(".")
+
+    return f"{mantissa_text}e{exponent}"
+
+
+def format_tick(value: float, axis: str, x_field: str) -> str:
+    if axis == "y":
+        return format_scientific(value)
+
+    if x_field == "total_voxels":
+        return format_scientific(value)
+
+    return str(int(value)) if value.is_integer() else f"{value:g}"
+
+
+def regression_slope(rows, x_field: str, y_field: str) -> float:
+    log_x = [math.log10(row[x_field]) for row in rows]
+    log_y = [math.log10(row[y_field]) for row in rows]
+    mean_x = sum(log_x) / len(log_x)
+    mean_y = sum(log_y) / len(log_y)
+
+    numerator = sum((x - mean_x) * (y - mean_y) for x, y in zip(log_x, log_y))
+    denominator = sum((x - mean_x) ** 2 for x in log_x)
+    return numerator / denominator
 
 
 def points(rows, x_field, y_field, x_min, x_max, y_min, y_max):
@@ -143,15 +177,19 @@ def main():
 
     # The CSV stores both geometric size and total voxel count, which lets us
     # redraw the same benchmark data with different x-axis interpretations.
-    x_min = min(row[x_field] for row in rows)
-    x_max = max(row[x_field] for row in rows)
-    y_min = min(min(row["gaussian_seconds"], row["median_seconds"]) for row in rows)
-    y_max = max(max(row["gaussian_seconds"], row["median_seconds"]) for row in rows)
+    raw_x_min = min(row[x_field] for row in rows)
+    raw_x_max = max(row[x_field] for row in rows)
+    raw_y_min = min(min(row["gaussian_seconds"], row["median_seconds"]) for row in rows)
+    raw_y_max = max(max(row["gaussian_seconds"], row["median_seconds"]) for row in rows)
+    x_min, x_max = snap_log_bounds(raw_x_min, raw_x_max)
+    y_min, y_max = snap_log_bounds(raw_y_min, raw_y_max)
 
-    x_ticks = build_ticks(x_min, x_max)
-    y_ticks = build_ticks(y_min, y_max)
+    x_major_ticks, x_minor_ticks = build_ticks(x_min, x_max)
+    y_major_ticks, y_minor_ticks = build_ticks(y_min, y_max)
     gaussian_points = points(rows, x_field, "gaussian_seconds", x_min, x_max, y_min, y_max)
     median_points = points(rows, x_field, "median_seconds", x_min, x_max, y_min, y_max)
+    gaussian_slope = regression_slope(rows, x_field, "gaussian_seconds")
+    median_slope = regression_slope(rows, x_field, "median_seconds")
 
     plot_width = WIDTH - MARGIN_LEFT - MARGIN_RIGHT
     plot_height = HEIGHT - MARGIN_TOP - MARGIN_BOTTOM
@@ -171,22 +209,58 @@ def main():
 """
         )
 
-        for tick in x_ticks:
+        for tick in x_minor_ticks:
             x = MARGIN_LEFT + scale_log(tick, x_min, x_max, plot_width)
             handle.write(
-                f'<line x1="{x:.2f}" y1="{MARGIN_TOP}" x2="{x:.2f}" y2="{bottom}" stroke="#ece2d2" />\n'
+                f'<line x1="{x:.2f}" y1="{MARGIN_TOP}" x2="{x:.2f}" y2="{bottom}" stroke="#f3eadb" />\n'
             )
             handle.write(
-                f'<text x="{x:.2f}" y="{bottom + 24}" text-anchor="middle" font-size="14" font-family="sans-serif" fill="#584b3b">{format_tick(tick)}</text>\n'
+                f'<line x1="{x:.2f}" y1="{bottom}" x2="{x:.2f}" y2="{bottom + 6}" stroke="#b79f82" stroke-width="1" />\n'
+            )
+            handle.write(
+                f'<line x1="{x:.2f}" y1="{MARGIN_TOP - 6}" x2="{x:.2f}" y2="{MARGIN_TOP}" stroke="#b79f82" stroke-width="1" />\n'
             )
 
-        for tick in y_ticks:
-            y = bottom - scale_log(tick, y_min, y_max, plot_height)
+        for tick in x_major_ticks:
+            x = MARGIN_LEFT + scale_log(tick, x_min, x_max, plot_width)
             handle.write(
-                f'<line x1="{MARGIN_LEFT}" y1="{y:.2f}" x2="{right}" y2="{y:.2f}" stroke="#ece2d2" />\n'
+                f'<line x1="{x:.2f}" y1="{MARGIN_TOP}" x2="{x:.2f}" y2="{bottom}" stroke="#e6d8c2" />\n'
             )
             handle.write(
-                f'<text x="{MARGIN_LEFT - 12}" y="{y + 5:.2f}" text-anchor="end" font-size="14" font-family="sans-serif" fill="#584b3b">{format_tick(tick)}</text>\n'
+                f'<line x1="{x:.2f}" y1="{bottom}" x2="{x:.2f}" y2="{bottom + 10}" stroke="#8b755a" stroke-width="1.5" />\n'
+            )
+            handle.write(
+                f'<line x1="{x:.2f}" y1="{MARGIN_TOP - 10}" x2="{x:.2f}" y2="{MARGIN_TOP}" stroke="#8b755a" stroke-width="1.5" />\n'
+            )
+            handle.write(
+                f'<text x="{x:.2f}" y="{bottom + 24}" text-anchor="middle" font-size="14" font-family="sans-serif" fill="#584b3b">{format_tick(tick, "x", x_field)}</text>\n'
+            )
+
+        for tick in y_minor_ticks:
+            y = bottom - scale_log(tick, y_min, y_max, plot_height)
+            handle.write(
+                f'<line x1="{MARGIN_LEFT}" y1="{y:.2f}" x2="{right}" y2="{y:.2f}" stroke="#f3eadb" />\n'
+            )
+            handle.write(
+                f'<line x1="{MARGIN_LEFT - 6}" y1="{y:.2f}" x2="{MARGIN_LEFT}" y2="{y:.2f}" stroke="#b79f82" stroke-width="1" />\n'
+            )
+            handle.write(
+                f'<line x1="{right}" y1="{y:.2f}" x2="{right + 6}" y2="{y:.2f}" stroke="#b79f82" stroke-width="1" />\n'
+            )
+
+        for tick in y_major_ticks:
+            y = bottom - scale_log(tick, y_min, y_max, plot_height)
+            handle.write(
+                f'<line x1="{MARGIN_LEFT}" y1="{y:.2f}" x2="{right}" y2="{y:.2f}" stroke="#e6d8c2" />\n'
+            )
+            handle.write(
+                f'<line x1="{MARGIN_LEFT - 10}" y1="{y:.2f}" x2="{MARGIN_LEFT}" y2="{y:.2f}" stroke="#8b755a" stroke-width="1.5" />\n'
+            )
+            handle.write(
+                f'<line x1="{right}" y1="{y:.2f}" x2="{right + 10}" y2="{y:.2f}" stroke="#8b755a" stroke-width="1.5" />\n'
+            )
+            handle.write(
+                f'<text x="{MARGIN_LEFT - 14}" y="{y + 5:.2f}" text-anchor="end" font-size="14" font-family="sans-serif" fill="#584b3b">{format_tick(tick, "y", x_field)}</text>\n'
             )
 
         handle.write(
@@ -200,25 +274,31 @@ def main():
         handle.write(circles(gaussian_points, "#006d77", "Gaussian 3D blur", "gaussian_seconds") + "\n")
         handle.write(circles(median_points, "#c04b32", "Median 3D blur", "median_seconds") + "\n")
         handle.write(
-            f'<rect x="{WIDTH - 260}" y="58" width="210" height="62" rx="10" fill="#fffdf8" stroke="#d8ccb8" />\n'
+            f'<rect x="{WIDTH - 292}" y="58" width="242" height="90" rx="10" fill="#fffdf8" stroke="#d8ccb8" />\n'
         )
         handle.write(
-            f'<line x1="{WIDTH - 242}" y1="82" x2="{WIDTH - 192}" y2="82" stroke="#006d77" stroke-width="3" />\n'
+            f'<line x1="{WIDTH - 274}" y1="82" x2="{WIDTH - 224}" y2="82" stroke="#006d77" stroke-width="3" />\n'
         )
         handle.write(
-            f'<circle cx="{WIDTH - 217}" cy="82" r="5" fill="#006d77" />\n'
+            f'<circle cx="{WIDTH - 249}" cy="82" r="5" fill="#006d77" />\n'
         )
         handle.write(
-            f'<text x="{WIDTH - 180}" y="87" font-size="16" font-family="sans-serif" fill="#2f2419">Gaussian 3D blur</text>\n'
+            f'<text x="{WIDTH - 212}" y="87" font-size="16" font-family="sans-serif" fill="#2f2419">Gaussian 3D blur</text>\n'
         )
         handle.write(
-            f'<line x1="{WIDTH - 242}" y1="106" x2="{WIDTH - 192}" y2="106" stroke="#c04b32" stroke-width="3" />\n'
+            f'<text x="{WIDTH - 212}" y="106" font-size="13" font-family="sans-serif" fill="#6c5b4a">gradient ~= {gaussian_slope:.2f}</text>\n'
         )
         handle.write(
-            f'<circle cx="{WIDTH - 217}" cy="106" r="5" fill="#c04b32" />\n'
+            f'<line x1="{WIDTH - 274}" y1="122" x2="{WIDTH - 224}" y2="122" stroke="#c04b32" stroke-width="3" />\n'
         )
         handle.write(
-            f'<text x="{WIDTH - 180}" y="111" font-size="16" font-family="sans-serif" fill="#2f2419">Median 3D blur</text>\n'
+            f'<circle cx="{WIDTH - 249}" cy="122" r="5" fill="#c04b32" />\n'
+        )
+        handle.write(
+            f'<text x="{WIDTH - 212}" y="127" font-size="16" font-family="sans-serif" fill="#2f2419">Median 3D blur</text>\n'
+        )
+        handle.write(
+            f'<text x="{WIDTH - 212}" y="146" font-size="13" font-family="sans-serif" fill="#6c5b4a">gradient ~= {median_slope:.2f}</text>\n'
         )
         handle.write("</svg>\n")
 
