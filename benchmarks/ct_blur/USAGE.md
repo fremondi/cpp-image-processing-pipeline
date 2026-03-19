@@ -6,6 +6,19 @@ rather than a synthetic volume.
 The benchmark loads each scan stack, extracts centered cubic crops with increasing edge lengths,
 and generates separate edge-space and voxel-space plots for each dataset.
 
+The current 3D median blur implementation is optimized for 8-bit scan data by
+accumulating the neighbourhood histogram directly, which avoids building a
+temporary voxel window before selecting the median.
+For each output row it now slides that histogram across the x axis, so the
+filter updates only the outgoing and incoming voxel columns instead of
+recounting the full neighbourhood at every x position.
+
+The 3D Gaussian blur keeps its separable X/Y/Z structure, but now reuses
+intermediate scratch volumes across passes so benchmark results better reflect
+the filter arithmetic instead of repeated allocation overhead.
+It also uses dedicated interior fast paths so most voxels avoid per-sample
+boundary clamping and only true border regions pay that cost.
+
 ## Files
 
 - `blur3d_benchmark.cpp`: runs Gaussian and median 3D blur timings and writes a CSV file

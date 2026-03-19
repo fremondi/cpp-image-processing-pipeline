@@ -96,6 +96,11 @@ Some example commands are:
 ```
 This project supports many image processing operations, which can also be found listed in the [Command line options](command_line_options.md) file.
 
+For performance investigations on the volumetric blur filters, the repository
+also includes a dedicated benchmark workflow under
+`benchmarks/ct_blur/`. That benchmark exercises the 3D Gaussian and median
+blur implementations on real scan stacks rather than synthetic fixtures.
+
 ## Running the Test Suite
 
 This project additionally compiles a comprehensive suite of unit tests covering 2D filters, 3D projections, and edge-case handling. To run the tests, navigate to your `build` directory and use CTest:
