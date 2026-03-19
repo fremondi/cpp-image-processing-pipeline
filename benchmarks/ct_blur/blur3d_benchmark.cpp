@@ -17,9 +17,9 @@
 namespace {
 
 struct Config {
-    // Use a denser edge sweep so the log-log plots show more structure across
-    // the limited 32x32x32 CT fixture, especially near the smaller crops.
-    std::vector<int> sizes{4, 5, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32};
+    // Use doubling steps by default so neighboring x-values are evenly spaced
+    // in log space, which makes the scaling trend easier to read.
+    std::vector<int> sizes{2, 4, 8, 16, 32};
     int kernelSize = 3;
     float sigma = 1.0f;
     int repeats = 3;
@@ -78,7 +78,7 @@ Config parseArgs(int argc, char** argv)
         } else if (arg == "--help") {
             std::cout
                 << "Usage: blur3d_benchmark [options]\n"
-                << "  --sizes 4,5,6,8,10,12,...,32\n"
+                << "  --sizes 2,4,8,16,32\n"
                 << "  --kernel 3\n"
                 << "  --sigma 1.0\n"
                 << "  --repeats 3\n"
