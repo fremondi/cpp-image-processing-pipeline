@@ -14,10 +14,9 @@
 #include <cmath>
 #include <algorithm>
 
-void Convolution::applyFlat(
+void Convolution::apply(
     Image& image,
-    const std::vector<float>& flatKernel,
-    int kernelSize,
+    const std::vector<std::vector<float>>& kernel,
     float scale,
     float bias
 ) {
@@ -25,20 +24,39 @@ void Convolution::applyFlat(
         return;
     }
 
-    if (kernelSize <= 0 || kernelSize % 2 == 0) {
-        throw std::invalid_argument("Convolution: Kernel size must be odd.");
-    }
-    if (static_cast<int>(flatKernel.size()) != kernelSize * kernelSize) {
-        throw std::invalid_argument("Convolution: Flattened kernel size does not match kernel dimensions.");
+    int kHeight = kernel.size();
+
+    if (kHeight == 0) {
+        throw std::invalid_argument("Convolution: Kernel cannot be empty.");
     }
 
-    const int offset = kernelSize / 2;
+    int kWidth = kernel[0].size();
+
+    if (kHeight != kWidth) {
+        throw std::invalid_argument("Convolution: Kernel must be square.");
+    }
+
+    if (kHeight % 2 == 0) {
+        throw std::invalid_argument("Convolution: Kernel size must be odd.");
+    }
+
+    const int offset = kHeight / 2;
 
     const int width = image.width();
     const int height = image.height();
     const int channels = image.channels();
     // Number of bytes between the start of adjacent rows in the interleaved buffer.
     const int rowStride = width * channels;
+
+    // Flatten the kernel once so the hot loop reads contiguous weights.
+    std::vector<float> flatKernel;
+    flatKernel.reserve(static_cast<std::size_t>(kHeight) * kWidth);
+    for (const auto& row : kernel) {
+        if (static_cast<int>(row.size()) != kWidth) {
+            throw std::invalid_argument("Convolution: Kernel rows must have equal width.");
+        }
+        flatKernel.insert(flatKernel.end(), row.begin(), row.end());
+    }
 
     // Write into a separate image so every output pixel sees the original input.
     Image result(width, height, channels);
@@ -63,11 +81,11 @@ void Convolution::applyFlat(
                 const int sampleY = clampEdges
                     ? std::clamp(y + ky, 0, height - 1)
                     : (y + ky);
-                const int kernelRow = (ky + offset) * kernelSize;
+                const int kernelRow = (ky + offset) * kWidth;
                 const int srcRowBase = sampleY * rowStride;
 
                 AP_OMP_SIMD_REDUCTION_PLUS(sum)
-                for (int kernelX = 0; kernelX < kernelSize; ++kernelX) {
+                for (int kernelX = 0; kernelX < kWidth; ++kernelX) {
                     // Interior pixels skip clamping because every sample is known in-bounds.
                     const int kx = kernelX - offset;
                     const int sampleX = clampEdges
@@ -110,40 +128,4 @@ void Convolution::applyFlat(
 
     // Move result back into original image
     image = std::move(result);
-}
-
-void Convolution::apply(
-    Image& image,
-    const std::vector<std::vector<float>>& kernel,
-    float scale,
-    float bias
-) {
-    const int kHeight = kernel.size();
-
-    if (kHeight == 0) {
-        throw std::invalid_argument("Convolution: Kernel cannot be empty.");
-    }
-
-    const int kWidth = kernel[0].size();
-
-    if (kHeight != kWidth) {
-        throw std::invalid_argument("Convolution: Kernel must be square.");
-    }
-
-    if (kHeight % 2 == 0) {
-        throw std::invalid_argument("Convolution: Kernel size must be odd.");
-    }
-
-    // Flatten once here, then hand off to the shared hot path so callers with
-    // cached kernels can bypass this setup work via applyFlat().
-    std::vector<float> flatKernel;
-    flatKernel.reserve(static_cast<std::size_t>(kHeight) * kWidth);
-    for (const auto& row : kernel) {
-        if (static_cast<int>(row.size()) != kWidth) {
-            throw std::invalid_argument("Convolution: Kernel rows must have equal width.");
-        }
-        flatKernel.insert(flatKernel.end(), row.begin(), row.end());
-    }
-
-    applyFlat(image, flatKernel, kHeight, scale, bias);
 }
