@@ -5,10 +5,8 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 BUILD_DIR="$ROOT_DIR/benchmarks/ct_blur/build"
 RESULT_DIR="$ROOT_DIR/benchmarks/ct_blur/results"
 BINARY="$BUILD_DIR/blur3d_benchmark"
-CSV_PATH="$RESULT_DIR/blur3d_runtime.csv"
-SVG_EDGE_PATH="$RESULT_DIR/blur3d_runtime_by_edge.svg"
-SVG_VOXELS_PATH="$RESULT_DIR/blur3d_runtime_by_voxels.svg"
 LEGACY_SVG_PATH="$RESULT_DIR/blur3d_runtime.svg"
+DEFAULT_SIZES="2,4,8,16,32,64,128,256"
 
 mkdir -p "$BUILD_DIR" "$RESULT_DIR"
 rm -f "$LEGACY_SVG_PATH"
@@ -28,10 +26,42 @@ g++ \
   "$ROOT_DIR/src/Filters/volume_filters/VolumeGaussianBlurFilter.cpp" \
   -o "$BINARY"
 
-"$BINARY" "$@"
-python3 "$ROOT_DIR/benchmarks/ct_blur/plot_blur3d.py" "$CSV_PATH" "$SVG_EDGE_PATH"
-python3 "$ROOT_DIR/benchmarks/ct_blur/plot_blur3d.py" "$CSV_PATH" "$SVG_VOXELS_PATH" --x-field total_voxels
+USER_ARGS=("$@")
+HAS_SIZES=0
+for ((i = 0; i < ${#USER_ARGS[@]}; ++i)); do
+  if [[ "${USER_ARGS[i]}" == "--sizes" ]]; then
+    HAS_SIZES=1
+    break
+  fi
+done
 
-printf 'CSV: %s\n' "$CSV_PATH"
-printf 'SVG (edge): %s\n' "$SVG_EDGE_PATH"
-printf 'SVG (voxels): %s\n' "$SVG_VOXELS_PATH"
+if [[ "$HAS_SIZES" -eq 0 ]]; then
+  USER_ARGS+=("--sizes" "$DEFAULT_SIZES")
+fi
+
+declare -a DATASETS=(
+  "confuciusornis|Scans/confuciusornis/confuYZ"
+  "fracture|Scans/fracture/granite1_"
+)
+
+for dataset in "${DATASETS[@]}"; do
+  IFS='|' read -r name prefix <<< "$dataset"
+  csv_path="$RESULT_DIR/${name}_blur3d_runtime.csv"
+  svg_edge_path="$RESULT_DIR/${name}_blur3d_runtime_by_edge.svg"
+  svg_voxels_path="$RESULT_DIR/${name}_blur3d_runtime_by_voxels.svg"
+
+  "$BINARY" "${USER_ARGS[@]}" --volume-prefix "$ROOT_DIR/$prefix" --output "$csv_path"
+  python3 "$ROOT_DIR/benchmarks/ct_blur/plot_blur3d.py" \
+    "$csv_path" \
+    "$svg_edge_path" \
+    --dataset-label "$name"
+  python3 "$ROOT_DIR/benchmarks/ct_blur/plot_blur3d.py" \
+    "$csv_path" \
+    "$svg_voxels_path" \
+    --x-field total_voxels \
+    --dataset-label "$name"
+
+  printf '%s CSV: %s\n' "$name" "$csv_path"
+  printf '%s SVG (edge): %s\n' "$name" "$svg_edge_path"
+  printf '%s SVG (voxels): %s\n' "$name" "$svg_voxels_path"
+done

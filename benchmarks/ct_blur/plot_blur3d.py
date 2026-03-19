@@ -15,7 +15,7 @@ MARGIN_BOTTOM = 90
 
 X_AXIS_OPTIONS = {
     "edge_length": {
-        "title": "3D Blur Runtime Scaling on CT Cubes",
+        "title": "3D Blur Runtime Scaling",
         "label": "Cube edge length from CT scan (log scale)",
     },
     "total_voxels": {
@@ -181,20 +181,34 @@ def circles(point_rows, color: str, label: str, field: str, hollow: bool = False
 
 
 def main():
-    if len(sys.argv) not in (3, 5):
-        print("Usage: plot_blur3d.py input.csv output.svg [--x-field edge_length|total_voxels]", file=sys.stderr)
+    if len(sys.argv) not in (3, 5, 7):
+        print(
+            "Usage: plot_blur3d.py input.csv output.svg [--x-field edge_length|total_voxels] "
+            "[--dataset-label label]",
+            file=sys.stderr,
+        )
         sys.exit(1)
 
     input_path = pathlib.Path(sys.argv[1])
     output_path = pathlib.Path(sys.argv[2])
     x_field = "edge_length"
+    dataset_label = ""
 
-    if len(sys.argv) == 5:
-        if sys.argv[3] != "--x-field":
-            print("Expected --x-field as the third argument.", file=sys.stderr)
+    extra_args = sys.argv[3:]
+    for index in range(0, len(extra_args), 2):
+        flag = extra_args[index]
+        if index + 1 >= len(extra_args):
+            print(f"Missing value for {flag}", file=sys.stderr)
             sys.exit(1)
 
-        x_field = sys.argv[4]
+        value = extra_args[index + 1]
+        if flag == "--x-field":
+            x_field = value
+        elif flag == "--dataset-label":
+            dataset_label = value
+        else:
+            print(f"Unknown option: {flag}", file=sys.stderr)
+            sys.exit(1)
 
     if x_field not in X_AXIS_OPTIONS:
         print(f"Unsupported x-axis field: {x_field}", file=sys.stderr)
@@ -232,11 +246,15 @@ def main():
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     with output_path.open("w", encoding="utf-8") as handle:
+        title = X_AXIS_OPTIONS[x_field]["title"]
+        if dataset_label:
+            title += f" for {dataset_label}"
+
         handle.write(
             f"""<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}">
 <rect width="100%" height="100%" fill="#fffaf3" />
 <rect x="{MARGIN_LEFT}" y="{MARGIN_TOP}" width="{plot_width}" height="{plot_height}" fill="#fffdf8" stroke="#d8ccb8" />
-<text x="{WIDTH / 2:.1f}" y="28" text-anchor="middle" font-size="24" font-family="sans-serif" fill="#2f2419">{X_AXIS_OPTIONS[x_field]["title"]}</text>
+<text x="{WIDTH / 2:.1f}" y="28" text-anchor="middle" font-size="24" font-family="sans-serif" fill="#2f2419">{title}</text>
 <text x="{WIDTH / 2:.1f}" y="{HEIGHT - 24}" text-anchor="middle" font-size="18" font-family="sans-serif" fill="#2f2419">{X_AXIS_OPTIONS[x_field]["label"]}</text>
 <text x="26" y="{HEIGHT / 2:.1f}" text-anchor="middle" font-size="18" font-family="sans-serif" fill="#2f2419" transform="rotate(-90 26 {HEIGHT / 2:.1f})">Time in seconds (log scale)</text>
 """

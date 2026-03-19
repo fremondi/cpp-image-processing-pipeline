@@ -1,9 +1,10 @@
 # CT Blur Benchmark Usage
 
-This folder benchmarks the real `Scans/TestVolume` fixture rather than a synthetic volume.
+This folder benchmarks real scan stacks from `Scans/confuciusornis` and `Scans/fracture`
+rather than a synthetic volume.
 
-The benchmark loads the full `32x32x32` scan stack and extracts centered cubic crops with
-increasing edge lengths, so both filters are measured on the same anatomy at multiple scales.
+The benchmark loads each scan stack, extracts centered cubic crops with increasing edge lengths,
+and generates separate edge-space and voxel-space plots for each dataset.
 
 ## Files
 
@@ -19,18 +20,21 @@ bash benchmarks/ct_blur/run_blur3d_benchmark.sh
 
 That generates:
 
-- `benchmarks/ct_blur/results/blur3d_runtime.csv`
-- `benchmarks/ct_blur/results/blur3d_runtime_by_edge.svg`
-- `benchmarks/ct_blur/results/blur3d_runtime_by_voxels.svg`
+- `benchmarks/ct_blur/results/confuciusornis_blur3d_runtime.csv`
+- `benchmarks/ct_blur/results/confuciusornis_blur3d_runtime_by_edge.svg`
+- `benchmarks/ct_blur/results/confuciusornis_blur3d_runtime_by_voxels.svg`
+- `benchmarks/ct_blur/results/fracture_blur3d_runtime.csv`
+- `benchmarks/ct_blur/results/fracture_blur3d_runtime_by_edge.svg`
+- `benchmarks/ct_blur/results/fracture_blur3d_runtime_by_voxels.svg`
 
 To override the measured cube sizes or repetition count:
 
 ```bash
-bash benchmarks/ct_blur/run_blur3d_benchmark.sh --sizes 8,12,16,20,24,28,32 --repeats 5
+bash benchmarks/ct_blur/run_blur3d_benchmark.sh --repeats 5
 ```
 
 If you want to regenerate only one plot style manually:
 
 ```bash
-python3 benchmarks/ct_blur/plot_blur3d.py benchmarks/ct_blur/results/blur3d_runtime.csv /tmp/blur3d_runtime_by_voxels.svg --x-field total_voxels
+python3 benchmarks/ct_blur/plot_blur3d.py benchmarks/ct_blur/results/confuciusornis_blur3d_runtime.csv /tmp/confuciusornis_blur3d_runtime_by_voxels.svg --x-field total_voxels --dataset-label confuciusornis
 ```
