@@ -7,6 +7,11 @@ RESULT_DIR="$ROOT_DIR/benchmarks/ct_blur/results"
 BINARY="$BUILD_DIR/blur3d_benchmark"
 LEGACY_SVG_PATH="$RESULT_DIR/blur3d_runtime.svg"
 DEFAULT_SIZES="2,4,8,16,32,64,128,256"
+OPENMP_FLAGS=()
+
+if g++ -fopenmp -x c++ - -o /dev/null <<< 'int main() { return 0; }' >/dev/null 2>&1; then
+  OPENMP_FLAGS=(-fopenmp)
+fi
 
 mkdir -p "$BUILD_DIR" "$RESULT_DIR"
 rm -f "$LEGACY_SVG_PATH"
@@ -16,6 +21,7 @@ rm -f "$LEGACY_SVG_PATH"
 g++ \
   -std=c++20 \
   -O3 \
+  "${OPENMP_FLAGS[@]}" \
   -I"$ROOT_DIR/src" \
   "$ROOT_DIR/benchmarks/ct_blur/blur3d_benchmark.cpp" \
   "$ROOT_DIR/src/Image/Image.cpp" \

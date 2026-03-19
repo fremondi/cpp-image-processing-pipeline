@@ -7,6 +7,8 @@ project(APImageFilters VERSION 1.0)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED True)
 
+find_package(OpenMP)
+
 # Include directories
 include_directories(${CMAKE_SOURCE_DIR}/src)
 
@@ -132,6 +134,16 @@ add_executable(test_hist_median
     tests/Utils/test_hist_median.cpp
     src/Utils/hist_median.cpp
 )
+
+if(OpenMP_CXX_FOUND)
+    target_link_libraries(APImageFilters PRIVATE OpenMP::OpenMP_CXX)
+    target_link_libraries(test_filters PRIVATE OpenMP::OpenMP_CXX)
+    target_link_libraries(test_filters_3d PRIVATE OpenMP::OpenMP_CXX)
+    target_link_libraries(test_image_basic PRIVATE OpenMP::OpenMP_CXX)
+    target_link_libraries(test_cli_greyscale PRIVATE OpenMP::OpenMP_CXX)
+    target_link_libraries(test_cli_projection PRIVATE OpenMP::OpenMP_CXX)
+    target_link_libraries(test_hist_median PRIVATE OpenMP::OpenMP_CXX)
+endif()
 
 include(CTest)
 enable_testing()
