@@ -19,37 +19,37 @@ ThresholdFilter::ThresholdFilter(int threshold, const std::string& colourspace)
 
 // apply() implementation
 void ThresholdFilter::apply(Image& image) {
-    for (int y = 0; y < image.height(); ++y) {
-        for (int x = 0; x < image.width(); ++x) {
-            
-            // Greyscale input
-            if (image.channels() == 1) {
-                unsigned char val = image.at(x, y, 0);
-                image.at(x, y, 0) = (val > threshold_) ? 255 : 0;
-            } 
-            // RGB input
-            else if (image.channels() >= 3) {
-                unsigned char r = image.at(x, y, 0);
-                unsigned char g = image.at(x, y, 1);
-                unsigned char b = image.at(x, y, 2);
+    unsigned char* pixels = image.data();
+    const int channels = image.channels();
+    const int pixelCount = image.width() * image.height();
 
-                unsigned char max_val = std::max({r, g, b});
-                unsigned char min_val = std::min({r, g, b});
+    if (channels == 1) {
+        for (int pixelIndex = 0; pixelIndex < pixelCount; ++pixelIndex) {
+            const unsigned char value = pixels[pixelIndex];
+            pixels[pixelIndex] = (value > threshold_) ? 255 : 0;
+        }
+        return;
+    }
 
-                int intensity = 0;
-                if (colourspace_ == "HSV") {
-                    intensity = max_val; // HSV Value is just the max of RGB
-                } else {
-                    intensity = (max_val + min_val) / 2; // HSL Lightness
-                }
+    if (channels >= 3) {
+        const bool useHsv = (colourspace_ == "HSV");
 
-                // Determine if the pixel passes the threshold
-                unsigned char out_val = (intensity > threshold_) ? 255 : 0;
-                
-                image.at(x, y, 0) = out_val;
-                image.at(x, y, 1) = out_val;
-                image.at(x, y, 2) = out_val;
-            }
+        for (int pixelIndex = 0; pixelIndex < pixelCount; ++pixelIndex) {
+            const int base = pixelIndex * channels;
+            const unsigned char r = pixels[base];
+            const unsigned char g = pixels[base + 1];
+            const unsigned char b = pixels[base + 2];
+
+            const unsigned char maxValue = std::max(r, std::max(g, b));
+            const unsigned char minValue = std::min(r, std::min(g, b));
+            const int intensity = useHsv
+                ? static_cast<int>(maxValue)
+                : (static_cast<int>(maxValue) + static_cast<int>(minValue)) / 2;
+
+            const unsigned char outValue = (intensity > threshold_) ? 255 : 0;
+            pixels[base] = outValue;
+            pixels[base + 1] = outValue;
+            pixels[base + 2] = outValue;
         }
     }
 }

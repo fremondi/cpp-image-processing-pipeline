@@ -52,12 +52,23 @@ void GreyscaleFilter::apply(Image& image)
         throw std::runtime_error("GreyscaleFilter requires at least 3 channels.");
     }
 
-    Image result(image.width(), image.height(), 1);
+    const int width = image.width();
+    const int height = image.height();
+    const int channels = image.channels();
+    const unsigned char* src = image.data();
 
-    for (int y = 0; y < image.height(); ++y) {
-        for (int x = 0; x < image.width(); ++x) {
-            result.at(x, y, 0) = luminanceAt(image, x, y);
-        }
+    Image result(width, height, 1);
+    unsigned char* dst = result.data();
+
+    // Walk the interleaved source buffer linearly to avoid repeated bounds
+    // checks and index recomputation in the hot loop.
+    for (int pixelIndex = 0; pixelIndex < width * height; ++pixelIndex) {
+        const int base = pixelIndex * channels;
+        const float greyValue =
+            0.2126f * src[base] +
+            0.7152f * src[base + 1] +
+            0.0722f * src[base + 2];
+        dst[pixelIndex] = static_cast<unsigned char>(std::clamp(greyValue, 0.0f, 255.0f));
     }
 
     image = std::move(result);
