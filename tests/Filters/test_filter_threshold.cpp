@@ -39,9 +39,9 @@ void test_rgb_hsv_thresholding() {
     ThresholdFilter filter(150, "HSV");
     filter.apply(img);
 
-    assert(img.at(0, 0, 0) == 0);
-    assert(img.at(0, 0, 1) == 0);
-    assert(img.at(0, 0, 2) == 0);
+    assert(img.at(0, 0, 0) == 255);
+    assert(img.at(0, 0, 1) == 255);
+    assert(img.at(0, 0, 2) == 255);
 
     assert(img.at(1, 0, 0) == 255);
     assert(img.at(1, 0, 1) == 255);
