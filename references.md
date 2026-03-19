@@ -53,7 +53,7 @@ it easily.
   - Link: https://docs.github.com/en/get-started/writing-on-github
   - Used for: Root project Markdown docs structure and formatting in files such as `README.md`, `contributing.md`, and `references.md`
   - Accessed: 2026-03-17
- 
+
 - Threshold/SaltPepper/MedianBlur3D test suites
   - Link: `gemini.google.com`
   - Used for: Brainstorming base and edge test cases, code implementation
@@ -68,4 +68,4 @@ it easily.
 
 - OpenAI Codex
   - Link: https://openai.com/codex/
-  - Used for: AI-assisted drafting and editing support while preparing project documentation updates
+  - Used for: AI-assisted coding support, optimisation review, brainstorming on the overall project structure, and drafting/editing of documentation and report sections
