@@ -4,6 +4,7 @@
 #include "Volume/Volume.h"
 
 #include <chrono>
+#include <cctype>
 #include <filesystem>
 #include <fstream>
 #include <iomanip>
@@ -104,49 +105,76 @@ Config parseArgs(int argc, char** argv)
     return config;
 }
 
-// Reuse the same naming rules as the CLI volume loader so the benchmark can
-// point at existing scan stacks without requiring a new manifest format.
-std::string getExistingFilePath(const std::string& prefix, const std::string& extension, int index)
-{
-    const std::string raw = prefix + std::to_string(index) + "." + extension;
-    if (std::filesystem::exists(raw)) {
-        return raw;
-    }
-
-    for (int pad = 2; pad <= 5; ++pad) {
-        std::string number = std::to_string(index);
-        if (static_cast<int>(number.size()) < pad) {
-            number.insert(0, pad - static_cast<int>(number.size()), '0');
-        }
-
-        const std::string padded = prefix + number + "." + extension;
-        if (std::filesystem::exists(padded)) {
-            return padded;
-        }
-    }
-
-    return "";
-}
-
-Volume loadVolume(const std::string& prefix, const std::string& extension)
-{
-    std::vector<Image> slices;
+struct IndexedSlice {
     int index = 0;
-    std::string filePath = getExistingFilePath(prefix, extension, index);
+    std::filesystem::path path;
+};
 
-    if (filePath.empty()) {
-        index = 1;
-        filePath = getExistingFilePath(prefix, extension, index);
+std::vector<IndexedSlice> discoverVolumeFiles(const std::string& prefix, const std::string& extension)
+{
+    const std::filesystem::path prefixPath(prefix);
+    const std::filesystem::path directory =
+        prefixPath.has_parent_path() ? prefixPath.parent_path() : std::filesystem::current_path();
+    const std::string stemPrefix = prefixPath.filename().string();
+    std::vector<IndexedSlice> slices;
+
+    if (!std::filesystem::exists(directory)) {
+        throw std::runtime_error("Volume directory does not exist: " + directory.string());
     }
 
-    while (!filePath.empty()) {
-        slices.push_back(Image::loadPNG(filePath));
-        ++index;
-        filePath = getExistingFilePath(prefix, extension, index);
+    for (const auto& entry : std::filesystem::directory_iterator(directory)) {
+        if (!entry.is_regular_file()) {
+            continue;
+        }
+
+        const auto& path = entry.path();
+        if (path.extension() != ("." + extension)) {
+            continue;
+        }
+
+        const std::string stem = path.stem().string();
+        if (!stem.starts_with(stemPrefix)) {
+            continue;
+        }
+
+        const std::string suffix = stem.substr(stemPrefix.size());
+        if (suffix.empty()) {
+            continue;
+        }
+
+        const bool numericSuffix = std::all_of(
+            suffix.begin(),
+            suffix.end(),
+            [](unsigned char ch) { return std::isdigit(ch) != 0; }
+        );
+        if (!numericSuffix) {
+            continue;
+        }
+
+        slices.push_back({std::stoi(suffix), path});
     }
 
     if (slices.empty()) {
         throw std::runtime_error("No scan slices found for prefix: " + prefix);
+    }
+
+    std::sort(
+        slices.begin(),
+        slices.end(),
+        [](const IndexedSlice& left, const IndexedSlice& right) { return left.index < right.index; }
+    );
+
+    return slices;
+}
+
+Volume loadVolume(const std::string& prefix, const std::string& extension)
+{
+    const std::vector<IndexedSlice> files = discoverVolumeFiles(prefix, extension);
+    std::vector<Image> slices;
+    slices.reserve(files.size());
+
+    for (const auto& file : files) {
+        slices.push_back(Image::loadPNG(file.path.string()));
     }
 
     return Volume(std::move(slices));
