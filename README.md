@@ -60,6 +60,29 @@ The regular smoke-level command tests can still be run with:
 ctest -L smoke
 ```
 
+## Performance benchmarking
+
+For the performance work on `HistogramFilter`, `GreyscaleFilter`,
+`ThresholdFilter`, and `BoxBlurFilter`, the repo now includes a focused
+benchmark target that compares the current implementation against preserved
+pre-optimization baseline code paths in the same executable.
+
+Build it with:
+
+```bash
+cmake --build build-release --target filter_speed_compare
+```
+
+Then run it from the project root so the bundled image paths resolve:
+
+```bash
+build-release/filter_speed_compare
+```
+
+The benchmark uses the repository fixtures in `Images/` and reports averaged
+runtime for baseline vs current implementations, which makes it useful both for
+regression checks and for documenting the impact of small optimisation commits.
+
 ## Usage instructions
 
 The program should be called with command line options. These are explained in the [Command line options](command_line_options.md) file.
