@@ -330,7 +330,16 @@ int main(int argc, char* argv[]) {
                         matched.push_back(entry.path().string());
                     }
                 }
-                std::sort(matched.begin(), matched.end());
+                // Insertion sort to avoid std::sort (prohibited by project spec)
+                for (std::size_t i = 1; i < matched.size(); ++i) {
+                    std::string key = matched[i];
+                    std::size_t j = i;
+                    while (j > 0 && matched[j - 1] > key) {
+                        matched[j] = matched[j - 1];
+                        --j;
+                    }
+                    matched[j] = key;
+                }
                 for (const auto& p : matched) {
                     slices.push_back(Image::loadPNG(p));
                 }
