@@ -68,3 +68,16 @@ Note that it is necessary to specify one of these processing options (Slice or P
 - Threshold: `./APImageFilters -i input.png --threshold 128 HSV output.png`
 - Volume Slice (XZ): `./APImageFilters -d volume -s XZ 16 output.png`
 - Volume Projection (MIP): `./APImageFilters -d volume -p MIP output.png`
+
+### Combined Filters
+
+- Combined (Greyscale + Median Blur): `./APImageFilters -i input.png -g -r Median 3 output.png`
+- Combined (Greyscale + Gaussian Blur + Edge Detection): `./APImageFilters -i input.png -g -r Gaussian 5 2.0 --edge Sobel output.png`
+- Combined (Gaussian Blur + Laplacian Sharpening): `./APImageFilters -i input.png -r Gaussian 5 2.0 --sharpen output.png`
+- Combined (Greyscale + Histogram Equalisation + Threshold): `./APImageFilters -i input.png -g -h HSV --threshold 128 HSV output.png`
+- Combined (Emboss + Histogram Equalisation): `./APImageFilters -i input.png --emboss 2.5 NE HSV -h HSV output.png`
+- Combined (Salt and Pepper Noise + Median Blur): `./APImageFilters -i input.png --saltpepper 5 -r Median 3 output.png`
+
+- Combined Volume (Median Blur + Slice): `./APImageFilters -d volume -r Median 3 -s XZ 20 output.png`
+- Combined Volume (Gaussian Blur + Projection): `./APImageFilters -d volume -r Gaussian 3 1.0 -p MIP output.png`
+- Combined Volume (Sub-volume + Projection): `./APImageFilters -d volume -f 10 -l 20 -p MIP output.png`
