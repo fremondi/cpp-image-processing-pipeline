@@ -59,6 +59,17 @@ def scale_log(value: float, low: float, high: float, span: float) -> float:
     return (math.log10(value) - math.log10(low)) / (math.log10(high) - math.log10(low)) * span
 
 
+def padded_log_bounds(low: float, high: float, padding_ratio: float):
+    log_low = math.log10(low)
+    log_high = math.log10(high)
+    span = log_high - log_low
+
+    if span <= 0.0:
+        span = 1.0
+
+    return 10 ** (log_low - span * padding_ratio), 10 ** (log_high + span * padding_ratio)
+
+
 def snap_log_bounds(low: float, high: float):
     return 10 ** math.floor(math.log10(low)), 10 ** math.ceil(math.log10(high))
 
@@ -80,6 +91,22 @@ def build_ticks(low: float, high: float):
                     minor_ticks.append(value)
 
     return sorted(set(major_ticks)), sorted(set(minor_ticks))
+
+
+def build_x_ticks(rows, x_field: str, low: float, high: float):
+    if x_field == "edge_length":
+        measured_values = sorted({row[x_field] for row in rows})
+
+        if len(measured_values) <= 10:
+            return measured_values, []
+
+        labeled_values = measured_values[::2]
+        if labeled_values[-1] != measured_values[-1]:
+            labeled_values.append(measured_values[-1])
+
+        return labeled_values, []
+
+    return build_ticks(low, high)
 
 
 def format_scientific(value: float) -> str:
@@ -181,10 +208,12 @@ def main():
     raw_x_max = max(row[x_field] for row in rows)
     raw_y_min = min(min(row["gaussian_seconds"], row["median_seconds"]) for row in rows)
     raw_y_max = max(max(row["gaussian_seconds"], row["median_seconds"]) for row in rows)
-    x_min, x_max = snap_log_bounds(raw_x_min, raw_x_max)
+    # Keep the y-axis on full decades, but use tighter log padding on x so the
+    # edge plot does not waste most of its width on empty space.
+    x_min, x_max = padded_log_bounds(raw_x_min, raw_x_max, 0.08)
     y_min, y_max = snap_log_bounds(raw_y_min, raw_y_max)
 
-    x_major_ticks, x_minor_ticks = build_ticks(x_min, x_max)
+    x_major_ticks, x_minor_ticks = build_x_ticks(rows, x_field, x_min, x_max)
     y_major_ticks, y_minor_ticks = build_ticks(y_min, y_max)
     gaussian_points = points(rows, x_field, "gaussian_seconds", x_min, x_max, y_min, y_max)
     median_points = points(rows, x_field, "median_seconds", x_min, x_max, y_min, y_max)

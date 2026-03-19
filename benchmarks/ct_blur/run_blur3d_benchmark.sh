@@ -8,8 +8,10 @@ BINARY="$BUILD_DIR/blur3d_benchmark"
 CSV_PATH="$RESULT_DIR/blur3d_runtime.csv"
 SVG_EDGE_PATH="$RESULT_DIR/blur3d_runtime_by_edge.svg"
 SVG_VOXELS_PATH="$RESULT_DIR/blur3d_runtime_by_voxels.svg"
+LEGACY_SVG_PATH="$RESULT_DIR/blur3d_runtime.svg"
 
 mkdir -p "$BUILD_DIR" "$RESULT_DIR"
+rm -f "$LEGACY_SVG_PATH"
 
 # Keep compilation explicit so the benchmark stays decoupled from the main
 # project targets and can evolve without touching the production CMake setup.
