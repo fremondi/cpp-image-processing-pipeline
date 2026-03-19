@@ -2,6 +2,7 @@
 
 #include "Filters/colour_correction/GreyscaleFilter.h"
 #include "Image/Image.h"
+#include "../../Utils/Kernel.h"
 
 #include <algorithm>
 #include <cmath>
@@ -89,24 +90,24 @@ EdgeDetectionFilter::KernelPair EdgeDetectionFilter::kernels(Type type) {
         case Type::Sobel:
             // Standard 3x3 Sobel kernels from the assignment brief.
             return {
-                {{-1, 0, 1}, {-2, 0, 2}, {-1, 0, 1}},
-                {{-1, -2, -1}, {0, 0, 0}, {1, 2, 1}},
+                Kernel::sobelX(),
+                Kernel::sobelY(),
                 1,
                 1
             };
         case Type::Prewitt:
             // Standard 3x3 Prewitt kernels from the assignment brief.
             return {
-                {{-1, 0, 1}, {-1, 0, 1}, {-1, 0, 1}},
-                {{-1, -1, -1}, {0, 0, 0}, {1, 1, 1}},
+                Kernel::prewittX(),
+                Kernel::prewittY(),
                 1,
                 1
             };
         case Type::Scharr:
             // Scharr gives stronger central weighting than Sobel/Prewitt.
             return {
-                {{-3, 0, 3}, {-10, 0, 10}, {-3, 0, 3}},
-                {{-3, -10, -3}, {0, 0, 0}, {3, 10, 3}},
+                Kernel::scharrX(),
+                Kernel::scharrY(),
                 1,
                 1
             };
@@ -114,8 +115,8 @@ EdgeDetectionFilter::KernelPair EdgeDetectionFilter::kernels(Type type) {
             // Roberts' Cross uses a 2x2 diagonal stencil, so its anchor is the
             // top-left sample instead of a centred 3x3 position.
             return {
-                {{1, 0}, {0, -1}},
-                {{0, 1}, {-1, 0}},
+                Kernel::robertsX(),
+                Kernel::robertsY(),
                 0,
                 0
             };
@@ -137,7 +138,7 @@ Image EdgeDetectionFilter::toGreyscaleSingleChannel(const Image& image) {
 }
 
 float EdgeDetectionFilter::convolveAt(const Image& image, int x, int y,
-                                      const Kernel& kernel,
+                                      const KernelMatrix& kernel,
                                       int anchorX, int anchorY) {
     float sum = 0.0f;
 
@@ -156,7 +157,7 @@ float EdgeDetectionFilter::convolveAt(const Image& image, int x, int y,
     return sum;
 }
 
-float EdgeDetectionFilter::maxAxisResponse(const Kernel& kernel) {
+float EdgeDetectionFilter::maxAxisResponse(const KernelMatrix& kernel) {
     float positiveWeights = 0.0f;
     float negativeWeights = 0.0f;
 
