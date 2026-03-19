@@ -50,6 +50,21 @@ public:
         float bias = 0.0f
     );
 
+    /**
+     * @brief Applies a pre-flattened square kernel to the given image in-place.
+     *
+     * This overload avoids rebuilding the contiguous kernel representation when
+     * callers already cache it, which is useful for repeatedly applied filters
+     * such as box blur in benchmarks or batch processing.
+     */
+    static void applyFlat(
+        Image& image,
+        const std::vector<float>& flatKernel,
+        int kernelSize,
+        float scale = 1.0f,
+        float bias = 0.0f
+    );
+
 private:
     Convolution() = default;
 };

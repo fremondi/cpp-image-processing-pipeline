@@ -12,6 +12,8 @@
 
 #include "BlurFilter.h"
 
+#include <vector>
+
 /**
  * @brief A spatial filter that applies a uniform mean blur to an image.
  *
@@ -27,4 +29,7 @@ public:
     
     void apply(Image& image) override;
     std::string name() const override { return "BoxBlur"; }
+
+private:
+    std::vector<float> flatKernel_;
 };

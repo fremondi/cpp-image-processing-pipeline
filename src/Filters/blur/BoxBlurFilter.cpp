@@ -20,20 +20,14 @@ BoxBlurFilter::BoxBlurFilter(int kernelSize) : BlurFilter(kernelSize) {
     if (kernelSize <= 0 || kernelSize % 2 == 0) {
         throw std::invalid_argument("BoxBlurFilter: Kernel size must be a positive odd integer.");
     }
+
+    const int numElements = kernelSize * kernelSize;
+    const float weight = 1.0f / static_cast<float>(numElements);
+    flatKernel_.assign(static_cast<std::size_t>(numElements), weight);
 }
 
 void BoxBlurFilter::apply(Image& image) {
-    int kSize = kernelSize();
-    int numElements = kSize * kSize;
-    
-    // Calculate the uniform weight for the box blur.
-    float weight = 1.0f / static_cast<float>(numElements);
-
-    // Dynamically construct the 2D convolution kernel.
-    // For example, if kSize = 3, this creates a 3x3 matrix where every element is 1/9.
-    std::vector<std::vector<float>> kernel(kSize, std::vector<float>(kSize, weight));
-
-    // Delegate the actual mathematical convolution to the utility function.
-    // The required "extend" edge handling logic will be implemented inside Convolution::apply.
-    Convolution::apply(image, kernel);
+    // The box kernel is uniform and depends only on kernel size, so cache the
+    // flattened weights in the filter object and reuse them across apply() calls.
+    Convolution::applyFlat(image, flatKernel_, kernelSize());
 }
