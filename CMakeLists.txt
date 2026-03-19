@@ -133,6 +133,18 @@ add_executable(test_hist_median
     src/Utils/hist_median.cpp
 )
 
+add_executable(filter_speed_compare
+    benchmarks/filter_speed_compare.cpp
+    src/Image/Image.cpp
+    src/Utils/stb_image_impl.cpp
+    src/Filters/blur/BoxBlurFilter.cpp
+    src/Filters/colour_correction/GreyscaleFilter.cpp
+    src/Filters/colour_correction/HistogramFilter.cpp
+    src/Filters/colour_correction/ThresholdFilter.cpp
+    src/Utils/Convolution.cpp
+    src/Utils/HSV_HSL.cpp
+)
+
 include(CTest)
 enable_testing()
 
