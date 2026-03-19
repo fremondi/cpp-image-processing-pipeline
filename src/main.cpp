@@ -311,18 +311,37 @@ int main(int argc, char* argv[]) {
             };
 
             if (vol_first == -1 || vol_last == -1) {
-                int index = 0;
-                std::string file_path = getExistingFilePath(index);
-                
-                if (file_path.empty()) {
-                    index = 1;
-                    file_path = getExistingFilePath(index);
-                }
+                // Derive the directory and filename prefix from input_path.
+                // e.g. "Scans/fracture/granite1_" -> dir="Scans/fracture/", prefix="granite1_"
+                std::filesystem::path inputFsPath(input_path);
+                std::filesystem::path dir = inputFsPath.parent_path();
+                std::string prefix = inputFsPath.filename().string();
 
-                while (!file_path.empty()) {
-                    slices.push_back(Image::loadPNG(file_path));
-                    index++;
-                    file_path = getExistingFilePath(index); 
+                if (dir.empty()) dir = ".";
+
+                std::vector<std::string> matched;
+                for (const auto& entry : std::filesystem::directory_iterator(dir)) {
+                    if (!entry.is_regular_file()) continue;
+                    std::string fname = entry.path().filename().string();
+                    // Match files that start with the prefix and end with the extension
+                    if (fname.size() > prefix.size() + 1 + vol_ext.size() &&
+                        fname.substr(0, prefix.size()) == prefix &&
+                        fname.substr(fname.size() - vol_ext.size()) == vol_ext) {
+                        matched.push_back(entry.path().string());
+                    }
+                }
+                // Insertion sort to order slices by filename
+                for (std::size_t i = 1; i < matched.size(); ++i) {
+                    std::string key = matched[i];
+                    std::size_t j = i;
+                    while (j > 0 && matched[j - 1] > key) {
+                        matched[j] = matched[j - 1];
+                        --j;
+                    }
+                    matched[j] = key;
+                }
+                for (const auto& p : matched) {
+                    slices.push_back(Image::loadPNG(p));
                 }
             } else {
                 for (int i = vol_first; i <= vol_last; ++i) {
