@@ -59,3 +59,97 @@ std::vector<std::vector<float>> Kernel::embossSW()
         {-2, -1,0}
     };
 }
+
+/**
+ * @brief Sobel kernel (X direction).
+ */
+std::vector<std::vector<float>> Kernel::sobelX()
+{
+    return {
+        {-1, 0, 1},
+        {-2, 0, 2},
+        {-1, 0, 1}
+    };
+}
+
+/**
+ * @brief Sobel kernel (Y direction).
+ */
+std::vector<std::vector<float>> Kernel::sobelY()
+{
+    return {
+        {-1, -2, -1},
+        { 0,  0,  0},
+        { 1,  2,  1}
+    };
+}
+
+/**
+ * @brief Prewitt kernel (X direction).
+ */
+std::vector<std::vector<float>> Kernel::prewittX()
+{
+    return {
+        {-1, 0, 1},
+        {-1, 0, 1},
+        {-1, 0, 1}
+    };
+}
+
+/**
+ * @brief Prewitt kernel (Y direction).
+ */
+std::vector<std::vector<float>> Kernel::prewittY()
+{
+    return {
+        {-1, -1, -1},
+        { 0,  0,  0},
+        { 1,  1,  1}
+    };
+}
+
+/**
+ * @brief Scharr kernel (X direction).
+ */
+std::vector<std::vector<float>> Kernel::scharrX()
+{
+    return {
+        {-3,  0,  3},
+        {-10, 0, 10},
+        {-3,  0,  3}
+    };
+}
+
+/**
+ * @brief Scharr kernel (Y direction).
+ */
+std::vector<std::vector<float>> Kernel::scharrY()
+{
+    return {
+        {-3, -10, -3},
+        { 0,   0,  0},
+        { 3,  10,  3}
+    };
+}
+
+/**
+ * @brief Roberts Cross kernel (X direction).
+ */
+std::vector<std::vector<float>> Kernel::robertsX()
+{
+    return {
+        { 1,  0},
+        { 0, -1}
+    };
+}
+
+/**
+ * @brief Roberts Cross kernel (Y direction).
+ */
+std::vector<std::vector<float>> Kernel::robertsY()
+{
+    return {
+        { 0,  1},
+        {-1,  0}
+    };
+}

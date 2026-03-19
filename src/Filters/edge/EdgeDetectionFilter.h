@@ -45,14 +45,14 @@ private:
         RobertsCross
     };
 
-    /// Integer kernels match the assignment specification exactly.
-    using Kernel = std::vector<std::vector<int>>;
+    /// Kernel matrix representation (float for consistency with convolution)
+    using KernelMatrix = std::vector<std::vector<float>>;
 
     struct KernelPair {
-        Kernel xKernel;      ///< Horizontal-gradient kernel.
-        Kernel yKernel;      ///< Vertical-gradient kernel.
-        int anchorX = 0;     ///< Kernel sample treated as the current pixel in x.
-        int anchorY = 0;     ///< Kernel sample treated as the current pixel in y.
+        KernelMatrix xKernel;      ///< Horizontal-gradient kernel.
+        KernelMatrix yKernel;      ///< Vertical-gradient kernel.
+        int anchorX = 0;           ///< Kernel sample treated as the current pixel in x.
+        int anchorY = 0;           ///< Kernel sample treated as the current pixel in y.
     };
 
     /// Parse and validate the detector name given by the CLI.
@@ -66,10 +66,10 @@ private:
 
     /// Evaluate one convolution kernel at a single output pixel.
     static float convolveAt(const Image& image, int x, int y,
-                            const Kernel& kernel, int anchorX, int anchorY);
+                            const KernelMatrix& kernel, int anchorX, int anchorY);
 
     /// Compute the largest possible absolute response for one kernel axis.
-    static float maxAxisResponse(const Kernel& kernel);
+    static float maxAxisResponse(const KernelMatrix& kernel);
 
     Type type_;
 };

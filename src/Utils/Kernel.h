@@ -14,14 +14,30 @@
 class Kernel {
 public:
 
-    // Returns the 3x3 Laplacian kernel used for sharpening
+    // 3x3 Laplacian kernel used for sharpening
     static std::vector<std::vector<float>> laplacian();
 
+    // Emboss kernels
     static std::vector<std::vector<float>> embossNW();
     static std::vector<std::vector<float>> embossNE();
     static std::vector<std::vector<float>> embossSE();
     static std::vector<std::vector<float>> embossSW();
 
+    // Sobel kernels
+    static std::vector<std::vector<float>> sobelX();
+    static std::vector<std::vector<float>> sobelY();
+
+    // Prewitt kernels
+    static std::vector<std::vector<float>> prewittX();
+    static std::vector<std::vector<float>> prewittY();
+
+    // Scharr kernels
+    static std::vector<std::vector<float>> scharrX();
+    static std::vector<std::vector<float>> scharrY();
+
+    // Roberts Cross kernels
+    static std::vector<std::vector<float>> robertsX();
+    static std::vector<std::vector<float>> robertsY();
 };
 
 #endif
