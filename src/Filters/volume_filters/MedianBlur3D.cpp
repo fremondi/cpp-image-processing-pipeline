@@ -14,6 +14,7 @@
 #include "VolumeFilter.h"
 #include "MedianBlur3D.h"
 
+#include <array>
 #include <vector>
 #include <algorithm>
 #include <stdexcept>
@@ -53,17 +54,14 @@ void MedianBlur3D::apply(Volume& volume) {
     }
     Volume result(std::move(resultSlices));
 
-    // Pre-allocate the vector to avoid re-allocating memory in the inner loop
-    std::vector<unsigned char> window;
-    window.reserve(numElements);
-
     // 2. Loop through every voxel in the 3D space
     for (int z = 0; z < depth; ++z) {
         for (int y = 0; y < height; ++y) {
             for (int x = 0; x < width; ++x) {
                 for (int c = 0; c < channels; ++c) {
-                    
-                    window.clear();
+                    // Build the histogram directly so we do not materialize the
+                    // full neighborhood and then scan it a second time.
+                    std::array<int, 256> counts = {};
 
                     // 3. Collect all voxel intensities within the kSize * kSize * kSize neighborhood
                     for (int kz = -offset; kz <= offset; ++kz) {
@@ -78,14 +76,14 @@ void MedianBlur3D::apply(Volume& volume) {
                                 // Clamp x to the left/right edges of the image
                                 int clamped_x = std::clamp(x + kx, 0, width - 1);
 
-                                // Add the clamped voxel to our median window
-                                window.push_back(volume.at(clamped_x, clamped_y, clamped_z, c));
+                                ++counts[volume.at(clamped_x, clamped_y, clamped_z, c)];
                             }
                         }
                     }
 
                     // 4. HistogramMedian is optimized for the 8-bit voxel data used here.
-                    unsigned char medianValue = HistogramMedian::findMedian(window);
+                    unsigned char medianValue =
+                        HistogramMedian::findMedianFromHistogram(counts, numElements);
                     
                     result.at(x, y, z, c) = medianValue;
                 }
