@@ -5,9 +5,9 @@
 
 #include <chrono>
 #include <cctype>
+#include <cstdio>
 #include <filesystem>
 #include <fstream>
-#include <iomanip>
 #include <iostream>
 #include <numeric>
 #include <sstream>
@@ -110,6 +110,32 @@ struct IndexedSlice {
     std::filesystem::path path;
 };
 
+std::string formatDouble(double value, int decimals)
+{
+    char buffer[64];
+    std::snprintf(buffer, sizeof(buffer), "%.*f", decimals, value);
+    return buffer;
+}
+
+std::string leftPadInt(std::size_t value, int width)
+{
+    std::string text = std::to_string(value);
+    if (static_cast<int>(text.size()) >= width) {
+        return text;
+    }
+
+    return std::string(width - static_cast<int>(text.size()), ' ') + text;
+}
+
+void insertSortedByIndex(std::vector<IndexedSlice>& slices, IndexedSlice slice)
+{
+    auto it = slices.begin();
+    while (it != slices.end() && it->index < slice.index) {
+        ++it;
+    }
+    slices.insert(it, std::move(slice));
+}
+
 std::vector<IndexedSlice> discoverVolumeFiles(const std::string& prefix, const std::string& extension)
 {
     const std::filesystem::path prefixPath(prefix);
@@ -151,18 +177,12 @@ std::vector<IndexedSlice> discoverVolumeFiles(const std::string& prefix, const s
             continue;
         }
 
-        slices.push_back({std::stoi(suffix), path});
+        insertSortedByIndex(slices, {std::stoi(suffix), path});
     }
 
     if (slices.empty()) {
         throw std::runtime_error("No scan slices found for prefix: " + prefix);
     }
-
-    std::sort(
-        slices.begin(),
-        slices.end(),
-        [](const IndexedSlice& left, const IndexedSlice& right) { return left.index < right.index; }
-    );
 
     return slices;
 }
@@ -257,7 +277,6 @@ int main(int argc, char** argv)
 
         csv << "edge_length,total_voxels,gaussian_seconds,median_seconds\n";
 
-        std::cout << std::fixed << std::setprecision(6);
         std::cout << "Benchmarking 3D blur filters on CT scan cubes\n";
         std::cout << "loaded_volume=" << ctVolume.width() << "x" << ctVolume.height() << "x" << ctVolume.depth()
                   << ", kernel=" << config.kernelSize
@@ -277,13 +296,13 @@ int main(int argc, char** argv)
 
             csv << edgeLength << ','
                 << totalVoxels << ','
-                << std::setprecision(9) << gaussianSeconds << ','
-                << std::setprecision(9) << medianSeconds << '\n';
+                << formatDouble(gaussianSeconds, 9) << ','
+                << formatDouble(medianSeconds, 9) << '\n';
 
-            std::cout << "edge=" << std::setw(3) << edgeLength
-                      << " voxels=" << std::setw(7) << totalVoxels
-                      << " gaussian=" << std::setprecision(6) << gaussianSeconds << " s"
-                      << " median=" << std::setprecision(6) << medianSeconds << " s\n";
+            std::cout << "edge=" << leftPadInt(static_cast<std::size_t>(edgeLength), 3)
+                      << " voxels=" << leftPadInt(totalVoxels, 7)
+                      << " gaussian=" << formatDouble(gaussianSeconds, 6) << " s"
+                      << " median=" << formatDouble(medianSeconds, 6) << " s\n";
         }
 
         std::cout << "\nWrote CSV to " << outputPath << '\n';
