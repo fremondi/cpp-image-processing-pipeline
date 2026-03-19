@@ -31,17 +31,17 @@ void test_grayscale_thresholding() {
 void test_rgb_hsv_thresholding() {
     std::cout << "Running test_rgb_hsv_thresholding...\n";
     std::vector<unsigned char> data = {
-        50, 150, 100, // Max intensity is 150
-        200, 50, 50   // Max intensity is 200
+        50, 149, 100, // Max intensity is 149 -> below threshold
+        200, 50, 50   // Max intensity is 200 -> above threshold
     };
     Image img(2, 1, 3, data); 
 
     ThresholdFilter filter(150, "HSV");
     filter.apply(img);
 
-    assert(img.at(0, 0, 0) == 255);
-    assert(img.at(0, 0, 1) == 255);
-    assert(img.at(0, 0, 2) == 255);
+    assert(img.at(0, 0, 0) == 0);
+    assert(img.at(0, 0, 1) == 0);
+    assert(img.at(0, 0, 2) == 0);
 
     assert(img.at(1, 0, 0) == 255);
     assert(img.at(1, 0, 1) == 255);
@@ -66,8 +66,8 @@ void test_rgb_hsv_thresholding_equal_to_threshold() {
 void test_rgb_hsl_thresholding() {
     std::cout << "Running test_rgb_hsl_thresholding...\n";
     std::vector<unsigned char> data = {
-        50, 150, 100, // Lightness (150+50)/2 = 100
-        10, 200, 100  // Lightness (200+10)/2 = 105
+        50, 149, 100, // Lightness (149+50)/2 = 99 -> below threshold
+        10, 200, 100  // Lightness (200+10)/2 = 105 -> above threshold
     };
     Image img(2, 1, 3, data); 
 
@@ -76,6 +76,21 @@ void test_rgb_hsl_thresholding() {
 
     assert(img.at(0, 0, 0) == 0);
     assert(img.at(1, 0, 0) == 255);
+}
+
+void test_rgb_hsl_thresholding_equal_to_threshold() {
+    std::cout << "Running test_rgb_hsl_thresholding_equal_to_threshold...\n";
+    std::vector<unsigned char> data = {
+        50, 150, 100 // Lightness (150+50)/2 = 100 -> equal to threshold
+    };
+    Image img(1, 1, 3, data);
+
+    ThresholdFilter filter(100, "HSL");
+    filter.apply(img);
+
+    assert(img.at(0, 0, 0) == 255);
+    assert(img.at(0, 0, 1) == 255);
+    assert(img.at(0, 0, 2) == 255);
 }
 
 void test_rgba_alpha_preservation_threshold() {
@@ -96,6 +111,7 @@ int runThresholdTests() {
         test_rgb_hsv_thresholding();
         test_rgb_hsv_thresholding_equal_to_threshold();
         test_rgb_hsl_thresholding();
+        test_rgb_hsl_thresholding_equal_to_threshold();
         test_rgba_alpha_preservation_threshold();
         
         std::cout << "All ThresholdFilter tests passed successfully!\n";
