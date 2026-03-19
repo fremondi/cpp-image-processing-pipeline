@@ -330,7 +330,7 @@ int main(int argc, char* argv[]) {
                         matched.push_back(entry.path().string());
                     }
                 }
-                // Insertion sort to avoid std::sort (prohibited by project spec)
+                // Insertion sort to order slices by filename
                 for (std::size_t i = 1; i < matched.size(); ++i) {
                     std::string key = matched[i];
                     std::size_t j = i;
