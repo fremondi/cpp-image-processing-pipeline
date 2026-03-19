@@ -1,0 +1,11 @@
+<map id="src/Filters/colour_correction/GreyscaleFilter.h" name="src/Filters/colour_correction/GreyscaleFilter.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="352,5,559,45"/>
+<area shape="rect" id="Node000002" href="$GreyscaleFilter_8cpp.html" title=" " alt="" coords="5,93,228,133"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="368,51,191,96,190,91,367,46"/>
+<area shape="rect" id="Node000003" href="$EdgeDetectionFilter_8cpp.html" title=" " alt="" coords="252,93,472,133"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="426,57,384,95,381,91,423,53"/>
+<area shape="rect" id="Node000004" href="$main_8cpp.html" title=" " alt="" coords="496,101,601,126"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="488,53,538,98,534,102,484,57"/>
+<area shape="rect" id="Node000005" href="$test__greyscale_8cpp.html" title=" " alt="" coords="625,93,752,133"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="520,48,638,91,637,96,518,53"/>
+</map>

@@ -1,0 +1,25 @@
+<map id="src/Filters/blur/BoxBlurFilter.cpp" name="src/Filters/blur/BoxBlurFilter.cpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="260,5,429,45"/>
+<area shape="rect" id="Node000002" href="$BoxBlurFilter_8h.html" title=" " alt="" coords="5,93,196,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="287,48,150,92,149,86,285,43"/>
+<area shape="rect" id="Node000006" href="$Image_8h.html" title=" " alt="" coords="203,167,323,192"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="309,48,282,68,262,94,256,124,259,153,253,154,250,124,257,92,278,64,306,43"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="329,240,392,265"/>
+<area shape="poly" id="edge12_Node000001_Node000008" title=" " alt="" coords="384,43,411,64,432,92,438,111,439,131,428,169,407,204,385,231,380,228,403,201,423,167,434,130,433,112,428,95,407,68,380,48"/>
+<area shape="rect" id="Node000009" href="$Convolution_8h.html" title=" " alt="" coords="271,93,418,119"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="347,46,347,79,342,79,342,46"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="493,93,580,119"/>
+<area shape="poly" id="edge13_Node000001_Node000010" title=" " alt="" coords="392,43,497,86,495,91,390,48"/>
+<area shape="rect" id="Node000003" href="$BlurFilter_8h.html" title=" " alt="" coords="55,167,147,192"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="103,119,103,153,98,153,98,119"/>
+<area shape="rect" id="Node000004" href="$Filter_8h.html" title=" " alt="" coords="45,240,156,265"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="103,192,103,226,98,226,98,192"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="118,313,177,339"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="111,264,134,300,130,303,106,267"/>
+<area shape="poly" id="edge7_Node000006_Node000005" title=" " alt="" coords="256,194,167,304,163,301,252,191"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="232,240,303,265"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="267,192,269,226,263,227,261,192"/>
+<area shape="poly" id="edge8_Node000006_Node000008" title=" " alt="" coords="281,190,335,229,332,234,277,194"/>
+<area shape="poly" id="edge10_Node000009_Node000006" title=" " alt="" coords="333,121,289,160,285,156,330,117"/>
+<area shape="poly" id="edge11_Node000009_Node000008" title=" " alt="" coords="349,119,361,226,355,227,343,119"/>
+</map>

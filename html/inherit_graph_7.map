@@ -1,0 +1,11 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" href="$classProjection.html" title="Base class for z&#45;axis volume projections." alt="" coords="5,80,92,105"/>
+<area shape="rect" id="Node000001" href="$classAIPProjection.html" title="Average&#45;intensity projection over a volume slab." alt="" coords="164,5,272,31"/>
+<area shape="poly" id="edge13_Node000000_Node000001" title=" " alt="" coords="80,71,139,40,170,28,172,33,141,44,82,75"/>
+<area shape="rect" id="Node000002" href="$classMIPProjection.html" title="Maximum&#45;intensity projection over a volume slab." alt="" coords="163,55,273,80"/>
+<area shape="poly" id="edge14_Node000000_Node000002" title=" " alt="" coords="105,82,162,73,163,78,106,87"/>
+<area shape="rect" id="Node000003" href="$classMedianAIPProjection.html" title="Median&#45;intensity projection over a volume slab." alt="" coords="140,104,296,129"/>
+<area shape="poly" id="edge15_Node000000_Node000003" title=" " alt="" coords="106,98,140,103,139,108,105,103"/>
+<area shape="rect" id="Node000004" href="$classMinIPProjection.html" title="Minimum&#45;intensity projection over a volume slab." alt="" coords="157,153,279,179"/>
+<area shape="poly" id="edge16_Node000000_Node000004" title=" " alt="" coords="84,110,141,138,175,151,173,156,139,143,82,115"/>
+</map>

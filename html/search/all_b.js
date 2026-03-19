@@ -1,0 +1,26 @@
+var searchData=
+[
+  ['main_0',['main',['../test__cli__projection_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97',1,'main(int argc, char *argv[]):&#160;test_cli_projection.cpp'],['../test__cli__greyscale_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97',1,'main(int argc, char *argv[]):&#160;test_cli_greyscale.cpp'],['../main_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97',1,'main(int argc, char *argv[]):&#160;main.cpp'],['../test__filters__main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4',1,'main():&#160;test_filters_main.cpp'],['../test__3d__main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4',1,'main():&#160;test_3d_main.cpp'],['../test__image__basic_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4',1,'main():&#160;test_image_basic.cpp'],['../test__hist__median_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4',1,'main():&#160;test_hist_median.cpp']]],
+  ['main_2ecpp_1',['main.cpp',['../main_8cpp.html',1,'']]],
+  ['median_2',['Median',['../classMedian.html',1,'']]],
+  ['median_2ecpp_3',['Median.cpp',['../Median_8cpp.html',1,'']]],
+  ['median_2eh_4',['Median.h',['../Median_8h.html',1,'']]],
+  ['medianaipprojection_5',['MedianAIPProjection',['../classMedianAIPProjection.html',1,'']]],
+  ['medianaipprojection_2ecpp_6',['MedianAIPProjection.cpp',['../MedianAIPProjection_8cpp.html',1,'']]],
+  ['medianaipprojection_2eh_7',['MedianAIPProjection.h',['../MedianAIPProjection_8h.html',1,'']]],
+  ['medianblur3d_8',['medianblur3d',['../classMedianBlur3D.html#a83bac61b65a22adf8b2ad8e813aff811',1,'MedianBlur3D::MedianBlur3D()'],['../classMedianBlur3D.html',1,'MedianBlur3D']]],
+  ['medianblur3d_2ecpp_9',['MedianBlur3D.cpp',['../MedianBlur3D_8cpp.html',1,'']]],
+  ['medianblur3d_2eh_10',['MedianBlur3D.h',['../MedianBlur3D_8h.html',1,'']]],
+  ['medianblurfilter_11',['medianblurfilter',['../classMedianBlurFilter.html#a87bed2156112c8caa0c972070567d96c',1,'MedianBlurFilter::MedianBlurFilter()'],['../classMedianBlurFilter.html',1,'MedianBlurFilter']]],
+  ['medianblurfilter_2ecpp_12',['MedianBlurFilter.cpp',['../MedianBlurFilter_8cpp.html',1,'']]],
+  ['medianblurfilter_2eh_13',['MedianBlurFilter.h',['../MedianBlurFilter_8h.html',1,'']]],
+  ['metadata_20functions_14',['Metadata functions',['../md_src_2Image_2Image.html#autotoc_md25',1,'']]],
+  ['minimal_20working_20example_15',['Minimal working example',['../md_src_2Image_2Image.html#autotoc_md74',1,'']]],
+  ['minipprojection_16',['MinIPProjection',['../classMinIPProjection.html',1,'']]],
+  ['minipprojection_2ecpp_17',['MinIPProjection.cpp',['../MinIPProjection_8cpp.html',1,'']]],
+  ['minipprojection_2eh_18',['MinIPProjection.h',['../MinIPProjection_8h.html',1,'']]],
+  ['mipprojection_19',['MIPProjection',['../classMIPProjection.html',1,'']]],
+  ['mipprojection_2ecpp_20',['MIPProjection.cpp',['../MIPProjection_8cpp.html',1,'']]],
+  ['mipprojection_2eh_21',['MIPProjection.h',['../MIPProjection_8h.html',1,'']]],
+  ['module_22',['module',['../md_src_2Image_2Image.html',1,'Image Module'],['../md_src_2Volume_2Volume.html',1,'Volume Module']]]
+];

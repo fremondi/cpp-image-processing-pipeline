@@ -1,0 +1,33 @@
+<map id="tests/Filters/test_blur.cpp" name="tests/Filters/test_blur.cpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="331,5,458,45"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,101,85,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="331,42,225,66,105,96,93,99,92,94,103,91,224,61,330,37"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="251,181,314,207"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="332,38,224,60,178,76,161,85,150,95,143,113,150,132,168,151,190,166,239,183,237,188,188,171,164,155,146,135,138,113,146,92,158,81,176,71,223,55,331,32"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="160,101,229,126"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="352,48,235,98,233,93,350,43"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="253,101,339,126"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="375,48,322,93,318,89,371,44"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="363,101,426,126"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="397,46,397,87,392,87,392,46"/>
+<area shape="rect" id="Node000007" href="$Image_8h.html" title=" " alt="" coords="450,101,617,126"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="426,43,504,91,502,96,424,48"/>
+<area shape="rect" id="Node000010" href="$BoxBlurFilter_8h.html" title=" " alt="" coords="641,93,780,133"/>
+<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="459,41,629,87,627,92,458,46"/>
+<area shape="rect" id="Node000013" href="$GaussianBlurFilter_8h.html" title=" " alt="" coords="805,93,961,133"/>
+<area shape="poly" id="edge14_Node000001_Node000013" title=" " alt="" coords="459,34,792,91,791,96,458,39"/>
+<area shape="rect" id="Node000014" href="$MedianBlurFilter_8h.html" title=" " alt="" coords="985,93,1129,133"/>
+<area shape="poly" id="edge16_Node000001_Node000014" title=" " alt="" coords="459,29,682,51,825,69,972,91,971,96,824,74,681,56,458,34"/>
+<area shape="poly" id="edge9_Node000007_Node000003" title=" " alt="" coords="498,129,328,181,326,176,496,123"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="498,181,569,207"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="536,126,536,167,531,167,531,126"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="635,328,693,353"/>
+<area shape="poly" id="edge8_Node000007_Node000009" title=" " alt="" coords="544,125,582,180,624,253,655,315,650,317,619,256,578,183,540,128"/>
+<area shape="rect" id="Node000011" href="$BlurFilter_8h.html" title=" " alt="" coords="750,181,842,207"/>
+<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="733,132,775,170,771,174,730,136"/>
+<area shape="rect" id="Node000012" href="$Filter_8h.html" title=" " alt="" coords="738,255,849,280"/>
+<area shape="poly" id="edge12_Node000011_Node000012" title=" " alt="" coords="798,207,797,241,792,241,793,207"/>
+<area shape="poly" id="edge13_Node000012_Node000009" title=" " alt="" coords="774,282,699,323,696,319,771,278"/>
+<area shape="poly" id="edge15_Node000013_Node000011" title=" " alt="" coords="863,136,821,174,817,170,860,132"/>
+<area shape="poly" id="edge17_Node000014_Node000011" title=" " alt="" coords="996,136,848,180,847,175,994,131"/>
+</map>

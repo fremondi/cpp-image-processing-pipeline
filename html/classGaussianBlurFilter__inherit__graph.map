@@ -1,0 +1,7 @@
+<map id="GaussianBlurFilter" name="GaussianBlurFilter">
+<area shape="rect" id="Node000001" title="A spatial filter that applies a Gaussian blur to an image." alt="" coords="5,152,147,177"/>
+<area shape="rect" id="Node000002" href="$classBlurFilter.html" title="Abstract base for all blur filters (Gaussian, Box, Median)." alt="" coords="35,79,117,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="79,118,79,152,73,152,73,118"/>
+<area shape="rect" id="Node000003" href="$classFilter.html" title="Abstract base class for all 2D image filters." alt="" coords="49,5,103,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="79,44,79,79,73,79,73,44"/>
+</map>

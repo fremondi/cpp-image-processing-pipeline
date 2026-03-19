@@ -1,0 +1,5 @@
+<map id="AIPProjection" name="AIPProjection">
+<area shape="rect" id="Node000001" title="Average&#45;intensity projection over a volume slab." alt="" coords="5,79,113,104"/>
+<area shape="rect" id="Node000002" href="$classProjection.html" title="Base class for z&#45;axis volume projections." alt="" coords="16,5,103,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="62,44,62,79,57,79,57,44"/>
+</map>

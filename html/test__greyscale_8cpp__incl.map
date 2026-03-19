@@ -1,0 +1,20 @@
+<map id="tests/Filters/test_greyscale.cpp" name="tests/Filters/test_greyscale.cpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="301,5,428,45"/>
+<area shape="rect" id="Node000002" href="$Image_8h.html" title=" " alt="" coords="57,101,177,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="311,48,163,99,162,94,309,43"/>
+<area shape="rect" id="Node000006" href="$GreyscaleFilter_8h.html" title=" " alt="" coords="202,93,381,133"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="350,47,318,85,314,81,346,44"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="405,101,474,126"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="383,44,422,88,418,92,379,47"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="498,101,578,126"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="404,43,504,92,502,97,402,48"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,181,76,207"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="107,128,63,173,59,170,104,124"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="174,255,233,280"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="120,126,126,163,142,205,158,226,177,244,174,248,154,230,137,208,121,164,115,127"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="152,181,215,207"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="129,124,167,169,163,173,124,128"/>
+<area shape="rect" id="Node000007" href="$Filter_8h.html" title=" " alt="" coords="239,181,349,207"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="295,133,296,167,290,167,289,134"/>
+<area shape="poly" id="edge7_Node000007_Node000004" title=" " alt="" coords="281,209,231,248,227,244,278,205"/>
+</map>

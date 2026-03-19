@@ -1,0 +1,5 @@
+<map id="GreyscaleFilter" name="GreyscaleFilter">
+<area shape="rect" id="Node000001" title="Greyscale colour correction filter." alt="" coords="5,79,125,104"/>
+<area shape="rect" id="Node000002" href="$classFilter.html" title="Abstract base class for all 2D image filters." alt="" coords="38,5,93,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="68,44,68,79,63,79,63,44"/>
+</map>

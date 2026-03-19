@@ -1,0 +1,5 @@
+<map id="XZSlice" name="XZSlice">
+<area shape="rect" id="Node000001" title="Slices the volume in the x&#45;z plane at a fixed y coordinate (1&#45;indexed)." alt="" coords="5,79,76,104"/>
+<area shape="rect" id="Node000002" href="$classSlice.html" title="Abstract base class for all 3D volume slicing operations." alt="" coords="14,5,67,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="43,44,43,79,38,79,38,44"/>
+</map>
