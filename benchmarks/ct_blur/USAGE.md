@@ -10,6 +10,10 @@ The current 3D median blur implementation is optimized for 8-bit scan data by
 accumulating the neighbourhood histogram directly, which avoids building a
 temporary voxel window before selecting the median.
 
+The 3D Gaussian blur keeps its separable X/Y/Z structure, but now reuses
+intermediate scratch volumes across passes so benchmark results better reflect
+the filter arithmetic instead of repeated allocation overhead.
+
 ## Files
 
 - `blur3d_benchmark.cpp`: runs Gaussian and median 3D blur timings and writes a CSV file
