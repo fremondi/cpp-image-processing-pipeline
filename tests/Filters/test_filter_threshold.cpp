@@ -24,7 +24,7 @@ void test_grayscale_thresholding() {
     filter.apply(img);
 
     assert(img.at(0, 0, 0) == 0);
-    assert(img.at(1, 0, 0) == 0);
+    assert(img.at(1, 0, 0) == 255);
     assert(img.at(2, 0, 0) == 255);
 }
 
@@ -46,6 +46,21 @@ void test_rgb_hsv_thresholding() {
     assert(img.at(1, 0, 0) == 255);
     assert(img.at(1, 0, 1) == 255);
     assert(img.at(1, 0, 2) == 255);
+}
+
+void test_rgb_hsv_thresholding_equal_to_threshold() {
+    std::cout << "Running test_rgb_hsv_thresholding_equal_to_threshold...\n";
+    std::vector<unsigned char> data = {
+        150, 20, 20
+    };
+    Image img(1, 1, 3, data);
+
+    ThresholdFilter filter(150, "HSV");
+    filter.apply(img);
+
+    assert(img.at(0, 0, 0) == 255);
+    assert(img.at(0, 0, 1) == 255);
+    assert(img.at(0, 0, 2) == 255);
 }
 
 void test_rgb_hsl_thresholding() {
@@ -79,6 +94,7 @@ int runThresholdTests() {
     try {
         test_grayscale_thresholding();
         test_rgb_hsv_thresholding();
+        test_rgb_hsv_thresholding_equal_to_threshold();
         test_rgb_hsl_thresholding();
         test_rgba_alpha_preservation_threshold();
         

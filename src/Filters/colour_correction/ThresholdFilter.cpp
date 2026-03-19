@@ -26,7 +26,7 @@ void ThresholdFilter::apply(Image& image) {
     if (channels == 1) {
         for (int pixelIndex = 0; pixelIndex < pixelCount; ++pixelIndex) {
             const unsigned char value = pixels[pixelIndex];
-            pixels[pixelIndex] = (value > threshold_) ? 255 : 0;
+            pixels[pixelIndex] = (value >= threshold_) ? 255 : 0;
         }
         return;
     }
@@ -46,7 +46,7 @@ void ThresholdFilter::apply(Image& image) {
                 ? static_cast<int>(maxValue)
                 : (static_cast<int>(maxValue) + static_cast<int>(minValue)) / 2;
 
-            const unsigned char outValue = (intensity > threshold_) ? 255 : 0;
+            const unsigned char outValue = (intensity >= threshold_) ? 255 : 0;
             pixels[base] = outValue;
             pixels[base + 1] = outValue;
             pixels[base + 2] = outValue;
