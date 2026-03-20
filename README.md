@@ -141,6 +141,12 @@ cd build
 ctest --output-on-failure --no-compress-output -T Test --output-junit test_results.xml
 ```
 
+## Repository Documents
+
+The root of the repository also includes the current project report in
+`Report_Euler.pdf`, alongside the released project brief PDFs
+`AdvProg_GroupProject_2026.pdf` and `AdvProg_ProjectBriefing_2026.pdf`.
+
 ### Generating Documentation
 This project uses Doxygen for documentation. To regenerate the local HTML website, run the following command in the project root:
 ```bash
