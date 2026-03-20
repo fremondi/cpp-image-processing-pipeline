@@ -14,6 +14,49 @@
 
 #include <algorithm>
 
+namespace {
+
+void applyGreyscaleSharpen(Image& image)
+{
+    const int width = image.width();
+    const int height = image.height();
+    const unsigned char* src = image.data();
+    Image result(width, height, 1);
+    unsigned char* dst = result.data();
+
+    for (int y = 0; y < height; ++y) {
+        const int northY = std::max(y - 1, 0);
+        const int southY = std::min(y + 1, height - 1);
+
+        for (int x = 0; x < width; ++x) {
+            const int westX = std::max(x - 1, 0);
+            const int eastX = std::min(x + 1, width - 1);
+
+            const int center = src[y * width + x];
+            const int north = src[northY * width + x];
+            const int south = src[southY * width + x];
+            const int west = src[y * width + westX];
+            const int east = src[y * width + eastX];
+
+            // The fixed 3x3 Laplacian only touches the four axial neighbours,
+            // so a direct implementation avoids the generic kernel machinery.
+            const int edgeResponse = std::clamp(
+                (4 * center) - north - south - west - east,
+                0,
+                255
+            );
+
+            dst[y * width + x] = static_cast<unsigned char>(
+                std::clamp(center + edgeResponse, 0, 255)
+            );
+        }
+    }
+
+    image = std::move(result);
+}
+
+} // namespace
+
 /**
  * @brief Apply sharpening effect to the image (in-place).
  *
@@ -24,6 +67,11 @@
 void SharpenFilter::apply(Image& image)
 {
     if (image.empty()) {
+        return;
+    }
+
+    if (image.channels() == 1) {
+        applyGreyscaleSharpen(image);
         return;
     }
 
