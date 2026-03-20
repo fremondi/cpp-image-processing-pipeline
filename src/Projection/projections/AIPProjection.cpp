@@ -19,20 +19,30 @@ Image AIPProjection::apply(const Volume& volume) const {
     const std::uint64_t sampleCount = static_cast<std::uint64_t>(end - start + 1);
 
     Image output(volume.width(), volume.height(), volume.slice(start).channels());
-    std::vector<std::uint32_t> sums(output.size(), 0);
+    const std::size_t voxelBytes = output.size();
+    std::vector<std::uint32_t> sums(voxelBytes);
+    std::vector<const unsigned char*> sliceData;
+    sliceData.reserve(static_cast<std::size_t>(sampleCount));
+    sliceData.push_back(volume.slice(start).data());
 
-    for (int z = start; z <= end; ++z) {
-        const unsigned char* sliceData = volume.slice(z).data();
+    AP_OMP_SIMD
+    for (std::size_t index = 0; index < voxelBytes; ++index) {
+        sums[index] = sliceData[0][index];
+    }
+
+    for (int z = start + 1; z <= end; ++z) {
+        sliceData.push_back(volume.slice(z).data());
+        const unsigned char* currentSlice = sliceData.back();
 
         AP_OMP_SIMD
-        for (std::size_t index = 0; index < sums.size(); ++index) {
-            sums[index] += sliceData[index];
+        for (std::size_t index = 0; index < voxelBytes; ++index) {
+            sums[index] += currentSlice[index];
         }
     }
 
     unsigned char* dst = output.data();
     AP_OMP_SIMD
-    for (std::size_t index = 0; index < sums.size(); ++index) {
+    for (std::size_t index = 0; index < voxelBytes; ++index) {
         dst[index] = static_cast<unsigned char>(sums[index] / sampleCount);
     }
 
