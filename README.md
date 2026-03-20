@@ -8,15 +8,39 @@ Built from the ground up with a modular architecture, it provides a comprehensiv
 These examples were generated with the project binary using images and scan
 fixtures already included in the repository.
 
+![Animated projection comparison generated from the bundled Confuciusornis scan stack](Images/readme_projection_cycle.gif)
+
 | Input | Result |
 | --- | --- |
 | ![Grace Hopper input](Images/gracehopper.png) | ![Grace Hopper greyscale result](Images/readme_gracehopper_greyscale.png) |
 | ![VH CT input](Images/vh_ct.png) | ![VH CT histogram equalisation result](Images/readme_vh_ct_histogram.png) |
 | ![Dimorphos input](Images/dimorphos.png) | ![Dimorphos Sobel edge result](Images/readme_dimorphos_edges.png) |
 
+Restoration pipeline:
+
+| Original | Salt and pepper noise | Median-blur restoration |
+| --- | --- | --- |
+| ![Grace Hopper original](Images/gracehopper.png) | ![Grace Hopper with salt and pepper noise](Images/readme_gracehopper_saltpepper.png) | ![Grace Hopper restored with median blur](Images/readme_gracehopper_restored.png) |
+
 Volume example:
 
-![Confuciusornis MIP generated from the bundled scan stack](Images/readme_confu_mip.png)
+![Confuciusornis MIP generated from the bundled scan stack](Images/readme_confu_mip_60_120.png)
+
+Projection comparison on the same `confuciusornis` scan slab:
+
+| MIP | MinIP |
+| --- | --- |
+| ![Confuciusornis MIP over slices 60-120](Images/readme_confu_mip_60_120.png) | ![Confuciusornis MinIP over slices 60-120](Images/readme_confu_minip_60_120.png) |
+
+| meanAIP | medianAIP |
+| --- | --- |
+| ![Confuciusornis meanAIP over slices 60-120](Images/readme_confu_meanaip_60_120.png) | ![Confuciusornis medianAIP over slices 60-120](Images/readme_confu_medianaip_60_120.png) |
+
+Slice vs projection on the same scan slab:
+
+| XZ slice | MIP |
+| --- | --- |
+| ![Confuciusornis XZ slice at y=647 over slices 60-120](Images/readme_confu_xz_647_60_120.png) | ![Confuciusornis MIP over slices 60-120](Images/readme_confu_mip_60_120.png) |
 
 ## Repository guide
 
