@@ -11,7 +11,7 @@
 #include <chrono>
 #include <cmath>
 #include <cstdint>
-#include <iomanip>
+#include <cstdio>
 #include <iostream>
 #include <numeric>
 #include <stdexcept>
@@ -137,22 +137,23 @@ double averageVolumeRuntimeMs(const Volume& source, Fn&& fn, int repeats)
 
 void printResults(const std::vector<BenchmarkResult>& results)
 {
-    std::cout << std::left
-              << std::setw(24) << "Operation"
-              << std::right
-              << std::setw(14) << "Baseline ms"
-              << std::setw(14) << "Current ms"
-              << std::setw(14) << "Speedup"
-              << "\n";
+    std::cout << "Operation | Baseline ms | Current ms | Speedup\n";
 
     for (const auto& result : results) {
         const double speedup =
             (result.currentMs > 0.0) ? (result.baselineMs / result.currentMs) : 0.0;
-        std::cout << std::left << std::setw(24) << result.name
-                  << std::right << std::fixed << std::setprecision(3)
-                  << std::setw(14) << result.baselineMs
-                  << std::setw(14) << result.currentMs
-                  << std::setw(13) << speedup << "x"
+        char baselineText[32];
+        char currentText[32];
+        char speedupText[32];
+
+        std::snprintf(baselineText, sizeof(baselineText), "%.3f", result.baselineMs);
+        std::snprintf(currentText, sizeof(currentText), "%.3f", result.currentMs);
+        std::snprintf(speedupText, sizeof(speedupText), "%.3fx", speedup);
+
+        std::cout << result.name
+                  << " | " << baselineText
+                  << " | " << currentText
+                  << " | " << speedupText
                   << "\n";
     }
 }
