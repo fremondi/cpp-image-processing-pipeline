@@ -65,15 +65,55 @@ it easily.
   - Used for: Brightness adjustment as a constant per-pixel offset with saturation/clamping to the valid 8-bit range
   - Accessed: 2026-03-17
 
+- OpenCV documentation, "Histogram Equalization"
+  - Link: https://docs.opencv.org/4.x/d4/d1b/tutorial_histogram_equalization.html
+  - Used for: Histogram equalisation background and cumulative-distribution remapping used to document and review `HistogramFilter`
+  - Accessed: 2026-03-17
+
 - Huang, T. S., Yang, G. J., and Tang, G. Y., "A Fast Two-Dimensional Median Filtering Algorithm"
   - Link: https://doi.org/10.1109/TASSP.1979.1163188
   - Used for: Background on histogram-based median selection for 8-bit neighbourhood values used by `hist_median`
   - Accessed: 2026-03-17
 
+- Matsumoto, M. and Nishimura, T., "Mersenne Twister: A 623-Dimensionally Equidistributed Uniform Pseudo-Random Number Generator"
+  - Link: https://doi.org/10.1145/272991.272995
+  - Used for: Background on the `std::mt19937` engine used for deterministic seeded noise generation and byte-for-byte benchmark comparisons
+  - Accessed: 2026-03-18
+
+- cppreference, "`std::uniform_real_distribution`"
+  - Link: https://en.cppreference.com/w/cpp/numeric/random/uniform_real_distribution
+  - Used for: Confirming the interval semantics and standard-library behaviour of the floating-point distribution used by `SaltPepperNoise`
+  - Accessed: 2026-03-18
+
+- cppreference, "`std::mersenne_twister_engine`"
+  - Link: https://en.cppreference.com/w/cpp/numeric/random/mersenne_twister_engine.html
+  - Used for: Confirming the standard C++ engine behind `std::mt19937` when documenting seeded randomness and benchmark reproducibility
+  - Accessed: 2026-03-18
+
+- Sobel, I., "An Isotropic 3x3 Image Gradient Operator"
+  - Link: https://trioslib.github.io/methods/sobel/
+  - Used for: Background on Sobel-style gradient kernels relevant to `EdgeDetectionFilter` and the edge/projection benchmark harness
+  - Accessed: 2026-03-16
+
+- Canny, J., "A Computational Approach to Edge Detection"
+  - Link: https://doi.org/10.1109/TPAMI.1986.4767851
+  - Used for: General edge-detection background referenced while reviewing the repository's edge-filter API and benchmark descriptions
+  - Accessed: 2026-03-16
+
 - GitHub Docs, "Basic writing and formatting syntax"
   - Link: https://docs.github.com/en/get-started/writing-on-github
   - Used for: Root project Markdown docs structure and formatting in files such as `README.md`, `contributing.md`, and `references.md`
   - Accessed: 2026-03-17
+
+- Doxygen Manual, "Markdown support"
+  - Link: https://www.doxygen.nl/manual/markdown.html
+  - Used for: Documenting how Markdown files participate in the generated API site and how README-style pages are rendered by Doxygen
+  - Accessed: 2026-03-18
+
+- Doxygen Manual, "Configuration"
+  - Link: https://www.doxygen.nl/manual/config.html
+  - Used for: Background on Doxygen configuration options while reviewing the repository's documentation-generation setup
+  - Accessed: 2026-03-18
 
 - Threshold/SaltPepper/MedianBlur3D test suites
   - Link: `gemini.google.com`

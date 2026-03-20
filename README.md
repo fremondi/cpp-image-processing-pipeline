@@ -3,6 +3,21 @@ APImageFilters is a high-performance, command-line C++ pipeline designed for bot
 
 Built from the ground up with a modular architecture, it provides a comprehensive suite of tools for manipulating 2D images and parsing complex 3D scan data. Whether you need to apply a simple Gaussian blur to a photo, extract an XZ-slice from a directory of medical scans, or generate a Maximum Intensity Projection (MIP) with a chained Sobel edge-detection filter, this tool handles it all seamlessly in a single command.
 
+## Quick showcase
+
+These examples were generated with the project binary using images and scan
+fixtures already included in the repository.
+
+| Input | Result |
+| --- | --- |
+| ![Grace Hopper input](Images/gracehopper.png) | ![Grace Hopper greyscale result](Images/readme_gracehopper_greyscale.png) |
+| ![VH CT input](Images/vh_ct.png) | ![VH CT histogram equalisation result](Images/readme_vh_ct_histogram.png) |
+| ![Dimorphos input](Images/dimorphos.png) | ![Dimorphos Sobel edge result](Images/readme_dimorphos_edges.png) |
+
+Volume example:
+
+![Confuciusornis MIP generated from the bundled scan stack](Images/readme_confu_mip.png)
+
 ## Repository guide
 
 - `src/`: core implementation for image filters, volume filters, projections, slices, and shared utilities
@@ -163,6 +178,88 @@ Some example commands are:
 This project supports chained 2D filters, 3D blur-plus-slice workflows, and 3D
 projection pipelines. The command reference also documents optional volume
 range selection and projection modes.
+
+## Working examples
+
+The commands below use fixtures already tracked in the repository. Run them
+from the `build/` directory unless noted otherwise, and write results to a
+local output folder such as `output/`.
+
+### 2D image filters
+
+```bash
+# Greyscale on the classic Grace Hopper fixture
+./APImageFilters -i ../Images/gracehopper.png -g output/gracehopper_greyscale.png
+
+# Brightness increase on a landscape image
+./APImageFilters -i ../Images/tienshan.png -b 40 output/tienshan_bright.png
+
+# Histogram equalisation on a low-contrast scan-like image
+./APImageFilters -i ../Images/vh_ct.png -h HSV output/vh_ct_histogram.png
+
+# Box blur on a noisy-looking small fixture
+./APImageFilters -i ../Images/small.png -r Box 5 output/small_box_blur.png
+
+# Gaussian blur on a natural image
+./APImageFilters -i ../Images/stinkbug.png -r Gaussian 5 2.0 output/stinkbug_gaussian.png
+
+# Median blur, useful after impulsive noise
+./APImageFilters -i ../Images/gracehopper.png -r Median 3 output/gracehopper_median.png
+
+# Salt and pepper noise injection
+./APImageFilters -i ../Images/bourton.png --saltpepper 8 output/bourton_saltpepper.png
+
+# Thresholding in HSV space
+./APImageFilters -i ../Images/vh_anatomy.png --threshold 110 HSV output/vh_anatomy_threshold.png
+
+# Sobel edge detection
+./APImageFilters -i ../Images/dimorphos.png --edge Sobel output/dimorphos_edges.png
+
+# Laplacian sharpening
+./APImageFilters -i ../Images/gracehopper.png --sharpen output/gracehopper_sharpen.png
+
+# Emboss with directional lighting
+./APImageFilters -i ../Images/bourton.png --emboss 2.5 NE HSV output/bourton_emboss.png
+```
+
+### Chained 2D pipelines
+
+```bash
+# Add impulsive noise and then clean it with a median blur
+./APImageFilters -i ../Images/gracehopper.png --saltpepper 10 -r Median 3 output/gracehopper_denoised.png
+
+# Greyscale, smooth, then extract Sobel edges
+./APImageFilters -i ../Images/stinkbug.png -g -r Gaussian 5 1.5 --edge Sobel output/stinkbug_pipeline.png
+
+# Emboss followed by histogram equalisation
+./APImageFilters -i ../Images/vh_ct.png --emboss 1.8 SE HSV -h HSV output/vh_ct_emboss_hist.png
+```
+
+### 3D volume workflows
+
+```bash
+# Maximum-intensity projection from the bundled test volume
+./APImageFilters -d ../Scans/TestVolume/vol -p MIP output/testvolume_mip.png
+
+# Minimum-intensity projection over the same stack
+./APImageFilters -d ../Scans/TestVolume/vol -p MinIP output/testvolume_minip.png
+
+# Mean average-intensity projection over a restricted slab
+./APImageFilters -d ../Scans/TestVolume/vol -f 8 -l 24 -p meanAIP output/testvolume_meanaip.png
+
+# Median average-intensity projection over a restricted slab
+./APImageFilters -d ../Scans/TestVolume/vol -f 8 -l 24 -p medianAIP output/testvolume_medianaip.png
+
+# XZ slice extraction after 3D Gaussian blur
+./APImageFilters -d ../Scans/TestVolume/vol -r Gaussian 3 1.0 -s XZ 16 output/testvolume_xz_gaussian.png
+
+# YZ slice extraction after 3D median blur
+./APImageFilters -d ../Scans/TestVolume/vol -r Median 3 -s YZ 16 output/testvolume_yz_median.png
+```
+
+For the larger real scan stacks used by the benchmark harnesses, use prefixes
+such as `../Scans/confuciusornis/confuYZ` or `../Scans/fracture/granite1_`
+with the same `-d` volume interface.
 
 ## Running the Test Suite
 
