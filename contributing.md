@@ -15,6 +15,7 @@ Thanks for contributing to APImageFilters.
 - Do not commit directly to `main`.
 - The `main` branch is protected.
 - Create a feature or fix branch for your work.
+- Prefer small, atomic commits so reviews can be read and reverted safely.
 - Open a pull request for every change.
 - Every pull request should be reviewed by at least one other team member before merging.
 - The author of a pull request should not merge it without that review.

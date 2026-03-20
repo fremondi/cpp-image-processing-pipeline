@@ -10,6 +10,10 @@ it easily.
 - Include enough detail for someone else to find the same material again.
 - Prefer official documentation, academic sources, or widely trusted references.
 - Note what part of the project the source informed.
+- If you used API or library documentation, record the exact page rather than
+  only the top-level site.
+- Keep local project files and external references separate so reviewers can see
+  quickly what came from outside the repository.
 
 ## Suggested entry format
 
@@ -19,6 +23,13 @@ it easily.
   - Used for: Brief note on the implementation, design, or documentation it informed
   - Accessed: YYYY-MM-DD
 ```
+
+## Suggested categories
+
+- Project briefs or local repository documents
+- External API or library documentation
+- Papers, articles, or standards
+- Tooling or formatting references used for docs and automation
 
 ## Initial project references
 
