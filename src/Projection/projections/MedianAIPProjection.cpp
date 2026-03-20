@@ -13,6 +13,7 @@
 #include "Utils/hist_median.h"
 
 #include <array>
+#include <vector>
 
 Image MedianAIPProjection::apply(const Volume& volume) const {
     const auto [start, end] = slabBounds(volume);
@@ -20,19 +21,26 @@ Image MedianAIPProjection::apply(const Volume& volume) const {
 
     Image output(volume.width(), volume.height(), volume.slice(start).channels());
     std::array<int, 256> counts = {};
+    std::vector<const unsigned char*> sliceData;
+    sliceData.reserve(sampleCount);
 
-    for (int y = 0; y < volume.height(); ++y) {
-        for (int x = 0; x < volume.width(); ++x) {
-            for (int c = 0; c < output.channels(); ++c) {
-                counts.fill(0);
+    for (int z = start; z <= end; ++z) {
+        sliceData.push_back(volume.slice(z).data());
+    }
 
-                for (int z = start; z <= end; ++z) {
-                    ++counts[volume.at(x, y, z, c)];
-                }
+    unsigned char* dst = output.data();
+    const std::size_t voxelBytes = output.size();
 
-                output.at(x, y, c) = HistogramMedian::findMedianFromHistogram(counts, sampleCount);
-            }
+    for (std::size_t index = 0; index < voxelBytes; ++index) {
+        counts.fill(0);
+
+        // Reuse the same byte offset across every slice so we avoid repeated
+        // coordinate validation and index recomputation in Volume::at().
+        for (const unsigned char* slice : sliceData) {
+            ++counts[slice[index]];
         }
+
+        dst[index] = HistogramMedian::findMedianFromHistogram(counts, sampleCount);
     }
 
     return output;

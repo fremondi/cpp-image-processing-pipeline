@@ -145,6 +145,19 @@ add_executable(filter_speed_compare
     src/Utils/HSV_HSL.cpp
 )
 
+add_executable(edge_projection_speed_compare
+    benchmarks/edge_projection_speed_compare.cpp
+    src/Image/Image.cpp
+    src/Utils/stb_image_impl.cpp
+    src/Volume/Volume.cpp
+    src/Projection/Projection.cpp
+    src/Projection/projections/AIPProjection.cpp
+    src/Projection/projections/MedianAIPProjection.cpp
+    src/Filters/edge/EdgeDetectionFilter.cpp
+    src/Utils/Kernel.cpp
+    src/Utils/hist_median.cpp
+)
+
 include(CTest)
 enable_testing()
 

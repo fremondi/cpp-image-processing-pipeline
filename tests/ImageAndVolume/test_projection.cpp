@@ -73,6 +73,46 @@ Volume makeMedianContrastVolume() {
     return Volume({img1, img2, img3, img4});
 }
 
+Volume makeMedianRgbVolume() {
+    Image img1(1, 1, 3);
+    Image img2(1, 1, 3);
+    Image img3(1, 1, 3);
+
+    img1.at(0, 0, 0) = 10;
+    img1.at(0, 0, 1) = 200;
+    img1.at(0, 0, 2) = 40;
+
+    img2.at(0, 0, 0) = 40;
+    img2.at(0, 0, 1) = 20;
+    img2.at(0, 0, 2) = 90;
+
+    img3.at(0, 0, 0) = 30;
+    img3.at(0, 0, 1) = 120;
+    img3.at(0, 0, 2) = 10;
+
+    return Volume({img1, img2, img3});
+}
+
+Volume makeAverageRgbVolume() {
+    Image img1(1, 1, 3);
+    Image img2(1, 1, 3);
+    Image img3(1, 1, 3);
+
+    img1.at(0, 0, 0) = 9;
+    img1.at(0, 0, 1) = 60;
+    img1.at(0, 0, 2) = 150;
+
+    img2.at(0, 0, 0) = 12;
+    img2.at(0, 0, 1) = 30;
+    img2.at(0, 0, 2) = 120;
+
+    img3.at(0, 0, 0) = 15;
+    img3.at(0, 0, 1) = 90;
+    img3.at(0, 0, 2) = 90;
+
+    return Volume({img1, img2, img3});
+}
+
 }  // namespace
 
 // -----------------------------------------------------------------------------
@@ -125,7 +165,25 @@ void testAIPWholeVolume() {
 }
 
 // -----------------------------------------------------------------------------
-// Test 4: projection over a slab only
+// Test 4: average intensity projection preserves RGB channel ordering
+// -----------------------------------------------------------------------------
+void testAIPRgbVolume() {
+    Volume volume = makeAverageRgbVolume();
+    AIPProjection projection;
+
+    Image output = projection.apply(volume);
+
+    assert(output.width() == 1);
+    assert(output.height() == 1);
+    assert(output.channels() == 3);
+
+    assert(output.at(0, 0, 0) == 12);
+    assert(output.at(0, 0, 1) == 60);
+    assert(output.at(0, 0, 2) == 120);
+}
+
+// -----------------------------------------------------------------------------
+// Test 5: projection over a slab only
 // -----------------------------------------------------------------------------
 void testProjectionSlab() {
     Volume volume = makeTestVolume();
@@ -148,7 +206,7 @@ void testProjectionSlab() {
 }
 
 // -----------------------------------------------------------------------------
-// Test 5: median intensity projection over the whole volume
+// Test 6: median intensity projection over the whole volume
 // -----------------------------------------------------------------------------
 void testMedianAIPWholeVolume() {
     Volume volume = makeMedianContrastVolume();
@@ -167,7 +225,7 @@ void testMedianAIPWholeVolume() {
 }
 
 // -----------------------------------------------------------------------------
-// Test 6: median projection over a slab only
+// Test 7: median projection over a slab only
 // -----------------------------------------------------------------------------
 void testMedianAIPSlab() {
     Volume volume = makeMedianContrastVolume();
@@ -188,7 +246,25 @@ void testMedianAIPSlab() {
 }
 
 // -----------------------------------------------------------------------------
-// Test 7: invalid slab should throw
+// Test 8: median projection preserves per-channel ordering for RGB data
+// -----------------------------------------------------------------------------
+void testMedianAIPRgbVolume() {
+    Volume volume = makeMedianRgbVolume();
+    MedianAIPProjection projection;
+
+    Image output = projection.apply(volume);
+
+    assert(output.width() == 1);
+    assert(output.height() == 1);
+    assert(output.channels() == 3);
+
+    assert(output.at(0, 0, 0) == 30);
+    assert(output.at(0, 0, 1) == 120);
+    assert(output.at(0, 0, 2) == 40);
+}
+
+// -----------------------------------------------------------------------------
+// Test 9: invalid slab should throw
 // -----------------------------------------------------------------------------
 void testInvalidSlabThrows() {
     Volume volume = makeTestVolume();
@@ -207,7 +283,7 @@ void testInvalidSlabThrows() {
 }
 
 // -----------------------------------------------------------------------------
-// Test 8: empty volume should throw
+// Test 10: empty volume should throw
 // -----------------------------------------------------------------------------
 void testEmptyVolumeThrows() {
     Volume volume;
@@ -240,6 +316,9 @@ int testProjection() {
     testAIPWholeVolume();
     std::cout << "  [OK] AIP whole volume" << std::endl;
 
+    testAIPRgbVolume();
+    std::cout << "  [OK] AIP RGB volume" << std::endl;
+
     testProjectionSlab();
     std::cout << "  [OK] slab projection" << std::endl;
 
@@ -248,6 +327,9 @@ int testProjection() {
 
     testMedianAIPSlab();
     std::cout << "  [OK] median AIP slab" << std::endl;
+
+    testMedianAIPRgbVolume();
+    std::cout << "  [OK] median AIP RGB volume" << std::endl;
 
     testInvalidSlabThrows();
     std::cout << "  [OK] invalid slab exception" << std::endl;

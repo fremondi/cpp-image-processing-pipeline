@@ -83,6 +83,19 @@ The benchmark uses the repository fixtures in `Images/` and reports averaged
 runtime for baseline vs current implementations, which makes it useful both for
 regression checks and for documenting the impact of small optimisation commits.
 
+For the edge-detection and projection optimisation work, the repository also
+includes an `edge_projection_speed_compare` target. Like the earlier benchmark,
+it compares the current code against preserved pre-optimisation implementations
+inside the same executable so each commit can be checked for a concrete speedup
+before deciding whether to keep or revert it.
+
+Build and run it from the project root with:
+
+```bash
+cmake --build build-release --target edge_projection_speed_compare
+build-release/edge_projection_speed_compare --repeats 8
+```
+
 ## Usage instructions
 
 The program should be called with command line options. These are explained in the [Command line options](command_line_options.md) file.
