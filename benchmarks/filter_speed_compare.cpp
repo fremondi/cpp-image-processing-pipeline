@@ -1,9 +1,12 @@
 #include "Filters/blur/BoxBlurFilter.h"
+#include "Filters/blur/MedianBlurFilter.h"
 #include "Filters/colour_correction/GreyscaleFilter.h"
 #include "Filters/colour_correction/HistogramFilter.h"
+#include "Filters/colour_correction/SaltPepperNoise.h"
 #include "Filters/colour_correction/ThresholdFilter.h"
 #include "Image/Image.h"
 #include "Utils/Convolution.h"
+#include "Utils/hist_median.h"
 #include "Utils/HSV_HSL.h"
 
 #include <algorithm>
@@ -13,6 +16,7 @@
 #include <cstdio>
 #include <iostream>
 #include <numeric>
+#include <random>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -26,6 +30,30 @@ struct BenchmarkResult {
     double baselineMs = 0.0;
     double currentMs = 0.0;
 };
+
+bool imagesEqual(const Image& lhs, const Image& rhs)
+{
+    if (lhs.width() != rhs.width() ||
+        lhs.height() != rhs.height() ||
+        lhs.channels() != rhs.channels() ||
+        lhs.size() != rhs.size()) {
+        return false;
+    }
+
+    return std::equal(lhs.data(), lhs.data() + lhs.size(), rhs.data());
+}
+
+std::size_t firstMismatchIndex(const Image& lhs, const Image& rhs)
+{
+    const std::size_t count = std::min(lhs.size(), rhs.size());
+    for (std::size_t index = 0; index < count; ++index) {
+        if (lhs.data()[index] != rhs.data()[index]) {
+            return index;
+        }
+    }
+
+    return count;
+}
 
 std::vector<int> computeCDF(const std::vector<int>& hist)
 {
@@ -251,6 +279,61 @@ void applyBoxBlurBaseline(Image& image, int kernelSize)
     Convolution::apply(image, kernel);
 }
 
+void applyMedianBlurBaseline(Image& image, int kernelSize)
+{
+    if (image.empty()) {
+        return;
+    }
+
+    const int offset = kernelSize / 2;
+    const int width = image.width();
+    const int height = image.height();
+    const int channels = image.channels();
+
+    Image result(width, height, channels);
+    std::vector<unsigned char> window;
+    window.reserve(static_cast<std::size_t>(kernelSize) * kernelSize);
+
+    for (int y = 0; y < height; ++y) {
+        for (int x = 0; x < width; ++x) {
+            for (int c = 0; c < channels; ++c) {
+                window.clear();
+
+                for (int ky = -offset; ky <= offset; ++ky) {
+                    for (int kx = -offset; kx <= offset; ++kx) {
+                        window.push_back(image.getExtended(x + kx, y + ky, c));
+                    }
+                }
+
+                result.at(x, y, c) = HistogramMedian::findMedian(window);
+            }
+        }
+    }
+
+    image = std::move(result);
+}
+
+void applySaltPepperBaseline(Image& image, float amount, std::uint32_t seed)
+{
+    std::mt19937 gen(seed);
+    std::uniform_real_distribution<float> dist(0.0f, 100.0f);
+
+    for (int y = 0; y < image.height(); ++y) {
+        for (int x = 0; x < image.width(); ++x) {
+            const float randVal = dist(gen);
+
+            if (randVal < amount) {
+                const unsigned char noiseValue = (randVal < (amount / 2.0f)) ? 0 : 255;
+                const int colourChannels = (image.channels() >= 3) ? 3 : 1;
+
+                for (int c = 0; c < colourChannels; ++c) {
+                    image.at(x, y, c) = noiseValue;
+                }
+            }
+        }
+    }
+}
+
 template <typename Fn>
 double averageRuntimeMs(const Image& source, Fn&& fn, int repeats)
 {
@@ -270,6 +353,57 @@ double averageRuntimeMs(const Image& source, Fn&& fn, int repeats)
 
     return std::accumulate(durations.begin(), durations.end(), 0.0) /
            static_cast<double>(durations.size());
+}
+
+BenchmarkResult benchmarkMedianBlur(const Image& source, int repeats)
+{
+    constexpr int kernelSize = 5;
+
+    Image baselineOutput = source;
+    applyMedianBlurBaseline(baselineOutput, kernelSize);
+
+    Image currentOutput = source;
+    MedianBlurFilter currentFilter(kernelSize);
+    currentFilter.apply(currentOutput);
+
+    if (!imagesEqual(baselineOutput, currentOutput)) {
+        const std::size_t mismatch = firstMismatchIndex(baselineOutput, currentOutput);
+        throw std::runtime_error(
+            "Median blur benchmark mismatch at byte " + std::to_string(mismatch)
+        );
+    }
+
+    return {
+        "MedianBlur5x5",
+        averageRuntimeMs(source, [](Image& image) { applyMedianBlurBaseline(image, kernelSize); }, repeats),
+        averageRuntimeMs(source, [&](Image& image) { currentFilter.apply(image); }, repeats)
+    };
+}
+
+BenchmarkResult benchmarkSaltPepper(const Image& source, int repeats)
+{
+    constexpr float amount = 15.0f;
+    constexpr std::uint32_t seed = 1337u;
+
+    Image baselineOutput = source;
+    applySaltPepperBaseline(baselineOutput, amount, seed);
+
+    Image currentOutput = source;
+    SaltPepperFilter currentFilter(amount);
+    currentFilter.applyWithSeed(currentOutput, seed);
+
+    if (!imagesEqual(baselineOutput, currentOutput)) {
+        const std::size_t mismatch = firstMismatchIndex(baselineOutput, currentOutput);
+        throw std::runtime_error(
+            "Salt-and-pepper benchmark mismatch at byte " + std::to_string(mismatch)
+        );
+    }
+
+    return {
+        "SaltPepper15",
+        averageRuntimeMs(source, [](Image& image) { applySaltPepperBaseline(image, amount, seed); }, repeats),
+        averageRuntimeMs(source, [&](Image& image) { currentFilter.applyWithSeed(image, seed); }, repeats)
+    };
 }
 
 void printResult(const BenchmarkResult& result)
@@ -293,11 +427,26 @@ void printResult(const BenchmarkResult& result)
 
 } // namespace
 
-int main()
+int main(int argc, char** argv)
 {
     try {
-        constexpr int repeats = 5;
+        int repeats = 5;
+        if (argc == 3) {
+            const std::string flag = argv[1];
+            if (flag != "--repeats") {
+                throw std::invalid_argument("Usage: filter_speed_compare [--repeats N]");
+            }
+            repeats = std::stoi(argv[2]);
+            if (repeats <= 0) {
+                throw std::invalid_argument("Repeat count must be positive.");
+            }
+        } else if (argc != 1) {
+            throw std::invalid_argument("Usage: filter_speed_compare [--repeats N]");
+        }
+
         const Image rgbImage = Image::loadPNG("Images/tienshan.png");
+        const Image medianImage = Image::loadPNG("Images/gracehopper.png");
+        const Image noiseImage = Image::loadPNG("Images/gracehopper.png");
         const Image greyImage = Image::loadPNG("Images/vh_ct.png");
 
         GreyscaleFilter greyscaleFilter;
@@ -331,7 +480,9 @@ int main()
                 "BoxBlur5x5",
                 averageRuntimeMs(rgbImage, [](Image& image) { applyBoxBlurBaseline(image, 5); }, repeats),
                 averageRuntimeMs(rgbImage, [&](Image& image) { boxBlurFilter.apply(image); }, repeats)
-            }
+            },
+            benchmarkMedianBlur(medianImage, repeats),
+            benchmarkSaltPepper(noiseImage, repeats)
         };
 
         std::cout << "Filter speed comparison benchmark (" << repeats << " runs averaged)\n";

@@ -11,7 +11,8 @@
 #include "Filters/blur/MedianBlurFilter.h"
 #include "Image/Image.h"
 #include "Utils/hist_median.h"
-#include <vector>
+#include <array>
+#include <algorithm>
 #include <stdexcept>
 #include <utility> // For std::move
 
@@ -34,33 +35,58 @@ void MedianBlurFilter::apply(Image& image) {
     int width = image.width();
     int height = image.height();
     int channels = image.channels();
+    const int rowStride = width * channels;
 
     // We must write the output to a temporary image to prevent newly calculated 
     // medians from contaminating the calculations of subsequent pixels.
     Image result(width, height, channels);
+    const unsigned char* src = image.data();
+    unsigned char* dst = result.data();
+    const int interiorXStart = offset;
+    const int interiorXEnd = width - offset;
+    const int interiorYStart = offset;
+    const int interiorYEnd = height - offset;
 
-    // Pre-allocate the vector to avoid re-allocating memory in every inner loop
-    std::vector<unsigned char> window;
-    window.reserve(numElements);
+    auto computeMedianAt = [&](int x, int y, int c, bool clampEdges) {
+        std::array<int, 256> counts = {};
+
+        for (int ky = -offset; ky <= offset; ++ky) {
+            const int sampleY = clampEdges
+                ? std::clamp(y + ky, 0, height - 1)
+                : (y + ky);
+            const int rowBase = sampleY * rowStride;
+
+            for (int kx = -offset; kx <= offset; ++kx) {
+                const int sampleX = clampEdges
+                    ? std::clamp(x + kx, 0, width - 1)
+                    : (x + kx);
+                const int srcIndex = rowBase + sampleX * channels + c;
+                ++counts[src[srcIndex]];
+            }
+        }
+
+        return HistogramMedian::findMedianFromHistogram(counts, numElements);
+    };
 
     for (int y = 0; y < height; ++y) {
+        const bool isBorderRow = y < interiorYStart || y >= interiorYEnd;
         for (int x = 0; x < width; ++x) {
-            for (int c = 0; c < channels; ++c) {
-                
-                window.clear();
-
-                // Collect all pixel intensities within the kSize * kSize neighborhood
-                for (int ky = -offset; ky <= offset; ++ky) {
-                    for (int kx = -offset; kx <= offset; ++kx) {
-                        // getExtended handles the required edge extension policy safely
-                        window.push_back(image.getExtended(x + kx, y + ky, c));
-                    }
+            if (isBorderRow || x < interiorXStart || x >= interiorXEnd) {
+                const int dstBase = (y * width + x) * channels;
+                for (int c = 0; c < channels; ++c) {
+                    dst[dstBase + c] = computeMedianAt(x, y, c, true);
                 }
+            }
+        }
+    }
 
-                // HistogramMedian is optimized for the 8-bit pixel data used here.
-                unsigned char medianValue = HistogramMedian::findMedian(window);
-                
-                result.at(x, y, c) = medianValue;
+    // Handle the interior separately so the hot path does not pay for
+    // clamping on every kernel tap.
+    for (int y = interiorYStart; y < interiorYEnd; ++y) {
+        for (int x = interiorXStart; x < interiorXEnd; ++x) {
+            const int dstBase = (y * width + x) * channels;
+            for (int c = 0; c < channels; ++c) {
+                dst[dstBase + c] = computeMedianAt(x, y, c, false);
             }
         }
     }

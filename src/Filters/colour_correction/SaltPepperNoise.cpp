@@ -13,29 +13,53 @@
 #include "Image/Image.h"
 #include <random>
 
+namespace {
+
+template <typename Generator>
+void applySaltPepperNoise(Image& image, float amount, Generator& gen)
+{
+    if (image.empty() || amount <= 0.0f) {
+        return;
+    }
+
+    std::uniform_real_distribution<float> dist(0.0f, 100.0f);
+    unsigned char* pixels = image.data();
+    const int channels = image.channels();
+    const int colorChannels = (channels >= 3) ? 3 : 1;
+    const int totalPixels = image.width() * image.height();
+    const float saltThreshold = amount * 0.5f;
+
+    // Keep the preserved row-major traversal and random decision order
+    // unchanged so seeded benchmark comparisons stay byte-for-byte identical.
+    unsigned char* pixel = pixels;
+    for (int pixelIndex = 0; pixelIndex < totalPixels; ++pixelIndex, pixel += channels) {
+        float rand_val = dist(gen);
+
+        if (rand_val < amount) {
+            const unsigned char noise_val = (rand_val < saltThreshold) ? 0 : 255;
+
+            if (colorChannels == 1) {
+                pixel[0] = noise_val;
+            } else {
+                pixel[0] = noise_val;
+                pixel[1] = noise_val;
+                pixel[2] = noise_val;
+            }
+        }
+    }
+}
+
+} // namespace
+
 SaltPepperFilter::SaltPepperFilter(float amount) : amount_(amount) {}
 
 void SaltPepperFilter::apply(Image& image) {
     std::random_device rd;
     std::mt19937 gen(rd());
-    std::uniform_real_distribution<float> dist(0.0f, 100.0f);
+    applySaltPepperNoise(image, amount_, gen);
+}
 
-    // Iterate through all pixels, and fill noise according to percent chance
-    for (int y = 0; y < image.height(); ++y) {
-        for (int x = 0; x < image.width(); ++x) {
-            float rand_val = dist(gen);
-
-            if (rand_val < amount_) {
-                // Coinflip to fill white or black
-                unsigned char noise_val = (rand_val < (amount_ / 2.0f)) ? 0 : 255;
-
-                // Apply to channel(s) as appropriate
-                int color_channels = (image.channels() >= 3) ? 3 : 1;
-                
-                for (int c = 0; c < color_channels; ++c) {
-                    image.at(x, y, c) = noise_val;
-                }
-            }
-        }
-    }
+void SaltPepperFilter::applyWithSeed(Image& image, std::uint32_t seed) {
+    std::mt19937 gen(seed);
+    applySaltPepperNoise(image, amount_, gen);
 }

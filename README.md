@@ -63,7 +63,7 @@ ctest -L smoke
 ## Performance benchmarking
 
 For the performance work on `HistogramFilter`, `GreyscaleFilter`,
-`ThresholdFilter`, and `BoxBlurFilter`, the repo now includes a focused
+`ThresholdFilter`, `BoxBlurFilter`, `MedianBlurFilter`, and `SaltPepperFilter`, the repo now includes a focused
 benchmark target that compares the current implementation against preserved
 pre-optimization baseline code paths in the same executable.
 
@@ -76,12 +76,17 @@ cmake --build build-release --target filter_speed_compare
 Then run it from the project root so the bundled image paths resolve:
 
 ```bash
-build-release/filter_speed_compare
+build-release/filter_speed_compare --repeats 5
 ```
 
 The benchmark uses the repository fixtures in `Images/` and reports averaged
 runtime for baseline vs current implementations, which makes it useful both for
 regression checks and for documenting the impact of small optimisation commits.
+The `--repeats` flag is optional, but it is useful when comparing slower
+baseline paths such as the preserved median blur implementation.
+For stochastic filters such as salt-and-pepper noise, the benchmark uses a
+fixed RNG seed so the preserved baseline and current code path can be compared
+byte-for-byte before the timings are reported.
 
 For the edge-detection and projection optimisation work, the repository also
 includes an `edge_projection_speed_compare` target. Like the earlier benchmark,
@@ -135,6 +140,12 @@ This project additionally compiles a comprehensive suite of unit tests covering 
 cd build
 ctest --output-on-failure --no-compress-output -T Test --output-junit test_results.xml
 ```
+
+## Repository Documents
+
+The root of the repository also includes the current project report in
+`Report_Euler.pdf`, alongside the released project brief PDFs
+`AdvProg_GroupProject_2026.pdf` and `AdvProg_ProjectBriefing_2026.pdf`.
 
 ### Generating Documentation
 This project uses Doxygen for documentation. To regenerate the local HTML website, run the following command in the project root:
