@@ -12,9 +12,35 @@
 #include <vector>
 #include <cassert>
 #include <cmath> // For std::abs
+#include <cstdint>
+#include <random>
 
 #include "Image/Image.h"
 #include "Filters/colour_correction/SaltPepperNoise.h" 
+
+namespace {
+
+Image applyReferenceSaltPepper(Image image, float amount, std::uint32_t seed) {
+    std::mt19937 gen(seed);
+    std::uniform_real_distribution<float> dist(0.0f, 100.0f);
+
+    for (int y = 0; y < image.height(); ++y) {
+        for (int x = 0; x < image.width(); ++x) {
+            const float randVal = dist(gen);
+            if (randVal < amount) {
+                const unsigned char noiseValue = (randVal < (amount / 2.0f)) ? 0 : 255;
+                const int colourChannels = (image.channels() >= 3) ? 3 : 1;
+                for (int c = 0; c < colourChannels; ++c) {
+                    image.at(x, y, c) = noiseValue;
+                }
+            }
+        }
+    }
+
+    return image;
+}
+
+} // namespace
 
 // -----------------------------------------------------------------------------
 // Test 1: 0% Noise (No changes should occur)
@@ -119,6 +145,32 @@ void test_rgba_alpha_preservation_saltpepper() {
 }
 
 // -----------------------------------------------------------------------------
+// Test 5: Seeded benchmark hook matches preserved implementation exactly
+// -----------------------------------------------------------------------------
+void test_seeded_reference_match() {
+    std::cout << "Running test_seeded_reference_match...\n";
+
+    std::vector<unsigned char> data = {
+        10,  20,  30, 255,   40,  50,  60, 200,
+        70,  80,  90, 150,  100, 110, 120, 100
+    };
+
+    Image expected = applyReferenceSaltPepper(Image(2, 2, 4, data), 35.0f, 2026u);
+    Image actual(2, 2, 4, data);
+
+    SaltPepperFilter filter(35.0f);
+    filter.applyWithSeed(actual, 2026u);
+
+    for (int y = 0; y < actual.height(); ++y) {
+        for (int x = 0; x < actual.width(); ++x) {
+            for (int c = 0; c < actual.channels(); ++c) {
+                assert(actual.at(x, y, c) == expected.at(x, y, c));
+            }
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
 // Main Test Runner
 // -----------------------------------------------------------------------------
 int runSaltPepperTests() {
@@ -127,6 +179,7 @@ int runSaltPepperTests() {
         test_hundred_percent_noise();
         test_statistical_variance();
         test_rgba_alpha_preservation_saltpepper();
+        test_seeded_reference_match();
         
         std::cout << "All SaltPepperFilter tests passed successfully!\n";
         return 0; // CTest reads this 0 as a PASS
