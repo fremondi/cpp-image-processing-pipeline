@@ -18,6 +18,7 @@
 #include "../../src/Filters/blur/BoxBlurFilter.h"
 #include "../../src/Filters/blur/GaussianBlurFilter.h"
 #include "../../src/Filters/blur/MedianBlurFilter.h"
+#include "../../src/Utils/hist_median.h"
 
 constexpr float TEST_PI = 3.14159265358979323846f;
 
@@ -42,6 +43,17 @@ Image createGaussianReferenceImage() {
     };
 
     return Image(4, 4, 1, data);
+}
+
+Image createMedianReferenceImage() {
+    std::vector<unsigned char> data = {
+        10,  20,  30, 255,   40,  50,  60, 200,   70,  80,  90, 150,
+        15, 220,  35, 100,   45,  55,  65,  90,   75,  85,  95,  80,
+        20,  30, 240,  70,   50,  60,  70,  60,   80,  90, 100,  50,
+        25,  35,  45,  40,   55,  65,  75,  30,   85,  95, 105,  20
+    };
+
+    return Image(3, 4, 4, data);
 }
 
 Image applyReferenceGaussian(Image image, int kernelSize, float stdev) {
@@ -92,6 +104,35 @@ Image applyReferenceGaussian(Image image, int kernelSize, float stdev) {
     }
 
     return Image(width, height, 1, out);
+}
+
+Image applyReferenceMedian(Image image, int kernelSize) {
+    const int width = image.width();
+    const int height = image.height();
+    const int channels = image.channels();
+    const int radius = kernelSize / 2;
+    Image result(width, height, channels);
+
+    std::vector<unsigned char> window;
+    window.reserve(static_cast<std::size_t>(kernelSize) * kernelSize);
+
+    for (int y = 0; y < height; ++y) {
+        for (int x = 0; x < width; ++x) {
+            for (int c = 0; c < channels; ++c) {
+                window.clear();
+
+                for (int ky = -radius; ky <= radius; ++ky) {
+                    for (int kx = -radius; kx <= radius; ++kx) {
+                        window.push_back(image.getExtended(x + kx, y + ky, c));
+                    }
+                }
+
+                result.at(x, y, c) = HistogramMedian::findMedian(window);
+            }
+        }
+    }
+
+    return result;
 }
 
 void testBoxBlur() {
@@ -158,6 +199,29 @@ void testGaussianBlurMatchesReference() {
     std::cout << "PASS!" << std::endl;
 }
 
+void testMedianBlurMatchesReference() {
+    std::cout << "Running MedianBlur reference test... ";
+
+    Image img = createMedianReferenceImage();
+    Image expected = applyReferenceMedian(createMedianReferenceImage(), 3);
+
+    MedianBlurFilter medianFilter(3);
+    medianFilter.apply(img);
+
+    for (int y = 0; y < img.height(); ++y) {
+        for (int x = 0; x < img.width(); ++x) {
+            for (int c = 0; c < img.channels(); ++c) {
+                assert(
+                    img.at(x, y, c) == expected.at(x, y, c) &&
+                    "MedianBlur optimized path diverged from reference implementation!"
+                );
+            }
+        }
+    }
+
+    std::cout << "PASS!" << std::endl;
+}
+
 // This test specifically checks the edge extension logic by verifying the value of a corner pixel after applying a box blur.
 void testEdgeExtension() {
     std::cout << "Running Edge Extension test... ";
@@ -183,6 +247,7 @@ int runBlurTests() {
     
     testBoxBlur();
     testMedianBlur();
+    testMedianBlurMatchesReference();
     testGaussianBlur();
     testGaussianBlurMatchesReference();
     testEdgeExtension();
