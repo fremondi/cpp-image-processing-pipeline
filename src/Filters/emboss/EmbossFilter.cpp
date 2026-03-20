@@ -64,6 +64,7 @@ void EmbossFilter::apply(Image& image)
     const int width = image.width();
     const int height = image.height();
     const int channels = image.channels();
+    const bool useHSL = (colourspace_ == "HSL");
 
     // ===============================
     // GREYSCALE IMAGE
@@ -80,62 +81,62 @@ void EmbossFilter::apply(Image& image)
     if (channels == 3 || channels == 4)
     {
         Image intensity(width, height, 1);
+        const unsigned char* src = image.data();
+        unsigned char* intensityPixels = intensity.data();
+        unsigned char* dst = image.data();
 
-        std::vector<float> H(width * height);
-        std::vector<float> S(width * height);
+        std::vector<float> H(static_cast<std::size_t>(width) * height);
+        std::vector<float> S(static_cast<std::size_t>(width) * height);
 
-        // ---- Extract channel (V or L) ----
-        for (int y = 0; y < height; ++y)
+        // The RGB/HSL conversion walks contiguous buffers, so direct pointers
+        // avoid repeated coordinate validation in both outer image passes.
+        for (int idx = 0; idx < width * height; ++idx)
         {
-            for (int x = 0; x < width; ++x)
-            {
-                unsigned char r = image.at(x, y, 0);
-                unsigned char g = image.at(x, y, 1);
-                unsigned char b = image.at(x, y, 2);
+            const int base = idx * channels;
+            const unsigned char r = src[base];
+            const unsigned char g = src[base + 1];
+            const unsigned char b = src[base + 2];
 
-                float h, s, val;
-                int idx = y * width + x;
+            float h = 0.0f;
+            float s = 0.0f;
+            float val = 0.0f;
 
-                if (colourspace_ == "HSL") {
+            if (useHSL) {
                     HSV::RGBtoHSL(r, g, b, h, s, val);
-                } else { // default HSV
-                    HSV::RGBtoHSV(r, g, b, h, s, val);
-                }
-
-                H[idx] = h;
-                S[idx] = s;
-
-                intensity.at(x, y, 0) =
-                    static_cast<unsigned char>(val * 255);
+            } else { // default HSV
+                HSV::RGBtoHSV(r, g, b, h, s, val);
             }
+
+            H[idx] = h;
+            S[idx] = s;
+            intensityPixels[idx] = static_cast<unsigned char>(val * 255.0f);
         }
 
         // ---- Apply emboss on intensity ----
         Convolution::apply(intensity, kernel, strength_, 128.0f);
 
         // ---- Convert back ----
-        for (int y = 0; y < height; ++y)
+        const unsigned char* embossedIntensity = intensity.data();
+        for (int idx = 0; idx < width * height; ++idx)
         {
-            for (int x = 0; x < width; ++x)
-            {
-                int idx = y * width + x;
+            const float h = H[idx];
+            const float s = S[idx];
+            const float val = embossedIntensity[idx] / 255.0f;
+            const int base = idx * channels;
 
-                float h = H[idx];
-                float s = S[idx];
-                float val = intensity.at(x, y, 0) / 255.0f;
+            unsigned char r = 0;
+            unsigned char g = 0;
+            unsigned char b = 0;
 
-                unsigned char r, g, b;
-
-                if (colourspace_ == "HSL") {
-                    HSV::HSLtoRGB(h, s, val, r, g, b);
-                } else {
-                    HSV::HSVtoRGB(h, s, val, r, g, b);
-                }
-
-                image.at(x, y, 0) = r;
-                image.at(x, y, 1) = g;
-                image.at(x, y, 2) = b;
+            if (useHSL) {
+                HSV::HSLtoRGB(h, s, val, r, g, b);
+            } else {
+                HSV::HSVtoRGB(h, s, val, r, g, b);
             }
+
+            dst[base] = r;
+            dst[base + 1] = g;
+            dst[base + 2] = b;
         }
 
         return;
