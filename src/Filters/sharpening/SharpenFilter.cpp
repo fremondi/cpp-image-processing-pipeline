@@ -9,8 +9,6 @@
 // Francesco Remondi ada-fgr25
 
 #include "SharpenFilter.h"
-#include "../../Utils/Kernel.h"
-#include "../../Utils/Convolution.h"
 
 #include <algorithm>
 
@@ -55,6 +53,55 @@ void applyGreyscaleSharpen(Image& image)
     image = std::move(result);
 }
 
+void applyInterleavedSharpen(Image& image)
+{
+    const int width = image.width();
+    const int height = image.height();
+    const int channels = image.channels();
+    const int rowStride = width * channels;
+    const unsigned char* src = image.data();
+    Image result(width, height, channels);
+    unsigned char* dst = result.data();
+
+    for (int y = 0; y < height; ++y) {
+        const int northY = std::max(y - 1, 0);
+        const int southY = std::min(y + 1, height - 1);
+        const int rowBase = y * rowStride;
+        const int northBase = northY * rowStride;
+        const int southBase = southY * rowStride;
+
+        for (int x = 0; x < width; ++x) {
+            const int westX = std::max(x - 1, 0);
+            const int eastX = std::min(x + 1, width - 1);
+            const int pixelBase = rowBase + x * channels;
+            const int westBase = rowBase + westX * channels;
+            const int eastBase = rowBase + eastX * channels;
+            const int northPixelBase = northBase + x * channels;
+            const int southPixelBase = southBase + x * channels;
+
+            for (int c = 0; c < channels; ++c) {
+                const int center = src[pixelBase + c];
+                const int north = src[northPixelBase + c];
+                const int south = src[southPixelBase + c];
+                const int west = src[westBase + c];
+                const int east = src[eastBase + c];
+
+                const int edgeResponse = std::clamp(
+                    (4 * center) - north - south - west - east,
+                    0,
+                    255
+                );
+
+                dst[pixelBase + c] = static_cast<unsigned char>(
+                    std::clamp(center + edgeResponse, 0, 255)
+                );
+            }
+        }
+    }
+
+    image = std::move(result);
+}
+
 } // namespace
 
 /**
@@ -75,30 +122,7 @@ void SharpenFilter::apply(Image& image)
         return;
     }
 
-    // Preserve original image
-    Image original = image;
-
-    // Get Laplacian kernel
-    auto kernel = Kernel::laplacian();
-
-    // Apply convolution (image now contains edge response)
-    Convolution::apply(image, kernel);
-
-    // The combine step is a straight row-major buffer walk, so raw pointers
-    // avoid repeating bounds checks and index recomputation for every byte.
-    const std::size_t pixelCount = image.size();
-    const unsigned char* originalPixels = original.data();
-    unsigned char* sharpenedPixels = image.data();
-
-    for (std::size_t index = 0; index < pixelCount; ++index) {
-        const int value =
-            static_cast<int>(originalPixels[index]) +
-            static_cast<int>(sharpenedPixels[index]);
-
-        sharpenedPixels[index] = static_cast<unsigned char>(
-            std::clamp(value, 0, 255)
-        );
-    }
+    applyInterleavedSharpen(image);
 }
 
 /**
