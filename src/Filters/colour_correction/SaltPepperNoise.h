@@ -10,6 +10,7 @@
 
 #pragma once
 
+#include <cstdint>
 #include <string>
 #include "Filters/Filter.h"
 
@@ -25,6 +26,7 @@ public:
     explicit SaltPepperFilter(float amount);
 
     void apply(Image& image) override;
+    void applyWithSeed(Image& image, std::uint32_t seed);
     
     // Implemented inline
     std::string name() const override { return "SaltPepper"; }

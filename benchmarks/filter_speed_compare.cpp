@@ -2,6 +2,7 @@
 #include "Filters/blur/MedianBlurFilter.h"
 #include "Filters/colour_correction/GreyscaleFilter.h"
 #include "Filters/colour_correction/HistogramFilter.h"
+#include "Filters/colour_correction/SaltPepperNoise.h"
 #include "Filters/colour_correction/ThresholdFilter.h"
 #include "Image/Image.h"
 #include "Utils/Convolution.h"
@@ -15,6 +16,7 @@
 #include <cstdio>
 #include <iostream>
 #include <numeric>
+#include <random>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -311,6 +313,27 @@ void applyMedianBlurBaseline(Image& image, int kernelSize)
     image = std::move(result);
 }
 
+void applySaltPepperBaseline(Image& image, float amount, std::uint32_t seed)
+{
+    std::mt19937 gen(seed);
+    std::uniform_real_distribution<float> dist(0.0f, 100.0f);
+
+    for (int y = 0; y < image.height(); ++y) {
+        for (int x = 0; x < image.width(); ++x) {
+            const float randVal = dist(gen);
+
+            if (randVal < amount) {
+                const unsigned char noiseValue = (randVal < (amount / 2.0f)) ? 0 : 255;
+                const int colourChannels = (image.channels() >= 3) ? 3 : 1;
+
+                for (int c = 0; c < colourChannels; ++c) {
+                    image.at(x, y, c) = noiseValue;
+                }
+            }
+        }
+    }
+}
+
 template <typename Fn>
 double averageRuntimeMs(const Image& source, Fn&& fn, int repeats)
 {
@@ -357,6 +380,32 @@ BenchmarkResult benchmarkMedianBlur(const Image& source, int repeats)
     };
 }
 
+BenchmarkResult benchmarkSaltPepper(const Image& source, int repeats)
+{
+    constexpr float amount = 15.0f;
+    constexpr std::uint32_t seed = 1337u;
+
+    Image baselineOutput = source;
+    applySaltPepperBaseline(baselineOutput, amount, seed);
+
+    Image currentOutput = source;
+    SaltPepperFilter currentFilter(amount);
+    currentFilter.applyWithSeed(currentOutput, seed);
+
+    if (!imagesEqual(baselineOutput, currentOutput)) {
+        const std::size_t mismatch = firstMismatchIndex(baselineOutput, currentOutput);
+        throw std::runtime_error(
+            "Salt-and-pepper benchmark mismatch at byte " + std::to_string(mismatch)
+        );
+    }
+
+    return {
+        "SaltPepper15",
+        averageRuntimeMs(source, [](Image& image) { applySaltPepperBaseline(image, amount, seed); }, repeats),
+        averageRuntimeMs(source, [&](Image& image) { currentFilter.applyWithSeed(image, seed); }, repeats)
+    };
+}
+
 void printResult(const BenchmarkResult& result)
 {
     const double deltaMs = result.baselineMs - result.currentMs;
@@ -397,6 +446,7 @@ int main(int argc, char** argv)
 
         const Image rgbImage = Image::loadPNG("Images/tienshan.png");
         const Image medianImage = Image::loadPNG("Images/gracehopper.png");
+        const Image noiseImage = Image::loadPNG("Images/gracehopper.png");
         const Image greyImage = Image::loadPNG("Images/vh_ct.png");
 
         GreyscaleFilter greyscaleFilter;
@@ -431,7 +481,8 @@ int main(int argc, char** argv)
                 averageRuntimeMs(rgbImage, [](Image& image) { applyBoxBlurBaseline(image, 5); }, repeats),
                 averageRuntimeMs(rgbImage, [&](Image& image) { boxBlurFilter.apply(image); }, repeats)
             },
-            benchmarkMedianBlur(medianImage, repeats)
+            benchmarkMedianBlur(medianImage, repeats),
+            benchmarkSaltPepper(noiseImage, repeats)
         };
 
         std::cout << "Filter speed comparison benchmark (" << repeats << " runs averaged)\n";

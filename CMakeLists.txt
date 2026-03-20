@@ -141,6 +141,7 @@ add_executable(filter_speed_compare
     src/Filters/blur/MedianBlurFilter.cpp
     src/Filters/colour_correction/GreyscaleFilter.cpp
     src/Filters/colour_correction/HistogramFilter.cpp
+    src/Filters/colour_correction/SaltPepperNoise.cpp
     src/Filters/colour_correction/ThresholdFilter.cpp
     src/Utils/Convolution.cpp
     src/Utils/hist_median.cpp

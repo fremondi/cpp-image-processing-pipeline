@@ -63,7 +63,7 @@ ctest -L smoke
 ## Performance benchmarking
 
 For the performance work on `HistogramFilter`, `GreyscaleFilter`,
-`ThresholdFilter`, `BoxBlurFilter`, and `MedianBlurFilter`, the repo now includes a focused
+`ThresholdFilter`, `BoxBlurFilter`, `MedianBlurFilter`, and `SaltPepperFilter`, the repo now includes a focused
 benchmark target that compares the current implementation against preserved
 pre-optimization baseline code paths in the same executable.
 
@@ -84,6 +84,9 @@ runtime for baseline vs current implementations, which makes it useful both for
 regression checks and for documenting the impact of small optimisation commits.
 The `--repeats` flag is optional, but it is useful when comparing slower
 baseline paths such as the preserved median blur implementation.
+For stochastic filters such as salt-and-pepper noise, the benchmark uses a
+fixed RNG seed so the preserved baseline and current code path can be compared
+byte-for-byte before the timings are reported.
 
 For the edge-detection and projection optimisation work, the repository also
 includes an `edge_projection_speed_compare` target. Like the earlier benchmark,

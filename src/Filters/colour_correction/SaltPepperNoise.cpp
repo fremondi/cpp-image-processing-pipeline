@@ -13,29 +13,42 @@
 #include "Image/Image.h"
 #include <random>
 
-SaltPepperFilter::SaltPepperFilter(float amount) : amount_(amount) {}
+namespace {
 
-void SaltPepperFilter::apply(Image& image) {
-    std::random_device rd;
-    std::mt19937 gen(rd());
+template <typename Generator>
+void applySaltPepperNoise(Image& image, float amount, Generator& gen)
+{
     std::uniform_real_distribution<float> dist(0.0f, 100.0f);
 
-    // Iterate through all pixels, and fill noise according to percent chance
+    // Keep the preserved traversal and random decision order unchanged so
+    // benchmark and regression comparisons can match the original behaviour.
     for (int y = 0; y < image.height(); ++y) {
         for (int x = 0; x < image.width(); ++x) {
             float rand_val = dist(gen);
 
-            if (rand_val < amount_) {
-                // Coinflip to fill white or black
-                unsigned char noise_val = (rand_val < (amount_ / 2.0f)) ? 0 : 255;
-
-                // Apply to channel(s) as appropriate
+            if (rand_val < amount) {
+                unsigned char noise_val = (rand_val < (amount / 2.0f)) ? 0 : 255;
                 int color_channels = (image.channels() >= 3) ? 3 : 1;
-                
+
                 for (int c = 0; c < color_channels; ++c) {
                     image.at(x, y, c) = noise_val;
                 }
             }
         }
     }
+}
+
+} // namespace
+
+SaltPepperFilter::SaltPepperFilter(float amount) : amount_(amount) {}
+
+void SaltPepperFilter::apply(Image& image) {
+    std::random_device rd;
+    std::mt19937 gen(rd());
+    applySaltPepperNoise(image, amount_, gen);
+}
+
+void SaltPepperFilter::applyWithSeed(Image& image, std::uint32_t seed) {
+    std::mt19937 gen(seed);
+    applySaltPepperNoise(image, amount_, gen);
 }
