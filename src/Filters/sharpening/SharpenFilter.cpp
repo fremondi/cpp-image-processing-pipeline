@@ -36,21 +36,20 @@ void SharpenFilter::apply(Image& image)
     // Apply convolution (image now contains edge response)
     Convolution::apply(image, kernel);
 
-    // Combine original image with edge response
-    for (int y = 0; y < image.height(); ++y) {
-        for (int x = 0; x < image.width(); ++x) {
-            for (int c = 0; c < image.channels(); ++c) {
+    // The combine step is a straight row-major buffer walk, so raw pointers
+    // avoid repeating bounds checks and index recomputation for every byte.
+    const std::size_t pixelCount = image.size();
+    const unsigned char* originalPixels = original.data();
+    unsigned char* sharpenedPixels = image.data();
 
-                int value =
-                    static_cast<int>(original.at(x,y,c)) +
-                    static_cast<int>(image.at(x,y,c));
+    for (std::size_t index = 0; index < pixelCount; ++index) {
+        const int value =
+            static_cast<int>(originalPixels[index]) +
+            static_cast<int>(sharpenedPixels[index]);
 
-                value = std::clamp(value, 0, 255);
-
-                image.at(x,y,c) =
-                    static_cast<unsigned char>(value);
-            }
-        }
+        sharpenedPixels[index] = static_cast<unsigned char>(
+            std::clamp(value, 0, 255)
+        );
     }
 }
 
