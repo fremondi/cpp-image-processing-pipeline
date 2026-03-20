@@ -10,11 +10,12 @@ fixtures already included in the repository.
 
 ![Animated projection comparison generated from the bundled Confuciusornis scan stack](Images/readme_projection_cycle.gif)
 
-| Input | Result |
-| --- | --- |
-| ![Grace Hopper input](Images/gracehopper.png) | ![Grace Hopper greyscale result](Images/readme_gracehopper_greyscale.png) |
-| ![VH CT input](Images/vh_ct.png) | ![VH CT histogram equalisation result](Images/readme_vh_ct_histogram.png) |
-| ![Dimorphos input](Images/dimorphos.png) | ![Dimorphos Sobel edge result](Images/readme_dimorphos_edges.png) |
+| Transformation | Input | Result |
+| --- | --- | --- |
+| Greyscale | ![Grace Hopper input](Images/gracehopper.png) | ![Grace Hopper greyscale result](Images/readme_gracehopper_greyscale.png) |
+| Histogram equalisation (HSV) | ![VH CT input](Images/vh_ct.png) | ![VH CT histogram equalisation result](Images/readme_vh_ct_histogram.png) |
+| Sobel edge detection | ![Dimorphos input](Images/dimorphos.png) | ![Dimorphos Sobel edge result](Images/readme_dimorphos_edges.png) |
+
 
 Restoration pipeline:
 
