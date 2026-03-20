@@ -12,7 +12,6 @@
 
 #include "../../Utils/Kernel.h"
 #include "../../Utils/HSV_HSL.h"
-#include "../../Utils/Convolution.h"
 
 #include <algorithm>
 #include <cmath>
@@ -177,7 +176,7 @@ void EmbossFilter::apply(Image& image)
         }
 
         // ---- Apply emboss on intensity ----
-        Convolution::apply(intensity, kernel, strength_, 128.0f);
+        applyGreyscaleEmboss(intensity, kernel, strength_);
 
         // ---- Convert back ----
         const unsigned char* embossedIntensity = intensity.data();
