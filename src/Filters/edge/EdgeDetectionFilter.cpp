@@ -33,7 +33,6 @@ void EdgeDetectionFilter::apply(Image& image) {
     const float maxGx = maxAxisResponse(kernelPair.xKernel);
     const float maxGy = maxAxisResponse(kernelPair.yKernel);
     const float maxMagnitude = std::hypot(maxGx, maxGy);
-    const float normalizationScale = (maxMagnitude > 0.0f) ? (255.0f / maxMagnitude) : 0.0f;
     auto flattenKernel = [](const KernelMatrix& kernel) {
         std::vector<float> flatKernel;
         std::size_t totalSize = 0;
@@ -87,8 +86,9 @@ void EdgeDetectionFilter::apply(Image& image) {
 
         // Each detector has its own theoretical maximum response, so
         // normalise against the kernel weights instead of image content.
-        const float magnitude = std::sqrt(gx * gx + gy * gy);
-        const float normalized = magnitude * normalizationScale;
+        const float magnitude = std::hypot(gx, gy);
+        const float normalized =
+            (maxMagnitude > 0.0f) ? (magnitude * 255.0f / maxMagnitude) : 0.0f;
         const int clamped =
             static_cast<int>(std::round(std::clamp(normalized, 0.0f, 255.0f)));
         dst[y * width + x] = static_cast<unsigned char>(clamped);
