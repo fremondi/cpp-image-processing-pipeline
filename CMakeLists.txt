@@ -158,6 +158,17 @@ add_executable(edge_projection_speed_compare
     src/Utils/hist_median.cpp
 )
 
+add_executable(emboss_sharpen_speed_compare
+    benchmarks/emboss_sharpen_speed_compare.cpp
+    src/Image/Image.cpp
+    src/Utils/stb_image_impl.cpp
+    src/Filters/emboss/EmbossFilter.cpp
+    src/Filters/sharpening/SharpenFilter.cpp
+    src/Utils/Convolution.cpp
+    src/Utils/Kernel.cpp
+    src/Utils/HSV_HSL.cpp
+)
+
 include(CTest)
 enable_testing()
 

@@ -39,6 +39,11 @@ it easily.
   - Used for: Comparing preserved pre-optimisation implementations of `HistogramFilter`, `GreyscaleFilter`, `ThresholdFilter`, and `BoxBlurFilter` against the current code during performance tuning
   - Accessed: 2026-03-19
 
+- Local benchmark harness for sharpen and emboss optimisation work
+  - Link: `./benchmarks/emboss_sharpen_speed_compare.cpp`
+  - Used for: Comparing preserved pre-optimisation implementations of `SharpenFilter`, `EmbossFilter`, and the shared convolution path against the current code during performance tuning
+  - Accessed: 2026-03-20
+
 - W3C Web Content Accessibility Guidelines (WCAG) 2.0, relative luminance definition
   - Link: https://www.w3.org/WAI/GL/WCAG20/WD-WCAG20-20070220/
   - Used for: Greyscale luminance weights used by `GreyscaleFilter` and the shared luminance helper (`0.2126R + 0.7152G + 0.0722B`)
