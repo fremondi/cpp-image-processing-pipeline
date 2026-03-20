@@ -15,8 +15,72 @@
 #include "../../Utils/Convolution.h"
 
 #include <algorithm>
+#include <cmath>
 #include <stdexcept>
 #include <vector>
+
+namespace {
+
+void applyGreyscaleEmboss(
+    Image& image,
+    const std::vector<std::vector<float>>& kernel,
+    float strength
+)
+{
+    const int width = image.width();
+    const int height = image.height();
+    const unsigned char* src = image.data();
+    Image result(width, height, 1);
+    unsigned char* dst = result.data();
+
+    const float k00 = kernel[0][0];
+    const float k01 = kernel[0][1];
+    const float k02 = kernel[0][2];
+    const float k10 = kernel[1][0];
+    const float k11 = kernel[1][1];
+    const float k12 = kernel[1][2];
+    const float k20 = kernel[2][0];
+    const float k21 = kernel[2][1];
+    const float k22 = kernel[2][2];
+
+    for (int y = 0; y < height; ++y) {
+        const int northY = std::max(y - 1, 0);
+        const int southY = std::min(y + 1, height - 1);
+        const int northBase = northY * width;
+        const int rowBase = y * width;
+        const int southBase = southY * width;
+
+        for (int x = 0; x < width; ++x) {
+            const int westX = std::max(x - 1, 0);
+            const int eastX = std::min(x + 1, width - 1);
+
+            const float sum =
+                (src[northBase + westX] * k00) +
+                (src[northBase + x] * k01) +
+                (src[northBase + eastX] * k02) +
+                (src[rowBase + westX] * k10) +
+                (src[rowBase + x] * k11) +
+                (src[rowBase + eastX] * k12) +
+                (src[southBase + westX] * k20) +
+                (src[southBase + x] * k21) +
+                (src[southBase + eastX] * k22);
+
+            // Preserve the original emboss formula exactly:
+            // output = clamp(round(strength * response + 128), 0, 255).
+            const int value = std::clamp(
+                static_cast<int>(std::round((strength * sum) + 128.0f)),
+                0,
+                255
+            );
+
+            dst[rowBase + x] = static_cast<unsigned char>(value);
+        }
+    }
+
+    image = std::move(result);
+}
+
+} // namespace
 
 /**
  * @brief Construct an EmbossFilter with given parameters.
@@ -71,7 +135,7 @@ void EmbossFilter::apply(Image& image)
     // ===============================
     if (channels == 1)
     {
-        Convolution::apply(image, kernel, strength_, 128.0f);
+        applyGreyscaleEmboss(image, kernel, strength_);
         return;
     }
 
