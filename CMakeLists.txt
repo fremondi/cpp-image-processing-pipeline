@@ -138,10 +138,12 @@ add_executable(filter_speed_compare
     src/Image/Image.cpp
     src/Utils/stb_image_impl.cpp
     src/Filters/blur/BoxBlurFilter.cpp
+    src/Filters/blur/MedianBlurFilter.cpp
     src/Filters/colour_correction/GreyscaleFilter.cpp
     src/Filters/colour_correction/HistogramFilter.cpp
     src/Filters/colour_correction/ThresholdFilter.cpp
     src/Utils/Convolution.cpp
+    src/Utils/hist_median.cpp
     src/Utils/HSV_HSL.cpp
 )
 
