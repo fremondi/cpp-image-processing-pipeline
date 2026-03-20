@@ -18,21 +18,32 @@ namespace {
 template <typename Generator>
 void applySaltPepperNoise(Image& image, float amount, Generator& gen)
 {
+    if (image.empty() || amount <= 0.0f) {
+        return;
+    }
+
     std::uniform_real_distribution<float> dist(0.0f, 100.0f);
+    unsigned char* pixels = image.data();
+    const int channels = image.channels();
+    const int colorChannels = (channels >= 3) ? 3 : 1;
+    const int totalPixels = image.width() * image.height();
+    const float saltThreshold = amount * 0.5f;
 
-    // Keep the preserved traversal and random decision order unchanged so
-    // benchmark and regression comparisons can match the original behaviour.
-    for (int y = 0; y < image.height(); ++y) {
-        for (int x = 0; x < image.width(); ++x) {
-            float rand_val = dist(gen);
+    // Keep the preserved row-major traversal and random decision order
+    // unchanged so seeded benchmark comparisons stay byte-for-byte identical.
+    unsigned char* pixel = pixels;
+    for (int pixelIndex = 0; pixelIndex < totalPixels; ++pixelIndex, pixel += channels) {
+        float rand_val = dist(gen);
 
-            if (rand_val < amount) {
-                unsigned char noise_val = (rand_val < (amount / 2.0f)) ? 0 : 255;
-                int color_channels = (image.channels() >= 3) ? 3 : 1;
+        if (rand_val < amount) {
+            const unsigned char noise_val = (rand_val < saltThreshold) ? 0 : 255;
 
-                for (int c = 0; c < color_channels; ++c) {
-                    image.at(x, y, c) = noise_val;
-                }
+            if (colorChannels == 1) {
+                pixel[0] = noise_val;
+            } else {
+                pixel[0] = noise_val;
+                pixel[1] = noise_val;
+                pixel[2] = noise_val;
             }
         }
     }
