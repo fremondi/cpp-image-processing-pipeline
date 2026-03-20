@@ -96,6 +96,19 @@ cmake --build build-release --target edge_projection_speed_compare
 build-release/edge_projection_speed_compare --repeats 8
 ```
 
+For the sharpen and emboss optimisation work, the repository also includes an
+`emboss_sharpen_speed_compare` target. It benchmarks both filters on the
+bundled greyscale and RGBA fixtures, compares the current code against
+preserved baseline implementations in the same executable, and fails if an
+optimised path changes the pixel output.
+
+Build and run it from the project root with:
+
+```bash
+cmake --build build-release --target emboss_sharpen_speed_compare
+build-release/emboss_sharpen_speed_compare --repeats 8
+```
+
 ## Usage instructions
 
 The program should be called with command line options. These are explained in the [Command line options](command_line_options.md) file.
