@@ -10,7 +10,6 @@
 
 #include "Filters/edge/EdgeDetectionFilter.h"
 
-#include "Filters/colour_correction/GreyscaleFilter.h"
 #include "Image/Image.h"
 #include "../../Utils/Kernel.h"
 
@@ -34,29 +33,79 @@ void EdgeDetectionFilter::apply(Image& image) {
     const float maxGx = maxAxisResponse(kernelPair.xKernel);
     const float maxGy = maxAxisResponse(kernelPair.yKernel);
     const float maxMagnitude = std::hypot(maxGx, maxGy);
+    const float normalizationScale = (maxMagnitude > 0.0f) ? (255.0f / maxMagnitude) : 0.0f;
+    auto flattenKernel = [](const KernelMatrix& kernel) {
+        std::vector<float> flatKernel;
+        std::size_t totalSize = 0;
+        for (const auto& row : kernel) {
+            totalSize += row.size();
+        }
 
-    Image result(source.width(), source.height(), 1);
+        flatKernel.reserve(totalSize);
+        for (const auto& row : kernel) {
+            flatKernel.insert(flatKernel.end(), row.begin(), row.end());
+        }
 
-    for (int y = 0; y < source.height(); ++y) {
-        for (int x = 0; x < source.width(); ++x) {
-            const float gx = convolveAt(source, x, y,
-                                        kernelPair.xKernel,
-                                        kernelPair.anchorX,
-                                        kernelPair.anchorY);
-            const float gy = convolveAt(source, x, y,
-                                        kernelPair.yKernel,
-                                        kernelPair.anchorX,
-                                        kernelPair.anchorY);
+        return flatKernel;
+    };
+    const std::vector<float> xKernel = flattenKernel(kernelPair.xKernel);
+    const std::vector<float> yKernel = flattenKernel(kernelPair.yKernel);
+    const int kernelHeight = static_cast<int>(kernelPair.xKernel.size());
+    const int kernelWidth = static_cast<int>(kernelPair.xKernel[0].size());
+    const int width = source.width();
+    const int height = source.height();
+    const int interiorXStart = kernelPair.anchorX;
+    const int interiorXEnd = width - (kernelWidth - kernelPair.anchorX - 1);
+    const int interiorYStart = kernelPair.anchorY;
+    const int interiorYEnd = height - (kernelHeight - kernelPair.anchorY - 1);
+    const unsigned char* src = source.data();
 
-            // Each detector has its own theoretical maximum response, so
-            // normalise against the kernel weights instead of image content.
-            const float magnitude = std::hypot(gx, gy);
-            const float normalized =
-                (maxMagnitude > 0.0f) ? (magnitude * 255.0f / maxMagnitude) : 0.0f;
+    Image result(width, height, 1);
+    unsigned char* dst = result.data();
 
-            const int clamped =
-                static_cast<int>(std::round(std::clamp(normalized, 0.0f, 255.0f)));
-            result.at(x, y, 0) = static_cast<unsigned char>(clamped);
+    auto detectAt = [&](int x, int y, bool clampEdges) {
+        float gx = 0.0f;
+        float gy = 0.0f;
+
+        for (int ky = 0; ky < kernelHeight; ++ky) {
+            const int sampleY = clampEdges
+                ? std::clamp(y + ky - kernelPair.anchorY, 0, height - 1)
+                : (y + ky - kernelPair.anchorY);
+            const int srcRowBase = sampleY * width;
+            const int kernelRowBase = ky * kernelWidth;
+
+            for (int kx = 0; kx < kernelWidth; ++kx) {
+                const int sampleX = clampEdges
+                    ? std::clamp(x + kx - kernelPair.anchorX, 0, width - 1)
+                    : (x + kx - kernelPair.anchorX);
+                const float sample = static_cast<float>(src[srcRowBase + sampleX]);
+                const int kernelIndex = kernelRowBase + kx;
+                gx += sample * xKernel[kernelIndex];
+                gy += sample * yKernel[kernelIndex];
+            }
+        }
+
+        // Each detector has its own theoretical maximum response, so
+        // normalise against the kernel weights instead of image content.
+        const float magnitude = std::sqrt(gx * gx + gy * gy);
+        const float normalized = magnitude * normalizationScale;
+        const int clamped =
+            static_cast<int>(std::round(std::clamp(normalized, 0.0f, 255.0f)));
+        dst[y * width + x] = static_cast<unsigned char>(clamped);
+    };
+
+    for (int y = 0; y < height; ++y) {
+        const bool isBorderRow = y < interiorYStart || y >= interiorYEnd;
+        for (int x = 0; x < width; ++x) {
+            if (isBorderRow || x < interiorXStart || x >= interiorXEnd) {
+                detectAt(x, y, true);
+            }
+        }
+    }
+
+    for (int y = interiorYStart; y < interiorYEnd; ++y) {
+        for (int x = interiorXStart; x < interiorXEnd; ++x) {
+            detectAt(x, y, false);
         }
     }
 
@@ -136,35 +185,36 @@ EdgeDetectionFilter::KernelPair EdgeDetectionFilter::kernels(Type type) {
 }
 
 Image EdgeDetectionFilter::toGreyscaleSingleChannel(const Image& image) {
-    Image greyscale(image.width(), image.height(), 1);
+    if (image.channels() == 1) {
+        return image;
+    }
 
-    for (int y = 0; y < image.height(); ++y) {
-        for (int x = 0; x < image.width(); ++x) {
-            greyscale.at(x, y, 0) = GreyscaleFilter::luminanceAt(image, x, y);
+    Image greyscale(image.width(), image.height(), 1);
+    unsigned char* dst = greyscale.data();
+    const unsigned char* src = image.data();
+
+    if (image.channels() >= 3) {
+        const int pixelCount = image.width() * image.height();
+        const int channels = image.channels();
+
+        for (int pixelIndex = 0; pixelIndex < pixelCount; ++pixelIndex) {
+            const int base = pixelIndex * channels;
+            const float greyValue =
+                0.2126f * src[base] +
+                0.7152f * src[base + 1] +
+                0.0722f * src[base + 2];
+            dst[pixelIndex] = static_cast<unsigned char>(std::clamp(greyValue, 0.0f, 255.0f));
         }
+
+        return greyscale;
+    }
+
+    // Fall back to the first channel for uncommon greyscale+alpha style inputs.
+    for (int pixelIndex = 0; pixelIndex < image.width() * image.height(); ++pixelIndex) {
+        dst[pixelIndex] = src[pixelIndex * image.channels()];
     }
 
     return greyscale;
-}
-
-float EdgeDetectionFilter::convolveAt(const Image& image, int x, int y,
-                                      const KernelMatrix& kernel,
-                                      int anchorX, int anchorY) {
-    float sum = 0.0f;
-
-    for (int ky = 0; ky < static_cast<int>(kernel.size()); ++ky) {
-        for (int kx = 0; kx < static_cast<int>(kernel[ky].size()); ++kx) {
-            // Shift from kernel coordinates into source-image coordinates using
-            // the configured anchor for this detector.
-            const int sampleX = x + kx - anchorX;
-            const int sampleY = y + ky - anchorY;
-
-            sum += static_cast<float>(image.getExtended(sampleX, sampleY, 0)) *
-                   static_cast<float>(kernel[ky][kx]);
-        }
-    }
-
-    return sum;
 }
 
 float EdgeDetectionFilter::maxAxisResponse(const KernelMatrix& kernel) {
@@ -172,11 +222,11 @@ float EdgeDetectionFilter::maxAxisResponse(const KernelMatrix& kernel) {
     float negativeWeights = 0.0f;
 
     for (const auto& row : kernel) {
-        for (int weight : row) {
+        for (float weight : row) {
             if (weight > 0) {
-                positiveWeights += static_cast<float>(weight);
+                positiveWeights += weight;
             } else {
-                negativeWeights += static_cast<float>(-weight);
+                negativeWeights += -weight;
             }
         }
     }

@@ -74,10 +74,6 @@ private:
     /// Convert any supported input image into a single-channel greyscale image.
     static Image toGreyscaleSingleChannel(const Image& image);
 
-    /// Evaluate one convolution kernel at a single output pixel.
-    static float convolveAt(const Image& image, int x, int y,
-                            const KernelMatrix& kernel, int anchorX, int anchorY);
-
     /// Compute the largest possible absolute response for one kernel axis.
     static float maxAxisResponse(const KernelMatrix& kernel);
 
